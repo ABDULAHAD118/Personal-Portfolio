@@ -138,10 +138,10 @@ export const workData: Project[] = [
         slug: 'zabaan-e-kissan',
         featured: true,
         title: 'Zabaan-e-Kissan',
-        type: 'AI Mobile App',
+        type: 'Final Year Project · AI Mobile App',
         kind: 'personal',
         summary:
-            'A bilingual Urdu and English farming app that detects crop diseases from a photo, answers questions by voice and shows live market prices.',
+            'My final year project at UET Lahore: a bilingual Urdu and English farming app that detects crop diseases from a photo, answers questions by voice and shows live market prices.',
         overview: [
             'Zabaan-e-Kissan ("the farmer\'s language") is my final year project. Many farmers in Pakistan cannot easily read English apps or reach an agriculture expert in time, so the app puts that help on their phone in their own language.',
             'It has three parts: a React Native app for farmers, a FastAPI backend that runs the AI models, chatbot, speech-to-text and price data, and a Next.js website where farmers download the Android app. The backend deploys to DigitalOcean through GitHub Actions.',
@@ -179,7 +179,6 @@ export const workData: Project[] = [
         ],
         bgImage: '/work-zabaan-e-kissan-banner.jpg',
         demo: fypDemo,
-        repo: 'https://github.com/ABDULAHAD118/Zabaan-E-Kissan-App',
     },
     {
         slug: 'bite-savor',
@@ -201,7 +200,7 @@ export const workData: Project[] = [
         ],
         stack: ['React', 'Node.js', 'Express', 'MongoDB'],
         role: 'Solo developer: frontend, admin panel and API',
-        bgImage: '/work-1.png',
+        bgImage: '/work/bite-savor.jpg',
         url: 'https://bitesavor.vercel.app/',
         repo: 'https://github.com/ABDULAHAD118/Bite-Savor-Food-Delivery',
     },
@@ -236,7 +235,7 @@ export const workData: Project[] = [
             'JWT',
         ],
         role: 'Solo developer: UI, API and data model',
-        bgImage: '/work-2.png',
+        bgImage: '/work/wealthsync.jpg',
         url: 'https://wealthsync-expense-tracking-system.vercel.app/',
         repo: 'https://github.com/ABDULAHAD118/WealthSync-Expense-Tracking-System',
     },
@@ -423,6 +422,7 @@ export const workData: Project[] = [
             'DigitalOcean',
         ],
         role: 'Full stack developer at BitLogicx',
+        bgImage: '/work/cliqbot.jpg',
     },
     {
         slug: 'bitlogicx-website',
@@ -516,7 +516,7 @@ export const educationData = {
         title: 'Zabaan-e-Kissan',
         label: 'Final year project',
         summary:
-            'An AI-powered mobile assistant that lets farmers ask for agricultural help by voice, in Urdu or English.',
+            'My B.Sc. Computer Science final year project: an AI-powered mobile assistant that lets farmers ask for agricultural help by voice, in Urdu or English.',
         highlights: [
             'Crop disease detection with AI treatment recommendations',
             'Voice interaction in Urdu and English',
@@ -532,17 +532,14 @@ export const educationData = {
             {
                 name: 'Mobile app',
                 text: 'React Native with Expo Router. Tabs for scanning, AI chat, crop prices and settings, with offline history in SQLite, a map for field location, Urdu and English UI, and light and dark themes. Shipped as an Android APK through EAS builds.',
-                repo: 'https://github.com/ABDULAHAD118/Zabaan-E-Kissan-App',
             },
             {
                 name: 'Backend API',
                 text: 'FastAPI service that serves the disease model, the chatbot over WebSockets, speech-to-text and the crop price endpoints, backed by MongoDB. Deployed to a DigitalOcean droplet by a GitHub Actions workflow on every push.',
-                repo: 'https://github.com/ABDULAHAD118/Backend-Zabaan-E-Kissan',
             },
             {
                 name: 'Website',
                 text: 'Next.js site that introduces the project and lets farmers download the Android app from a QR code.',
-                repo: 'https://github.com/ABDULAHAD118/Zabaan-E-Kissan-UI',
             },
         ],
         features: [

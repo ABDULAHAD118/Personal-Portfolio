@@ -39,7 +39,7 @@ const education = `- **${educationData.degree}**, ${educationData.school} — ${
   ${educationData.summary}
 - **Final year project: ${fyp.title}** — ${fyp.summary}
   ${fyp.overview.join(' ')}
-  Parts: ${fyp.parts.map((p) => `${p.name} (${p.text} Code: ${p.repo})`).join(' | ')}
+  Parts: ${fyp.parts.map((p) => `${p.name} (${p.text})`).join(' | ')}
   Features: ${fyp.features.map((f) => `${f.title}: ${f.text}`).join(' | ')}
   Stack: ${fyp.stack.join(', ')}`;
 

@@ -19,8 +19,6 @@ import {
     Store,
     Volume2,
 } from 'lucide-react';
-import { siGithub } from 'simple-icons';
-import TechIcon from '../ui/TechIcon';
 import StackTags from '../ui/StackTags';
 import DemoVideo from './DemoVideo';
 import AppScreens from './AppScreens';
@@ -222,22 +220,6 @@ function ProjectDetails() {
                             <p className="text-muted mt-3 flex-1 text-sm leading-relaxed">
                                 {part.text}
                             </p>
-                            <a
-                                href={part.repo}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-muted hover:text-fg mt-5 inline-flex items-center gap-2 font-mono text-xs transition-colors"
-                            >
-                                <TechIcon
-                                    icon={siGithub}
-                                    className="size-3.5"
-                                />
-                                source
-                                <ArrowUpRight
-                                    className="size-3.5"
-                                    aria-hidden
-                                />
-                            </a>
                         </li>
                     ))}
                 </ol>
