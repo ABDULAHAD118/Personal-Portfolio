@@ -113,6 +113,8 @@ export const siteConfig = {
         'DevOps Engineer',
         'Web Application Development',
         'Zabaan-e-Kissan',
+        'Final Year Project',
+        'AI Final Year Project',
         'Generative AI Developer',
         'LangChain Developer',
         'OpenAI API Integration',

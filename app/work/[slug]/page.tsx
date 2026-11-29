@@ -135,7 +135,9 @@ export default async function ProjectPage({ params }: Props) {
                     )}
                     {!project.url && !project.repo && (
                         <span className="border-line text-muted rounded-md border px-4 py-2">
-                            private client project
+                            {project.kind === 'client'
+                                ? 'private client project'
+                                : 'source code private'}
                         </span>
                     )}
                 </div>
