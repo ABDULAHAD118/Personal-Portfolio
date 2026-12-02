@@ -18,6 +18,13 @@ const nextConfig: NextConfig = {
                 destination: `${siteUrl}/:path*`,
                 permanent: true,
             },
+            // Vercel's domain-level www redirect was not applied in every region, so Google indexed www.
+            {
+                source: '/:path*',
+                has: [{ type: 'host', value: 'www.abdulahadhussain.tech' }],
+                destination: `${siteUrl}/:path*`,
+                permanent: true,
+            },
         ];
     },
 };
