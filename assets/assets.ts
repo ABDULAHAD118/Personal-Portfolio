@@ -114,6 +114,19 @@ export type Project = {
     responsibilities?: string[];
     url?: string;
     repo?: string;
+    // Per-platform installers, shown as buttons on the project page.
+    // Installers from the latest GitHub release of `release`, matched by file-name ending.
+    release?: string;
+    downloads?: { label: string; file: string; note: string }[];
+    // Installable app details for search engines (SoftwareApplication).
+    app?: { os: string; category: string; license?: string };
+    faq?: { q: string; a: string }[];
+    logo?: string;
+    // Desktop screenshots; the page shows only the files that exist in /public.
+    screens?: { src: string; label: string }[];
+    // Search result title and description, when they should differ from title and summary.
+    seoTitle?: string;
+    seoDescription?: string;
     bgImage?: string;
     // App recording plus the English/Urdu screenshots, shown on the project page.
     demo?: {
@@ -134,6 +147,144 @@ const fypDemo = {
 };
 
 export const workData: Project[] = [
+    {
+        slug: 'hyper-stream',
+        featured: true,
+        title: 'Hyper Stream',
+        type: 'Cross-platform Media App',
+        kind: 'personal',
+        seoTitle:
+            'Hyper Stream: Free Media Center App for Mac, Windows, Linux & Android TV',
+        seoDescription:
+            'Download Hyper Stream, a free, open source media center for macOS (Apple silicon and Intel), Windows, Linux, Android and Android TV. No ads, no tracking, CloudStream extensions, offline downloads and sync.',
+        summary:
+            'A media center for Mac, Windows, Linux, Android phones and tablets, and Android TV, built as one Compose Multiplatform app.',
+        overview: [
+            'Hyper Stream is a free, open source media center I build with Kamran Allahyar on top of the CloudStream project. One Kotlin codebase runs on macOS, Windows, Linux, Android phones and tablets, and Android TV, with an interface made for the mouse, touch and TV remotes.',
+            'It loads the same .cs3 extensions as CloudStream’s Android app. On Android they load as they are; on desktop they are converted to run on the JVM, so the same extensions work on a Mac or a Windows PC. Hyper Stream ships no video sources of its own, has no ads and no tracking, and is free software under the GPL v3.',
+            'Playback uses VLC on desktop and ExoPlayer on Android. Progress, library, settings and extensions can sync between devices through a small Supabase backend, and a TV can sign in with a code shown on a phone or a Mac. Everything also works without an account.',
+            'Releases are built on a Mac and through GitHub Actions for every platform, and the app updates itself: it checks GitHub for the build made for your system, downloads it and opens the installer.',
+        ],
+        features: [
+            'One app for macOS, Windows, Linux, Android phones, tablets and Android TV',
+            'Native builds for Apple silicon and Intel Macs',
+            'Installs CloudStream extensions and repositories',
+            'VLC player on desktop and ExoPlayer on Android, with subtitles, audio tracks, quality, speed and zoom',
+            'Encrypted live channels',
+            'Touch gestures on phones and full remote navigation on TVs',
+            'Offline downloads that resume where they left off',
+            'Library, bookmarks, watch status and Continue watching',
+            'Google TV home screen row and Watch Next integration',
+            'Optional sync of progress, library and settings through Supabase, with TV sign-in by code',
+            'In-app updates from GitHub releases for every platform',
+            'No ads, no tracking, free and open source (GPL v3)',
+        ],
+        responsibilities: [
+            'Made streaming faster and more reliable across sources',
+            'Added support for encrypted live channels',
+            'Fixed freezes when closing live channels and wrong video lengths on slow hosts',
+            'Added extension assets and the Hyper Stream data folder on desktop',
+            'Built small UI additions to the desktop app',
+            'Tested and shipped releases for Mac, Windows, Linux and Android',
+        ],
+        stack: [
+            'Kotlin',
+            'Compose Multiplatform',
+            'Android',
+            'VLC',
+            'Supabase',
+            'Gradle',
+            'GitHub Actions',
+        ],
+        role: 'Co-developer with Kamran Allahyar',
+        repo: 'https://github.com/Hyperdsk/hyper-stream',
+        logo: '/work/hyper-stream/logo.svg',
+        bgImage: '/work/banners/hyper-stream.jpg',
+        app: {
+            os: 'macOS, Windows, Linux, Android, Android TV',
+            category: 'MultimediaApplication',
+            license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+        },
+        screens: [
+            { src: '/work/hyper-stream/home.jpg', label: 'Home' },
+            { src: '/work/hyper-stream/browse.jpg', label: 'Browse rows' },
+            { src: '/work/hyper-stream/details.jpg', label: 'Title details' },
+            { src: '/work/hyper-stream/player.jpg', label: 'Player' },
+            { src: '/work/hyper-stream/library.jpg', label: 'Library' },
+            { src: '/work/hyper-stream/extensions.jpg', label: 'Extensions' },
+            {
+                src: '/work/hyper-stream/settings.jpg',
+                label: 'Settings and sync',
+            },
+            { src: '/work/hyper-stream/android-tv.jpg', label: 'Android TV' },
+        ],
+        release: 'Hyperdsk/hyper-stream',
+        downloads: [
+            {
+                label: 'Android & TV',
+                file: 'android-and-tv.apk',
+                note: 'One APK for Android phones, tablets, Android TV and Google TV. When Android asks, allow installs from this source.',
+            },
+            {
+                label: 'macOS (Apple silicon)',
+                file: 'macos-apple-silicon.dmg',
+                note: 'For Macs with an M-series chip. Install VLC first. The app isn’t notarized, so the first time, right-click it and choose Open.',
+            },
+            {
+                label: 'macOS (Intel)',
+                file: 'macos-intel.dmg',
+                note: 'For Macs with an Intel processor. Install VLC first, then right-click the app and choose Open the first time.',
+            },
+            {
+                label: 'Windows',
+                file: 'windows-x64.msi',
+                note: 'Installer for 64-bit Windows. Install VLC first. A portable .zip is also on the releases page.',
+            },
+            {
+                label: 'Linux',
+                file: 'linux-x64.deb',
+                note: 'Package for Debian and Ubuntu. Install VLC first. A portable .tar.gz and a Flatpak are on the releases page.',
+            },
+        ],
+        faq: [
+            {
+                q: 'Is Hyper Stream free?',
+                a: 'Yes. Hyper Stream is free to download and use on every platform, and it’s open source under the GPL v3 licence.',
+            },
+            {
+                q: 'Is Hyper Stream ad-free?',
+                a: 'Yes. Hyper Stream shows no ads and has no tracking, on desktop, phones or TVs.',
+            },
+            {
+                q: 'Does Hyper Stream come with movies or shows?',
+                a: 'No. Hyper Stream has no video sources of its own. You add sources by installing extensions, which are made by third parties.',
+            },
+            {
+                q: 'Which Mac version should I download?',
+                a: 'Open the Apple menu and choose About This Mac. If it lists a Chip such as Apple M1 or later, download the Apple silicon build. If it lists an Intel processor, download the Intel build.',
+            },
+            {
+                q: 'Why does macOS say Hyper Stream can’t be opened?',
+                a: 'The app isn’t notarized by Apple. The first time, right-click Hyper Stream in Applications and choose Open. After that it opens normally.',
+            },
+            {
+                q: 'Do I need VLC?',
+                a: 'On Mac, Windows and Linux, yes: the desktop player uses VLC, so install it first. On Android the app uses its built-in ExoPlayer and needs nothing else.',
+            },
+            {
+                q: 'Does Hyper Stream work on Android TV and Google TV?',
+                a: 'Yes. The same APK runs on phones, tablets and TVs, with full remote navigation. On Google TV, Continue watching appears as a row on the home screen.',
+            },
+            {
+                q: 'Can I sync Hyper Stream between devices?',
+                a: 'Yes, optionally. Sign in to keep progress, library, settings and extensions the same on every device. A TV can sign in with a code shown on your phone or Mac. Everything also works without an account.',
+            },
+            {
+                q: 'How do I update Hyper Stream?',
+                a: 'The app updates itself. Settings, then Updates, checks GitHub for the build made for your system, downloads it and opens the installer. Automatic checks are on by default.',
+            },
+        ],
+    },
     {
         slug: 'zabaan-e-kissan',
         featured: true,
@@ -177,7 +328,7 @@ export const workData: Project[] = [
             'Built the streaming chatbot, Whisper speech-to-text and the Selenium price scraper',
             'Set up CI/CD with GitHub Actions to a DigitalOcean droplet',
         ],
-        bgImage: '/work-zabaan-e-kissan-banner.jpg',
+        bgImage: '/work/banners/zabaan-e-kissan.jpg',
         demo: fypDemo,
     },
     {
@@ -200,7 +351,7 @@ export const workData: Project[] = [
         ],
         stack: ['React', 'Node.js', 'Express', 'MongoDB'],
         role: 'Solo developer: frontend, admin panel and API',
-        bgImage: '/work/bite-savor.jpg',
+        bgImage: '/work/banners/bite-savor.jpg',
         url: 'https://bitesavor.vercel.app/',
         repo: 'https://github.com/ABDULAHAD118/Bite-Savor-Food-Delivery',
     },
@@ -235,7 +386,7 @@ export const workData: Project[] = [
             'JWT',
         ],
         role: 'Solo developer: UI, API and data model',
-        bgImage: '/work/wealthsync.jpg',
+        bgImage: '/work/banners/wealthsync.jpg',
         url: 'https://wealthsync-expense-tracking-system.vercel.app/',
         repo: 'https://github.com/ABDULAHAD118/WealthSync-Expense-Tracking-System',
     },
@@ -259,7 +410,7 @@ export const workData: Project[] = [
         ],
         stack: ['Node.js', 'Express', 'MongoDB', 'EJS', 'Vercel'],
         role: 'Solo developer',
-        bgImage: '/work-3.png',
+        bgImage: '/work/banners/url-shortener.jpg',
         url: 'https://myurlshort.vercel.app/',
         repo: 'https://github.com/ABDULAHAD118/URL-Shortener',
     },
@@ -284,7 +435,7 @@ export const workData: Project[] = [
         ],
         stack: ['React Native', 'Expo', 'TypeScript', 'NativeWind', 'Axios'],
         role: 'Solo developer',
-        bgImage: '/work-4.png',
+        bgImage: '/work/banners/weather-app.jpg',
         url: 'https://mega.nz/file/myJQgJ5B#iYi9wFctf4cXXrLMD2BLm4fwgEVdLmmxFlfgHQsp2P8',
         repo: 'https://github.com/ABDULAHAD118/Weather-App-Using-React-Native',
     },
@@ -318,7 +469,7 @@ export const workData: Project[] = [
         stack: ['Nuxt', 'Vue', 'Node.js', 'Nginx', 'Ubuntu'],
         role: 'Full stack developer at BitLogicx',
         url: 'https://lssu.ola.om/',
-        bgImage: '/work/ola-lssu.jpg',
+        bgImage: '/work/banners/ola-lssu.jpg',
     },
     {
         slug: 'opal-sip',
@@ -350,7 +501,7 @@ export const workData: Project[] = [
         stack: ['Nuxt', 'Vue', 'Node.js', 'Nginx', 'Ubuntu'],
         role: 'Full stack developer at BitLogicx',
         url: 'https://sip.opaloman.om/',
-        bgImage: '/work/opal-sip.jpg',
+        bgImage: '/work/banners/opal-sip.jpg',
     },
     {
         slug: 'information-commission-gambia',
@@ -381,7 +532,7 @@ export const workData: Project[] = [
         stack: ['Next.js', 'React', 'Node.js', 'Nginx', 'Ubuntu'],
         role: 'Full stack developer at BitLogicx',
         url: 'https://informationcommission.gm/',
-        bgImage: '/work/information-commission-gambia.jpg',
+        bgImage: '/work/banners/information-commission-gambia.jpg',
     },
     {
         slug: 'cliqbot',
@@ -422,7 +573,7 @@ export const workData: Project[] = [
             'DigitalOcean',
         ],
         role: 'Full stack developer at BitLogicx',
-        bgImage: '/work/cliqbot.jpg',
+        bgImage: '/work/banners/cliqbot.jpg',
     },
     {
         slug: 'bitlogicx-website',
@@ -450,7 +601,7 @@ export const workData: Project[] = [
         stack: ['Nuxt', 'Vue', 'Node.js', 'Cloudflare'],
         role: 'Full stack developer at BitLogicx',
         url: 'https://bitlogicx.com/',
-        bgImage: '/work/bitlogicx-website.jpg',
+        bgImage: '/work/banners/bitlogicx-website.jpg',
     },
 ];
 
