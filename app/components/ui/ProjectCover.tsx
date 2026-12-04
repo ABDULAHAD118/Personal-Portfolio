@@ -15,7 +15,7 @@ export default function ProjectCover({
         return (
             <Image
                 src={project.bgImage}
-                alt={`${project.title} screenshot`}
+                alt={`${project.title} project banner`}
                 width={1200}
                 height={750}
                 sizes={sizes}
@@ -43,7 +43,9 @@ export default function ProjectCover({
                 {initials}
             </span>
             <p className="text-muted absolute right-4 bottom-4 font-mono text-[0.6875rem]">
-                client work · BitLogicx
+                {project.kind === 'client'
+                    ? 'client work · BitLogicx'
+                    : 'personal project'}
             </p>
         </div>
     );

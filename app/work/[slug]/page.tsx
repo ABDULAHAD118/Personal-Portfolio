@@ -1,9 +1,12 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import * as si from 'simple-icons';
-import { workData } from '@/assets/assets';
+import { workData, type Project } from '@/assets/assets';
 import PageHeader from '../../components/ui/PageHeader';
 import ProjectCover from '../../components/ui/ProjectCover';
 import StackTags from '../../components/ui/StackTags';
@@ -13,8 +16,15 @@ import AppScreens from '../../components/Education/AppScreens';
 import JsonLd from '../../components/ui/JsonLd';
 import { breadcrumbs, pageMeta, personRef } from '../../lib/seo';
 import { siteConfig } from '../../lib/site-config';
+import { latestDownloads } from '../../lib/github';
 
 type Props = { params: Promise<{ slug: string }> };
+
+// Screenshots listed in the data but not yet added to /public are skipped.
+const shownScreens = (p: Project) =>
+    (p.screens ?? []).filter((s) =>
+        existsSync(path.join(process.cwd(), 'public', s.src))
+    );
 
 export const dynamicParams = false;
 
@@ -26,13 +36,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { slug } = await params;
     const project = workData.find((p) => p.slug === slug);
     if (!project) return {};
-    const title = `${project.title}: ${project.type} built with ${project.stack.slice(0, 3).join(', ')}`;
-    return pageMeta(
-        title,
-        project.summary,
-        `/work/${project.slug}`,
-        project.bgImage
-    );
+    const title =
+        project.seoTitle ??
+        `${project.title}: ${project.type} built with ${project.stack.slice(0, 3).join(', ')}`;
+    return {
+        ...pageMeta(
+            title,
+            project.seoDescription ?? project.summary,
+            `/work/${project.slug}`,
+            project.bgImage ?? shownScreens(project)[0]?.src
+        ),
+        ...(project.app && {
+            keywords: [
+                project.title,
+                `${project.title} download`,
+                `${project.title} app`,
+                ...project.app.os
+                    .split(', ')
+                    .map((os) => `${project.title} ${os}`),
+                ...project.stack,
+            ],
+        }),
+    };
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -48,6 +73,11 @@ export default async function ProjectPage({ params }: Props) {
 
     const url = `${siteConfig.url}/work/${project.slug}`;
     const mobile = project.type.includes('Mobile');
+    const screens = shownScreens(project);
+    const { version, downloads } = await latestDownloads(project);
+    // Section numbers follow the sections actually shown.
+    let section = project.responsibilities ? 3 : 2;
+    const num = () => String(++section).padStart(2, '0');
 
     return (
         <main>
@@ -55,21 +85,45 @@ export default async function ProjectPage({ params }: Props) {
                 data={{
                     '@graph': [
                         {
-                            '@type': mobile
-                                ? 'MobileApplication'
-                                : 'WebApplication',
+                            '@type': project.app
+                                ? 'SoftwareApplication'
+                                : mobile
+                                  ? 'MobileApplication'
+                                  : 'WebApplication',
                             '@id': `${url}#app`,
                             name: project.title,
                             description: project.summary,
                             url,
-                            applicationCategory: mobile
-                                ? 'LifestyleApplication'
-                                : 'BusinessApplication',
-                            operatingSystem: mobile ? 'Android' : 'Web browser',
+                            applicationCategory:
+                                project.app?.category ??
+                                (mobile
+                                    ? 'LifestyleApplication'
+                                    : 'BusinessApplication'),
+                            operatingSystem:
+                                project.app?.os ??
+                                (mobile ? 'Android' : 'Web browser'),
+                            ...(project.app && {
+                                ...(version && { softwareVersion: version }),
+                                license: project.app.license,
+                                isAccessibleForFree: true,
+                                offers: {
+                                    '@type': 'Offer',
+                                    price: 0,
+                                    priceCurrency: 'USD',
+                                },
+                            }),
+                            ...(downloads.length > 0 && {
+                                downloadUrl: downloads.map((d) => d.href),
+                            }),
+                            ...(screens.length > 0 && {
+                                screenshot: screens.map(
+                                    (sc) => `${siteConfig.url}${sc.src}`
+                                ),
+                            }),
                             keywords: project.stack.join(', '),
                             author: personRef,
-                            ...(project.bgImage && {
-                                image: `${siteConfig.url}${project.bgImage}`,
+                            ...((project.bgImage ?? project.logo) && {
+                                image: `${siteConfig.url}${project.bgImage ?? project.logo}`,
                             }),
                             ...(project.url && { sameAs: project.url }),
                             ...(project.repo && {
@@ -90,6 +144,22 @@ export default async function ProjectPage({ params }: Props) {
                                   },
                               ]
                             : []),
+                        ...(project.faq
+                            ? [
+                                  {
+                                      '@type': 'FAQPage',
+                                      '@id': `${url}#faq`,
+                                      mainEntity: project.faq.map((f) => ({
+                                          '@type': 'Question',
+                                          name: f.q,
+                                          acceptedAnswer: {
+                                              '@type': 'Answer',
+                                              text: f.a,
+                                          },
+                                      })),
+                                  },
+                              ]
+                            : []),
                         breadcrumbs([
                             { name: 'Work', path: '/work' },
                             {
@@ -105,7 +175,24 @@ export default async function ProjectPage({ params }: Props) {
                     { label: 'work', href: '/work' },
                     { label: project.slug },
                 ]}
-                title={project.title}
+                title={
+                    project.logo ? (
+                        <span className="flex items-center gap-4 sm:gap-6">
+                            <Image
+                                src={project.logo}
+                                alt=""
+                                width={96}
+                                height={96}
+                                unoptimized
+                                priority
+                                className="size-[0.85em] shrink-0 rounded-[22%]"
+                            />
+                            {project.title}
+                        </span>
+                    ) : (
+                        project.title
+                    )
+                }
                 intro={project.summary}
             >
                 <div className="flex flex-wrap gap-3 font-mono text-sm">
@@ -133,6 +220,17 @@ export default async function ProjectPage({ params }: Props) {
                             source code
                         </a>
                     )}
+                    {downloads.map((d) => (
+                        <a
+                            key={d.label}
+                            href={d.href}
+                            rel="noreferrer"
+                            className="bg-accent text-on-accent flex items-center gap-2 rounded-md px-4 py-2 transition-opacity hover:opacity-90"
+                        >
+                            {d.label}
+                            <ArrowDown className="size-4" aria-hidden />
+                        </a>
+                    ))}
                     {!project.url && !project.repo && (
                         <span className="border-line text-muted rounded-md border px-4 py-2">
                             {project.kind === 'client'
@@ -237,6 +335,103 @@ export default async function ProjectPage({ params }: Props) {
                 </aside>
             </div>
 
+            {screens.length > 0 && (
+                <section className="px-6 pb-20 sm:px-10 sm:pb-28 lg:px-16">
+                    <h2 className="text-muted font-mono text-sm">
+                        <span className="text-accent">{num()}</span> / screens
+                    </h2>
+                    <ul className="mt-6 grid gap-6 md:grid-cols-2">
+                        {screens.map((sc) => (
+                            <li key={sc.src}>
+                                <figure className="border-line bg-panel overflow-hidden rounded-2xl border">
+                                    <Image
+                                        src={sc.src}
+                                        alt={`${sc.label} screen of the ${project.title} app`}
+                                        width={1600}
+                                        height={1000}
+                                        sizes="(min-width: 768px) 45vw, 100vw"
+                                        className="aspect-[16/10] w-full object-cover object-top"
+                                    />
+                                    <figcaption className="text-muted border-line border-t px-4 py-3 font-mono text-xs">
+                                        {sc.label.toLowerCase()}
+                                    </figcaption>
+                                </figure>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
+
+            {downloads.length > 0 && (
+                <section
+                    id="download"
+                    className="px-6 pb-20 sm:px-10 sm:pb-28 lg:px-16"
+                >
+                    <h2 className="text-muted font-mono text-sm">
+                        <span className="text-accent">{num()}</span> / download
+                        guide
+                    </h2>
+                    <p className="mt-6 max-w-2xl text-lg leading-relaxed sm:text-xl">
+                        Pick the build for your device. Each button downloads
+                        the latest release
+                        {version ? ` (version ${version})` : ''} straight from
+                        GitHub.
+                    </p>
+                    <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                        {downloads.map((d) => (
+                            <li
+                                key={d.label}
+                                className="bg-panel border-line flex flex-col rounded-2xl border p-6"
+                            >
+                                <h3 className="font-heading text-xl font-semibold tracking-tight">
+                                    {project.title} for {d.label}
+                                </h3>
+                                {d.file && (
+                                    <p className="text-muted mt-1 font-mono text-xs break-all">
+                                        {d.file}
+                                    </p>
+                                )}
+                                <p className="text-muted mt-4 flex-1 leading-relaxed">
+                                    {d.note}
+                                </p>
+                                <a
+                                    href={d.href}
+                                    rel="noreferrer"
+                                    aria-label={`Download ${project.title} for ${d.label}`}
+                                    className="bg-accent text-on-accent mt-6 flex items-center justify-center gap-2 rounded-md px-4 py-2 font-mono text-sm transition-opacity hover:opacity-90"
+                                >
+                                    Download
+                                    <ArrowDown className="size-4" aria-hidden />
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
+
+            {project.faq && (
+                <section className="px-6 pb-20 sm:px-10 sm:pb-28 lg:px-16">
+                    <h2 className="text-muted font-mono text-sm">
+                        <span className="text-accent">{num()}</span> / questions
+                    </h2>
+                    <div className="border-line mt-6 max-w-4xl border-t">
+                        {project.faq.map((f) => (
+                            <div
+                                key={f.q}
+                                className="border-line border-b py-6"
+                            >
+                                <h3 className="font-heading text-xl font-semibold tracking-tight">
+                                    {f.q}
+                                </h3>
+                                <p className="text-muted mt-3 max-w-3xl leading-relaxed">
+                                    {f.a}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            )}
+
             {project.demo && (
                 <section className="grid gap-14 px-6 pb-20 sm:px-10 sm:pb-28 lg:px-16">
                     <div className="grid items-center gap-10 md:grid-cols-[17rem_1fr] lg:gap-16">
@@ -248,10 +443,8 @@ export default async function ProjectPage({ params }: Props) {
                         </figure>
                         <div>
                             <h2 className="text-muted font-mono text-sm">
-                                <span className="text-accent">
-                                    {project.responsibilities ? '04' : '03'}
-                                </span>{' '}
-                                / app demo
+                                <span className="text-accent">{num()}</span> /
+                                app demo
                             </h2>
                             <p className="mt-6 max-w-xl text-lg leading-relaxed sm:text-xl">
                                 A walkthrough of the app on a real phone:
@@ -262,10 +455,8 @@ export default async function ProjectPage({ params }: Props) {
                     </div>
                     <div className="min-w-0">
                         <h2 className="text-muted font-mono text-sm">
-                            <span className="text-accent">
-                                {project.responsibilities ? '05' : '04'}
-                            </span>{' '}
-                            / screens
+                            <span className="text-accent">{num()}</span> /
+                            screens
                         </h2>
                         <div className="mt-6">
                             <AppScreens />
@@ -276,7 +467,8 @@ export default async function ProjectPage({ params }: Props) {
 
             <nav
                 aria-label="More projects"
-                className="border-line grid border-t sm:grid-cols-2"
+                // -mb-24 cancels the footer's top margin, so its border closes this row.
+                className="border-line -mb-24 grid border-t sm:grid-cols-2"
             >
                 <Link
                     href={`/work/${prev.slug}`}

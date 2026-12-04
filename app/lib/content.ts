@@ -117,6 +117,12 @@ export const stackIcons: Record<string, TechIconSource> = {
     Lighthouse: si.siLighthouse,
     Sentry: si.siSentry,
     Stripe: si.siStripe,
+    Kotlin: si.siKotlin,
+    'Compose Multiplatform': si.siJetpackcompose,
+    Android: si.siAndroid,
+    VLC: si.siVlcmediaplayer,
+    Supabase: si.siSupabase,
+    Gradle: si.siGradle,
 };
 
 // How a typical engagement runs; shown on the services pages.

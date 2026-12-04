@@ -19,7 +19,7 @@ const groups = [
     {
         kind: 'personal',
         label: 'personal projects',
-        note: 'Designed, built and shipped on my own.',
+        note: 'Products and side projects I designed, built and shipped.',
     },
 ] as const;
 
