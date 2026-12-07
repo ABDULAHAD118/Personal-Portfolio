@@ -43,7 +43,10 @@ export const pageMeta = (
 ) => ({
     title,
     description,
-    alternates: { canonical: path },
+    alternates: {
+        canonical: path,
+        types: { 'application/rss+xml': '/rss.xml' },
+    },
     openGraph: {
         type,
         title: `${title} | ${siteConfig.name}`,

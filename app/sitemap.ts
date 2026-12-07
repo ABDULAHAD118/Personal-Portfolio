@@ -1,8 +1,10 @@
 import type { MetadataRoute } from 'next';
 import { experienceData, serviceData, workData } from '@/assets/assets';
+import { getAllPosts } from './lib/blog';
 import { siteConfig } from './lib/site-config';
 
 export default function sitemap(): MetadataRoute.Sitemap {
+    const posts = getAllPosts();
     const paths = [
         '',
         '/about',
@@ -11,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/education',
         '/services',
         '/certificates',
+        '/blog',
+        ...posts.map((p) => `/blog/${p.slug}`),
         '/contact',
         ...workData.map((p) => `/work/${p.slug}`),
         ...experienceData.map((e) => `/experience/${e.slug}`),
