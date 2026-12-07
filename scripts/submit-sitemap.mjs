@@ -89,6 +89,18 @@ function base64url(value) {
     return Buffer.from(value).toString('base64url');
 }
 
+// The JSON can come from an environment variable (CI) or a downloaded key file
+// (local setup, before it is added to GitHub).
+function googleCredentials() {
+    const raw = process.env.GOOGLE_SERVICE_ACCOUNT_JSON;
+    if (raw) return JSON.parse(raw);
+
+    const file = process.env.GOOGLE_SERVICE_ACCOUNT_FILE;
+    if (file) return JSON.parse(readFileSync(path.resolve(file), 'utf8'));
+
+    return null;
+}
+
 async function googleAccessToken(credentials) {
     const now = Math.floor(Date.now() / 1000);
     const unsigned = `${base64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }))}.${base64url(
@@ -122,15 +134,14 @@ async function googleAccessToken(credentials) {
 }
 
 async function submitGoogle() {
-    const raw = process.env.GOOGLE_SERVICE_ACCOUNT_JSON;
-    if (!raw) {
+    const credentials = googleCredentials();
+    if (!credentials) {
         log(
-            'Google Search Console skipped: GOOGLE_SERVICE_ACCOUNT_JSON is not set.'
+            'Google Search Console skipped: set GOOGLE_SERVICE_ACCOUNT_JSON or GOOGLE_SERVICE_ACCOUNT_FILE.'
         );
         return false;
     }
 
-    const credentials = JSON.parse(raw);
     const gscSite = process.env.GSC_SITE_URL || `${site}/`;
 
     if (dryRun) {
@@ -155,7 +166,52 @@ async function submitGoogle() {
     return true;
 }
 
+// Read-only: show which properties the service account can actually see, so
+// GSC_SITE_URL can be copied instead of guessed. This catches the most common
+// failure, which is a valid key that was never added to the property.
+async function listGoogleSites() {
+    const credentials = googleCredentials();
+    if (!credentials) {
+        throw new Error(
+            'Set GOOGLE_SERVICE_ACCOUNT_JSON or GOOGLE_SERVICE_ACCOUNT_FILE to the service-account key first.'
+        );
+    }
+
+    log(`Service account: ${credentials.client_email}`);
+    const token = await googleAccessToken(credentials);
+    const response = await fetch(
+        'https://www.googleapis.com/webmasters/v3/sites',
+        { headers: { authorization: `Bearer ${token}` } }
+    );
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+        throw new Error(
+            `Could not list Search Console properties: HTTP ${response.status} ${data.error?.message ?? ''}`.trim()
+        );
+    }
+
+    const sites = data.siteEntry ?? [];
+    if (!sites.length) {
+        log('No Search Console properties are shared with this account.');
+        log(
+            'Add the service-account email above as an owner of the property, then run this again.'
+        );
+        return;
+    }
+
+    log('Properties visible to this service account:');
+    for (const entry of sites) {
+        console.log(`  ${entry.siteUrl}  (${entry.permissionLevel})`);
+    }
+    log('Copy one of these exact values into GSC_SITE_URL.');
+}
+
 async function main() {
+    if (process.argv.includes('--list-sites')) {
+        await listGoogleSites();
+        return;
+    }
+
     log(`Site: ${site}${dryRun ? ' (dry run)' : ''}`);
     const urls = await sitemapUrls();
     log(`Sitemap: ${urls.length} URLs.`);

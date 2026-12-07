@@ -43,23 +43,99 @@ runs. The workflow waits for a successful production deployment, so it is.
 
 ## Google Search Console
 
-1. Create or choose a Google Cloud project and enable the **Search Console API**.
-2. Create a **service account**, then create a JSON key for it.
-3. In Search Console, add the service-account email as an **owner** of the
-   property. A URL-prefix property (`https://example.com/`) and a domain
-   property (`sc-domain:example.com`) both work; the value must match.
-4. Add `GOOGLE_SERVICE_ACCOUNT_JSON` as a repository secret. Paste the whole
-   JSON object on one line.
-5. Add `GSC_SITE_URL` as a repository variable with the exact property, for
-   example `https://abdulahadhussain.tech/`. If omitted, the script uses the
-   site URL with a trailing slash.
+Google needs three things: an enabled API, a service account, and that account
+added to the property you already verified.
 
-The script signs a JWT with the service-account private key, exchanges it for an
-access token, then calls:
+### 1. Enable the API
+
+1. Open [Google Cloud Console](https://console.cloud.google.com/) and create a
+   project (or pick an existing one).
+2. Go to **APIs & Services → Library**, search for **Google Search Console
+   API**, and click **Enable**.
+
+### 2. Create the service account and key
+
+1. Go to **IAM & Admin → Service accounts → Create service account**.
+2. Name it something recognisable, for example `gsc-sitemap-submitter`. No
+   project-level role is needed; access comes from the Search Console property.
+3. Open the new account, go to **Keys → Add key → Create new key → JSON**, and
+   download the file. Keep it out of git.
+4. Copy the account email, which looks like
+   `gsc-sitemap-submitter@your-project.iam.gserviceaccount.com`.
+
+### 3. Add the account to the property
+
+1. In [Search Console](https://search.google.com/search-console), open the
+   property and go to **Settings → Users and permissions → Add user**.
+2. Paste the service-account email and give it **Owner** permission.
+
+Which property string to use:
+
+- **Domain property:** `sc-domain:abdulahadhussain.tech`
+- **URL-prefix property:** `https://abdulahadhussain.tech/` (trailing slash
+  included)
+
+Both work, but the value must match the property the account was added to. If
+you are unsure which one you created, use the check below.
+
+### 4. Check which properties the key can see
+
+```bash
+GOOGLE_SERVICE_ACCOUNT_FILE="$HOME/Downloads/your-key.json" npm run seo:google:check
+```
+
+This prints the service-account email and every property it can access, with
+the exact `siteUrl` to copy. If it prints nothing, the account was not added to
+the property or the key is wrong.
+
+### 5. Submit locally once
+
+```bash
+GOOGLE_SERVICE_ACCOUNT_FILE="$HOME/Downloads/your-key.json" \
+  GSC_SITE_URL="sc-domain:abdulahadhussain.tech" \
+  npm run seo:submit
+```
+
+A successful run prints `Google Search Console accepted …`. This also sends the
+URLs to IndexNow, which is harmless.
+
+### 6. Add it to GitHub Actions
+
+With the GitHub CLI, from the repository root:
+
+```bash
+gh secret set GOOGLE_SERVICE_ACCOUNT_JSON < "$HOME/Downloads/your-key.json"
+gh variable set GSC_SITE_URL --body "sc-domain:abdulahadhussain.tech"
+```
+
+Or use the web UI: **Settings → Secrets and variables → Actions**. Add
+`GOOGLE_SERVICE_ACCOUNT_JSON` as a secret (paste the whole JSON) and
+`GSC_SITE_URL` as a variable.
+
+Then run **Actions → Submit sitemap → Run workflow** and check the log for:
+
+```
+[seo] Google Search Console accepted https://abdulahadhussain.tech/sitemap.xml for sc-domain:abdulahadhussain.tech.
+```
+
+The script signs a JWT with the private key, exchanges it for an access token,
+then calls:
 
 ```
 PUT https://www.googleapis.com/webmasters/v3/sites/<site>/sitemaps/<sitemap>
 ```
+
+### Troubleshooting
+
+| Error | Cause |
+| --- | --- |
+| `403 The caller does not have permission` | The account is not an owner of that property, or `GSC_SITE_URL` names a different property. |
+| `404 Site not found` | Wrong property string: missing trailing slash on a URL-prefix property, or missing `sc-domain:` prefix. |
+| `403 SERVICE_DISABLED` | The Search Console API is not enabled in the Cloud project. |
+| `invalid_grant` on token exchange | The JSON is truncated, the key was deleted, or the system clock is wrong. |
+
+Submitting the sitemap does not request indexing for individual URLs. Use
+**URL Inspection → Request indexing** for a new post you want crawled sooner.
 
 ## GitHub Actions
 
