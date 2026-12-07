@@ -56,6 +56,9 @@ npm run lint       # ESLint
 | `assets/assets.ts` | Projects, experience, education, certificates, stats, images. |
 | `app/lib/chatbot-knowledge.ts` | What the assistant knows and says. |
 | `docs/REDESIGN_PLAN.md` | The current design direction and how the site is built. |
+| `docs/BLOG.md` | How to write, illustrate and publish a post. |
+| `docs/BLOG-PLAN.md` | Keyword-targeted post ideas, clusters and publishing order. |
+| `docs/SEO.md` | Sitemap submission to IndexNow and Google Search Console. |
 
 When you change projects, experience or services, bump `contentUpdated` in `site-config.ts` so the sitemap reports a useful `lastmod`.
 
