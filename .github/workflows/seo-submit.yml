@@ -25,11 +25,23 @@ jobs:
             - uses: actions/setup-node@v4
               with:
                   node-version: 22
+                  cache: npm
+
+            - run: npm ci
+
+            # The live sitemap can be blocked by Vercel's WAF for GitHub runners,
+            # so build it here and read the generated route instead.
+            - name: Build sitemap
+              run: npm run build
+              env:
+                  NEXT_PUBLIC_SITE_URL: https://abdulahadhussain.tech
+                  NEXT_TELEMETRY_DISABLED: 1
 
             - name: Submit sitemap to IndexNow and Google
               run: node scripts/submit-sitemap.mjs
               env:
                   NEXT_PUBLIC_SITE_URL: https://abdulahadhussain.tech
+                  SITEMAP_FILE: .next/server/app/sitemap.xml.body
                   INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
                   GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
                   GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}

@@ -3,7 +3,7 @@
 // when credentials are present, to the Google Search Console API.
 // Run locally with `npm run seo:submit:dry` to see what would be sent.
 import { createSign } from 'node:crypto';
-import { readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
 const site = (
@@ -22,15 +22,26 @@ function findIndexNowKey() {
 }
 
 async function sitemapUrls() {
-    const response = await fetch(sitemapUrl, {
-        headers: { 'user-agent': 'portfolio-sitemap-submit/1.0' },
-    });
-    if (!response.ok) {
-        throw new Error(
-            `Could not read ${sitemapUrl}: HTTP ${response.status}`
-        );
+    // CI builds the site and reads the generated sitemap, because Vercel's WAF
+    // can return 403 to GitHub runners. Local runs fall back to the live URL.
+    const file = process.env.SITEMAP_FILE
+        ? path.resolve(process.env.SITEMAP_FILE)
+        : null;
+    let xml;
+    if (file && existsSync(file)) {
+        xml = readFileSync(file, 'utf8');
+        log(`Sitemap: ${process.env.SITEMAP_FILE} (local build)`);
+    } else {
+        const response = await fetch(sitemapUrl, {
+            headers: { 'user-agent': 'portfolio-sitemap-submit/1.0' },
+        });
+        if (!response.ok) {
+            throw new Error(
+                `Could not read ${sitemapUrl}: HTTP ${response.status}`
+            );
+        }
+        xml = await response.text();
     }
-    const xml = await response.text();
     const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) =>
         match[1].replace(/&amp;/g, '&')
     );
