@@ -1,7 +1,17 @@
+import Link from 'next/link';
 import { socials } from '@/app/lib/content';
 import { siteConfig } from '@/app/lib/site-config';
 import { ArrowUp } from 'lucide-react';
 import TechIcon from '../ui/TechIcon';
+
+const footerLinks = [
+    { label: 'about', href: '/about' },
+    { label: 'work', href: '/work' },
+    { label: 'experience', href: '/experience' },
+    { label: 'services', href: '/services' },
+    { label: 'blog', href: '/blog' },
+    { label: 'contact', href: '/contact' },
+];
 
 const Footer = () => {
     return (
@@ -17,6 +27,20 @@ const Footer = () => {
                     >
                         {siteConfig.email}
                     </a>
+                    <nav
+                        aria-label="Footer"
+                        className="mt-6 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs"
+                    >
+                        {footerLinks.map((link) => (
+                            <Link
+                                key={link.href}
+                                href={link.href}
+                                className="text-muted hover:text-accent transition-colors"
+                            >
+                                {link.label}
+                            </Link>
+                        ))}
+                    </nav>
                 </div>
                 <ul className="flex flex-wrap gap-x-6 gap-y-2">
                     {socials.map((s) => (

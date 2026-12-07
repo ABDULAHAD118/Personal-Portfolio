@@ -11,6 +11,7 @@ import {
 export const navLinks = [
     { label: 'About', href: '/about' },
     { label: 'Work', href: '/work' },
+    { label: 'Blog', href: '/blog' },
     { label: 'Experience', href: '/experience' },
     { label: 'Education', href: '/education' },
     { label: 'Services', href: '/services' },

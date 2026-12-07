@@ -4,6 +4,7 @@ import {
     serviceData,
     workData,
 } from '@/assets/assets';
+import { getAllPosts } from '../lib/blog';
 import { siteConfig } from '../lib/site-config';
 import { serviceTitles } from '../lib/seo';
 
@@ -13,6 +14,7 @@ export const dynamic = 'force-static';
 export function GET() {
     const u = siteConfig.url;
     const fyp = educationData.project;
+    const posts = getAllPosts();
     const body = `# ${siteConfig.name}
 
 > ${siteConfig.description} Open to full-time roles and freelance projects, remote or in Lahore.
@@ -47,6 +49,10 @@ ${experienceData.map((e) => `- [${e.role} at ${e.company}](${u}/experience/${e.s
 - [${educationData.degree}, ${educationData.school}](${u}/education) (${educationData.period})
 - Final year project: [${fyp.title}](${u}/work/zabaan-e-kissan). ${fyp.summary}
 
+## Writing
+
+${posts.map((p) => `- [${p.title}](${u}/blog/${p.slug}): ${p.description}`).join('\n')}
+
 ## Common questions
 
 - Who can build a Next.js, React and Node.js web app? ${siteConfig.name} is a ${siteConfig.role.toLowerCase()} in ${siteConfig.location.locality}, ${siteConfig.location.countryName} who builds full stack apps end to end, from database and APIs to deployment. See ${u}/services/full-stack.
@@ -62,6 +68,7 @@ ${experienceData.map((e) => `- [${e.role} at ${e.company}](${u}/experience/${e.s
 - [Work](${u}/work)
 - [Services](${u}/services)
 - [Experience](${u}/experience)
+- [Blog](${u}/blog)
 - [Certificates](${u}/certificates)
 - [Contact](${u}/contact)
 - [Resume (PDF)](${u}/Abdulahad-Hussain-Resume.pdf)
