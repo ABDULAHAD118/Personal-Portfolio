@@ -72,6 +72,12 @@ PUT https://www.googleapis.com/webmasters/v3/sites/<site>/sitemaps/<sitemap>
 The workflow only exists on the default branch once this lands on `main`. Until
 then, run `npm run seo:submit` locally or trigger it after merging.
 
+The workflow builds the site and reads the generated
+`.next/server/app/sitemap.xml.body` instead of fetching the public sitemap.
+Vercel's firewall can return `403` to GitHub's runners, which made the first
+version of the job fail even though the site was live. Local runs still fetch
+the public sitemap unless `SITEMAP_FILE` is set.
+
 If Vercel is not connected to GitHub deployments, the `deployment_status` event
 will not fire. Use the manual run after a deploy, or add a scheduled trigger.
 
