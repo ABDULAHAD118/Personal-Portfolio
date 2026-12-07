@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "seo:submit": "node scripts/submit-sitemap.mjs",
-    "seo:submit:dry": "node scripts/submit-sitemap.mjs --dry-run"
+    "seo:submit:dry": "node scripts/submit-sitemap.mjs --dry-run",
+    "seo:google:check": "node scripts/submit-sitemap.mjs --list-sites"
   },
   "dependencies": {
     "@google/genai": "^2.24.0",
