@@ -38,12 +38,14 @@ export const pageMeta = (
     title: string,
     description: string,
     path: string,
-    image = '/opengraph-image'
+    image = '/opengraph-image',
+    type: 'website' | 'article' = 'website'
 ) => ({
     title,
     description,
     alternates: { canonical: path },
     openGraph: {
+        type,
         title: `${title} | ${siteConfig.name}`,
         description,
         url: path,

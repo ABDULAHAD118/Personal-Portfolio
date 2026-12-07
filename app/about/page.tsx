@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { pageMeta } from '@/app/lib/seo';
+import { breadcrumbs, pageMeta } from '@/app/lib/seo';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -13,6 +13,7 @@ import { infoList, professionalStats } from '@/assets/assets';
 import portrait from '@/assets/portrait.webp';
 import PageHeader from '../components/ui/PageHeader';
 import Tools from '../components/Tools/Tools';
+import JsonLd from '../components/ui/JsonLd';
 
 export const metadata: Metadata = pageMeta(
     'About: Full Stack Software Engineer in Lahore',
@@ -25,6 +26,7 @@ const infoIcons = [CodeXml, GraduationCap, FolderGit2];
 export default function AboutPage() {
     return (
         <main>
+            <JsonLd data={breadcrumbs([{ name: 'About', path: '/about' }])} />
             <PageHeader
                 path={[{ label: 'about' }]}
                 title={

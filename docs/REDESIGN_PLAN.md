@@ -1,82 +1,79 @@
-# Portfolio Redesign Plan
+# Design and Build Notes
 
-Branch: `redesign/3d-portfolio`
+Status: implemented. Branch `redesign/3d-portfolio` was merged; this file now describes the site as it exists, not the original proposal.
 
 ## Direction
 
-Inspired by the *type* of site you liked (usmansarfraz.dev), not a copy of it.
-What we take from it is only the general feel:
+- Dark, premium and roomy: near-black navy with a coral accent.
+- Big editorial type and code/terminal details (`// labels`, blinking cursor, `<tags>`) instead of generic SaaS styling.
+- One memorable interaction per section, driven by Motion and Lenis, rather than many small effects.
 
-- dark, premium, lots of space
-- big editorial typography
-- smooth scrolling, with sections that animate as you scroll
-- one memorable "wow" interaction instead of many small gimmicks
-
-Everything else (layout, colors, fonts, section ideas, 3D pieces) is our own.
+The original plan described a violet/cyan theme and real WebGL with `@react-three/fiber`. Both changed during the build: the theme moved to navy + coral, and the tech sphere is a dependency-free CSS 3D implementation. Treat this file as the source of truth.
 
 ## Identity
 
-- **Colors:** near-black `#0a0a0f` base, slate panels `#12131a`, one electric accent: violet `#8b5cf6` with a cyan `#22d3ee` glow for highlights. Light theme kept as an option.
-- **Fonts** (via `next/font`): `Sora` for headings, `Inter` for body, `JetBrains Mono` for small code-style labels (fits a full stack engineer).
-- **Motif:** code/terminal details (`// labels`, blinking cursor, `<tags>`) instead of serif-italic accents.
+- **Theme tokens** (`app/globals.css`):
+  - Light: cool paper `#f3f5fa`, navy ink `#0f1a2e`, coral accent `#c93a2b`.
+  - Dark (default): navy `#0b1324`, slate panel `#111b31`, coral accent `#ff7a6b`.
+  - White-on-coral and coral-on-navy combinations keep readable contrast.
+- **Fonts** via `next/font`: `Space Grotesk` for headings, `Inter` for body, `JetBrains Mono` for labels.
+- **Background**: honeycomb SVG mask that follows the theme, with a radial fade per section.
+- **Theme**: dark by default; the inline script in `app/layout.tsx` reads `localStorage` before paint, so there is no flash. `app/lib/use-theme.ts` tracks the `<html class="dark">` state.
 
-## Signature 3D (real WebGL, our own idea)
+## Sections as shipped
 
-The reference fakes 3D with CSS. Since you asked for a 3D portfolio, we use real 3D with `@react-three/fiber` + `@react-three/drei`:
-
-1. **Hero scene:** a floating, glassy abstract shape (distorted sphere / knot) lit in violet/cyan that follows the cursor and morphs slowly. Your name + role in large type over it.
-2. **Tech sphere:** your tools (React, Next.js, Vue, Node, Docker, MongoDB...) as logos on a rotating 3D sphere you can drag.
-3. Everything else stays fast HTML/CSS with `motion` animations, so the page is not one heavy canvas.
-
-## Sections
-
-| # | Section | Idea |
-|---|---|---|
-| 1 | Navbar | Minimal top bar, hides on scroll down, shows on scroll up; theme toggle + "Hire me" |
-| 2 | Hero | 3D shape + name, role typed out terminal-style, Resume + Contact buttons |
-| 3 | About | Short bio that reveals line by line, photo with soft glow tilt card, stat counters (years, projects, clients) |
-| 4 | Projects | **Sticky stacking cards**: each project card slides up and stacks over the previous as you scroll |
-| 5 | Experience + Education | **Vertical timeline** with a glowing line that fills as you scroll; each entry slides in |
-| 6 | Tech stack | Draggable 3D logo sphere |
-| 7 | Services | Numbered list (01, 02, 03); hovering a row expands it with a description and icon |
-| 8 | Certificates | Horizontal auto-scrolling strip of badges |
-| 9 | Contact | Big "Let's build something" heading, existing form + `/api/contact`, socials |
-| 10 | Footer | Simple, with back-to-top |
-| — | Chatbot | Kept, restyled to the new theme |
-
-## Stack changes
-
-- Add `three`, `@react-three/fiber`, `@react-three/drei` (3D)
-- Add `lenis` (smooth scroll)
-- `motion` (already installed) for every scroll/reveal animation
-
-## What stays untouched
-
-`site-config.ts`, `schema.ts`, OG/Twitter images, sitemap, robots, manifest, `/api/contact` + email templates, `/api/chat`, Vercel analytics.
+| Section | What it does |
+|---|---|
+| Navbar | Hides on scroll down, shows on scroll up, theme toggle and hire link; full-screen mobile dialog with focus trap. |
+| Hero | Large name, terminal intro, portrait card that tilts toward the cursor, code card on a raised 3D layer, stat counters. |
+| About | Short bio, portrait, stats grid, personal details. |
+| Work | Sticky stacking project cards; client work leads. Each project has a case-study page. |
+| Experience | Vertical timeline with a glowing line and per-role detail pages. |
+| Education | Degree, coursework and the Zabaan-e-Kissan final year project. |
+| Stack | CSS 3D sphere of tech logos (Fibonacci sphere, drag to spin, auto-rotates in view). |
+| Services | Numbered list of 12 services, each with its own SEO-focused page and process section. |
+| Certificates | Scroll-driven flip book with a contents page and keyboard controls. |
+| Contact | Form posting to `/api/contact`, email/WhatsApp links and Fiverr/Upwork cards. |
+| Chatbot | "Jinny", streamed from Groq with a Gemini fallback and canned quick answers. |
 
 ## Architecture
 
 ```
 app/
-  page.tsx                -> composes sections, no theme state
-  lib/content.ts          -> all section text/data in one place
-  components/
-    three/  (HeroScene, TechSphere)   -> loaded with next/dynamic, ssr: false
-    providers/SmoothScroll.tsx        -> Lenis
-    sections/ (Navbar, Hero, About, Projects, Journey, Stack, Services, Certificates, Contact, Footer)
-    Chatbot/
+  layout.tsx                 root shell: fonts, theme script, Navbar, Footer, Chatbot, Lenis
+  page.tsx                   home section composition
+  about|work|experience|...  route segments, metadata and JSON-LD
+  api/contact                validation, rate limit, Nodemailer templates
+  api/chat                   Groq stream -> Gemini fallback
+  lib/site-config.ts         identity, SEO, links, contentUpdated
+  lib/content.ts             navigation, stack, socials, process
+  lib/seo.ts                 pageMeta, breadcrumbs, byline
+  lib/schema.ts              Person/WebSite + per-page schema
+  lib/contact.ts             shared field limits and validation
+  lib/rate-limit.ts          in-memory fixed-window limiter
+  components/                sections, UI, providers
+assets/assets.ts             projects, experience, education, certificates, images
+docs/                        this file
 ```
 
-- Theme: `dark` class set by a tiny inline script before hydration (no flash); removes the `isDarkMode` prop-drilling.
-- Performance: 3D canvases lazy-load, cap pixel ratio, pause when off-screen.
-- `prefers-reduced-motion` / weak phones: static gradient image instead of the hero canvas, flat logo grid instead of the sphere, no smooth scroll.
+Content is data-driven: update `assets/assets.ts`, `app/lib/content.ts` or `app/lib/site-config.ts` instead of editing markup.
 
-## Phases (one commit each)
+## Accessibility and performance
 
-1. Foundation: fonts, colors, theme script, Lenis, `content.ts`, Navbar + Footer
-2. Hero with 3D scene
-3. About + Projects stacking cards
-4. Experience/Education timeline
-5. Tech sphere + Services + Certificates
-6. Contact + Chatbot restyle
-7. Polish: mobile, accessibility, speed check, `npm run build` + lint clean, then PR to `main`
+- Keyboard focus ring on every control; skip-to-content link; `main` landmark per page.
+- Mobile menu traps focus, locks Lenis/body scroll, closes on Escape or desktop resize and restores focus.
+- `prefers-reduced-motion` disables Lenis, the sphere spin and the reveal animations.
+- 3D is CSS transforms only, so there is no WebGL bundle; the sphere pauses off-screen.
+- The demo video uses `preload="none"` and a poster; server data is static and images go through `next/image`.
+- Security headers, including a production CSP, live in `next.config.ts`; contact and chat routes are validated and rate-limited.
+
+## SEO
+
+- Per-page titles, descriptions, canonicals, OG/Twitter tags and `article` type for case studies.
+- JSON-LD for the person, site, projects, services, experience breadcrumbs, FAQs and video.
+- `sitemap.xml` (with video entries), `robots.txt` (AI crawlers allowed), `manifest` and `llms.txt`.
+- `contentUpdated` in `site-config.ts` drives the sitemap `lastmod`; bump it when content changes.
+
+## Still open
+
+- Optional: captions for the demo video, a shared rate-limit store, and a blog section.

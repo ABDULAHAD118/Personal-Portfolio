@@ -40,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     );
     return paths.map((path) => ({
         url: `${siteConfig.url}${path}`,
-        lastModified: new Date(),
+        lastModified: new Date(siteConfig.contentUpdated),
         changeFrequency: 'monthly',
         priority: path === '' ? 1.0 : path.split('/').length > 2 ? 0.6 : 0.8,
         ...(videos[path] && { videos: videos[path] }),

@@ -44,7 +44,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             title,
             project.seoDescription ?? project.summary,
             `/work/${project.slug}`,
-            project.bgImage ?? shownScreens(project)[0]?.src
+            project.bgImage ?? shownScreens(project)[0]?.src,
+            'article'
         ),
         ...(project.app && {
             keywords: [
