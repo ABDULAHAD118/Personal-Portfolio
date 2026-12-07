@@ -177,10 +177,45 @@ body {
 }
 
 .post-body img {
+  display: block;
   max-width: 100%;
   height: auto;
   border-radius: 0.75rem;
   border: 1px solid var(--color-line);
+  background: var(--color-panel);
+}
+
+.post-body figure {
+  margin-top: 2.25em;
+}
+
+/* Two phone screenshots side by side, or two desktop views in one frame. */
+.post-body .post-figure--pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: start;
+  max-width: 38rem;
+  margin-inline: auto;
+}
+
+.post-body .post-figure--pair img {
+  width: 100%;
+}
+
+.post-body figcaption {
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.post-body :is(h2, h3):target {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 .post-body hr {

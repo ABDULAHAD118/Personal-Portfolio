@@ -2,7 +2,10 @@
 title: 'What building an AI farming app taught me about shipping for real users'
 description: 'Notes from Zabaan-e-Kissan, my final year project: designing an Urdu-first AI assistant for farmers, and the constraints that changed how I build software.'
 date: '2026-12-07'
+updated: '2026-12-07'
 tags: ['AI', 'React Native', 'FastAPI']
+cover: '/work/banners/zabaan-e-kissan.jpg'
+coverAlt: 'Zabaan-e-Kissan disease detection, AI chat and crop price screens'
 draft: false
 ---
 
@@ -21,6 +24,12 @@ The system ended up with three parts:
 - A Next.js site where farmers download the Android build
 
 The model is a Keras image classifier trained on 17 classes across wheat, rice, corn, potato and sugarcane. But the model is only one step in the flow. A photo becomes a diagnosis, the diagnosis becomes a report with severity, treatment and prevention advice, and the report has to be readable by someone standing in a field.
+
+<figure class="post-figure post-figure--pair">
+    <img src="/education/screens/en-scan.jpg" alt="Zabaan-e-Kissan scanning a crop leaf and reporting a diagnosis with confidence" />
+    <img src="/education/screens/ur-chat.jpg" alt="Zabaan-e-Kissan chat answering a farming question in Urdu" />
+    <figcaption>The scan flow and the chat, both readable on an ordinary Android phone.</figcaption>
+</figure>
 
 ## Urdu is not a translation layer
 

@@ -1,13 +1,30 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import 'highlight.js/styles/github-dark-dimmed.css';
-import { breadcrumbs, pageMeta, personRef } from '@/app/lib/seo';
+import portrait from '@/assets/portrait.webp';
+import {
+    articleMeta,
+    breadcrumbs,
+    personRef,
+    publisherRef,
+} from '@/app/lib/seo';
 import { siteConfig } from '@/app/lib/site-config';
-import { formatDate, getAllPosts, getPost } from '@/app/lib/blog';
-import PageHeader from '../../components/ui/PageHeader';
+import {
+    formatDate,
+    getAllPosts,
+    getPost,
+    getRelated,
+    wordCount,
+} from '@/app/lib/blog';
 import JsonLd from '../../components/ui/JsonLd';
+import TableOfContents, {
+    TableOfContentsDisclosure,
+} from '../../components/Blog/TableOfContents';
+import ShareLinks from '../../components/Blog/ShareLinks';
+import { PostCard } from '../../components/Blog/PostCards';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,12 +38,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { slug } = await params;
     const post = await getPost(slug);
     if (!post) return {};
-    return pageMeta(
+    return articleMeta(
         post.title,
         post.description,
         `/blog/${post.slug}`,
-        '/opengraph-image',
-        'article'
+        `/blog/${post.slug}/opengraph-image`,
+        {
+            published: post.date,
+            modified: post.updated ?? post.date,
+            tags: post.tags,
+        }
     );
 }
 
@@ -36,9 +57,10 @@ export default async function BlogPostPage({ params }: Props) {
     if (!post) notFound();
 
     const url = `${siteConfig.url}/blog/${post.slug}`;
+    const related = getRelated(post);
 
     return (
-        <main>
+        <main id="main-content" tabIndex={-1}>
             <JsonLd
                 data={{
                     '@graph': [
@@ -50,57 +72,226 @@ export default async function BlogPostPage({ params }: Props) {
                             },
                         ]),
                         {
+                            '@type': 'Blog',
+                            '@id': `${siteConfig.url}/blog#blog`,
+                            name: `${siteConfig.name} — Writing`,
+                            url: `${siteConfig.url}/blog`,
+                        },
+                        {
                             '@type': 'BlogPosting',
                             '@id': `${url}#post`,
                             headline: post.title,
                             description: post.description,
+                            image: post.cover
+                                ? `${siteConfig.url}${post.cover}`
+                                : `${url}/opengraph-image`,
                             datePublished: post.date,
-                            dateModified: post.date,
+                            dateModified: post.updated ?? post.date,
                             url,
-                            mainEntityOfPage: url,
+                            mainEntityOfPage: {
+                                '@type': 'WebPage',
+                                '@id': url,
+                            },
                             author: personRef,
-                            publisher: personRef,
-                            image: `${siteConfig.url}/opengraph-image`,
+                            publisher: publisherRef,
                             keywords: post.tags.join(', '),
+                            articleSection: 'Engineering',
+                            wordCount: wordCount(post),
+                            timeRequired: `PT${post.readingTime}M`,
                             inLanguage: 'en',
+                            isAccessibleForFree: true,
+                            isPartOf: { '@id': `${siteConfig.url}/blog#blog` },
                         },
                     ],
                 }}
             />
-            <PageHeader
-                path={[{ label: 'blog', href: '/blog' }, { label: 'post' }]}
-                title={post.title}
-                intro={post.description}
-            />
 
-            <article className="border-line border-t px-6 py-16 sm:px-10 sm:py-20 lg:px-16">
-                <div className="mx-auto max-w-3xl">
-                    <div className="text-muted flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs">
-                        <time dateTime={post.date}>
-                            {formatDate(post.date)}
-                        </time>
-                        <span>{post.readingTime} min read</span>
-                        {post.tags.map((tag) => (
-                            <span key={tag}>#{tag}</span>
-                        ))}
-                    </div>
-
-                    <div
-                        className="post-body mt-10"
-                        dangerouslySetInnerHTML={{ __html: post.html }}
-                    />
-
-                    <div className="border-line mt-14 border-t pt-8">
+            <header className="relative isolate overflow-hidden px-6 pt-36 pb-10 sm:px-10 sm:pt-44 lg:px-16">
+                <div
+                    aria-hidden
+                    className="bg-hex absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_20%_0%,black,transparent_70%)]"
+                />
+                <div className="mx-auto max-w-5xl">
+                    <nav
+                        aria-label="Breadcrumb"
+                        className="text-muted font-mono text-xs sm:text-sm"
+                    >
+                        <Link
+                            href="/"
+                            className="hover:text-fg transition-colors"
+                        >
+                            ~
+                        </Link>
+                        <span className="text-accent">/</span>
                         <Link
                             href="/blog"
-                            className="hover:text-accent flex items-center gap-2 font-mono text-sm transition-colors"
+                            className="hover:text-fg transition-colors"
                         >
-                            <ArrowLeft className="size-4" aria-hidden />
-                            all posts
+                            blog
                         </Link>
+                        <span className="text-accent">/</span>
+                        <span
+                            className="text-fg inline-block max-w-[22ch] truncate align-bottom sm:max-w-none"
+                            aria-current="page"
+                        >
+                            {post.slug}
+                        </span>
+                    </nav>
+
+                    <h1 className="font-heading mt-6 max-w-4xl text-[clamp(2.2rem,4.6vw,4rem)] leading-[1.03] font-bold tracking-tight text-balance">
+                        {post.title}
+                    </h1>
+                    <p className="text-muted mt-5 max-w-3xl text-lg leading-relaxed">
+                        {post.description}
+                    </p>
+
+                    <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-4">
+                        <Image
+                            src={portrait}
+                            alt=""
+                            width={36}
+                            height={36}
+                            className="size-9 rounded-full object-cover object-top"
+                        />
+                        <div className="font-mono text-xs">
+                            <p className="text-fg">{siteConfig.name}</p>
+                            <p className="text-muted mt-0.5">
+                                <time dateTime={post.date}>
+                                    {formatDate(post.date)}
+                                </time>
+                                <span aria-hidden> · </span>
+                                {post.readingTime} min read
+                                {post.updated && (
+                                    <>
+                                        <span aria-hidden> · </span>
+                                        updated {formatDate(post.updated)}
+                                    </>
+                                )}
+                            </p>
+                        </div>
+                        <ShareLinks
+                            url={url}
+                            title={post.title}
+                            className="sm:ml-auto"
+                        />
                     </div>
                 </div>
-            </article>
+            </header>
+
+            {post.cover && (
+                <figure className="px-6 sm:px-10 lg:px-16">
+                    <div className="mx-auto max-w-5xl">
+                        <div className="border-line bg-panel relative aspect-[16/9] overflow-hidden rounded-xl border">
+                            <Image
+                                src={post.cover}
+                                alt={post.coverAlt}
+                                fill
+                                priority
+                                sizes="(min-width: 1024px) 1024px, 100vw"
+                                className="object-cover"
+                            />
+                        </div>
+                        <figcaption className="text-muted mt-3 font-mono text-[0.6875rem]">
+                            {post.coverAlt}
+                        </figcaption>
+                    </div>
+                </figure>
+            )}
+
+            <section className="px-6 pt-12 pb-20 sm:px-10 sm:pt-16 lg:px-16">
+                <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-16">
+                    <div className="min-w-0">
+                        <TableOfContentsDisclosure items={post.toc} />
+
+                        <article
+                            className="post-body max-w-[68ch]"
+                            dangerouslySetInnerHTML={{ __html: post.html }}
+                        />
+
+                        <div className="border-line mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t pt-6">
+                            <ul className="text-muted flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs">
+                                {post.tags.map((tag) => (
+                                    <li key={tag}>#{tag}</li>
+                                ))}
+                            </ul>
+                            <ShareLinks url={url} title={post.title} />
+                        </div>
+
+                        <aside className="border-line bg-panel/50 mt-12 flex flex-col gap-6 rounded-xl border p-6 sm:flex-row sm:items-center">
+                            <Image
+                                src={portrait}
+                                alt=""
+                                width={64}
+                                height={64}
+                                className="size-16 shrink-0 rounded-full object-cover object-top"
+                            />
+                            <div className="min-w-0">
+                                <p className="text-muted font-mono text-[0.6875rem] tracking-[0.2em] uppercase">
+                                    written by
+                                </p>
+                                <p className="font-heading mt-1 text-lg font-semibold">
+                                    {siteConfig.name}
+                                </p>
+                                <p className="text-muted mt-1 text-sm leading-relaxed">
+                                    Full stack developer in Lahore, Pakistan. I
+                                    build web apps, AI features and mobile
+                                    products for clients worldwide.
+                                </p>
+                            </div>
+                            <div className="flex shrink-0 flex-wrap gap-x-5 gap-y-2 font-mono text-xs sm:ml-auto">
+                                <Link
+                                    href="/about"
+                                    className="hover:text-accent transition-colors"
+                                >
+                                    about
+                                </Link>
+                                <Link
+                                    href="/contact"
+                                    className="hover:text-accent transition-colors"
+                                >
+                                    hire me
+                                </Link>
+                            </div>
+                        </aside>
+
+                        {related.length > 0 && (
+                            <section className="border-line mt-16 border-t pt-10">
+                                <h2 className="font-heading text-2xl font-semibold tracking-tight">
+                                    Keep reading
+                                </h2>
+                                <ul className="mt-8 grid gap-x-10 gap-y-10 sm:grid-cols-2">
+                                    {related.map((item) => (
+                                        <li key={item.slug}>
+                                            <PostCard post={item} />
+                                        </li>
+                                    ))}
+                                </ul>
+                            </section>
+                        )}
+                    </div>
+
+                    <aside className="hidden lg:block">
+                        <div className="sticky top-28">
+                            <TableOfContents items={post.toc} />
+                            <div className="border-line mt-8 border-t pt-6">
+                                <p className="text-muted font-mono text-[0.6875rem] tracking-[0.2em] uppercase">
+                                    building something?
+                                </p>
+                                <Link
+                                    href="/contact"
+                                    className="hover:text-accent mt-2 inline-flex items-center gap-1.5 text-sm transition-colors"
+                                >
+                                    tell me about it
+                                    <ArrowUpRight
+                                        className="size-3.5"
+                                        aria-hidden
+                                    />
+                                </Link>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
         </main>
     );
 }

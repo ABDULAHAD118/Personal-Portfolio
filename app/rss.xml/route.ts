@@ -29,12 +29,13 @@ export function GET() {
 <pubDate>${new Date(post.date).toUTCString()}</pubDate>
 <description>${esc(post.description)}</description>
 ${post.tags.map((tag) => `<category>${esc(tag)}</category>`).join('\n')}
+${post.cover ? `<media:content url="${esc(`${siteConfig.url}${post.cover}`)}" medium="image" />` : ''}
 </item>`
         )
         .join('\n');
 
     const body = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
 <channel>
 <title>${esc(siteConfig.name)} — Writing</title>
 <link>${siteConfig.url}/blog</link>

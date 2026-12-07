@@ -7,20 +7,26 @@ Posts are Markdown files in `content/blog/`. There is no CMS and no database: ad
 title: 'A title for the post'
 description: 'One or two sentences used for the list page, meta description and RSS.'
 date: '2026-12-07'
+updated: '2026-12-07'
 tags: ['React', 'AI']
+cover: '/work/banners/some-project.jpg'
+coverAlt: 'What the cover shows'
 draft: false
 ---
 
 Body text in Markdown.
 ```
 
-| Field         | Required | Notes                                                                 |
-| ------------- | -------- | --------------------------------------------------------------------- |
-| `title`       | yes      | Used in the list, page heading, `<title>` and structured data.        |
-| `description` | yes      | Meta description, list summary and RSS summary.                       |
-| `date`        | yes      | `YYYY-MM-DD`. Posts are sorted newest first.                          |
-| `tags`        | no       | Shown after the reading time.                                         |
-| `draft`       | no       | `true` keeps it out of production; it still renders in `npm run dev`. |
+| Field         | Required | Notes                                                                                 |
+| ------------- | -------- | ------------------------------------------------------------------------------------- |
+| `title`       | yes      | Used in the list, page heading, `<title>`, social card and structured data.           |
+| `description` | yes      | Meta description, list summary, social card and RSS summary.                          |
+| `date`        | yes      | `YYYY-MM-DD`. Posts are sorted newest first.                                          |
+| `updated`     | no       | `YYYY-MM-DD`. Shown under the title and used for sitemap `lastmod`.                   |
+| `tags`        | no       | Shown after the reading time, used as `article:tag` and schema keywords.              |
+| `cover`       | no       | Path under `public/`, ideally 1600×1000. Used on the list, the post and the OG image. |
+| `coverAlt`    | no       | Describes the cover; defaults to the title.                                           |
+| `draft`       | no       | `true` keeps it out of production; it still renders in `npm run dev`.                 |
 
 ## Rules
 
@@ -29,11 +35,37 @@ Body text in Markdown.
 - **Post files are built at deploy time.** Routes are generated from the folder, so a new post needs a deploy (or the dev server) to appear.
 - **HTML in Markdown is not sanitised.** Only write posts yourself; do not render user-supplied Markdown with this pipeline.
 
+## Images in a post
+
+Plain Markdown images get their width and height read from the file, so the page does not shift while they load:
+
+```md
+![What the screenshot shows](/work/hyper-stream/home.jpg)
+```
+
+For a screenshot with a caption, or two phone screenshots side by side, use a figure. The same image handling applies inside it:
+
+```html
+<figure class="post-figure">
+    <img src="/work/cliqbot.jpg" alt="The CliqBot dashboard" />
+    <figcaption>
+        The admin dashboard: conversations, queue health and approvals.
+    </figcaption>
+</figure>
+
+<figure class="post-figure post-figure--pair">
+    <img src="/education/screens/en-scan.jpg" alt="Scanning a leaf" />
+    <img src="/education/screens/ur-chat.jpg" alt="The chat in Urdu" />
+    <figcaption>Scan and chat, both on an ordinary Android phone.</figcaption>
+</figure>
+```
+
 ## What gets generated
 
-- `/blog`: the list, newest first, with date, reading time and tags.
-- `/blog/<slug>`: the post, plus `BlogPosting` and breadcrumb JSON-LD.
-- `/sitemap.xml`, `/llms.txt` and `/rss.xml`: each published post is included automatically.
+- `/blog`: the list, newest first, with cover, date, reading time and tags, plus `Blog` JSON-LD with every post.
+- `/blog/<slug>`: the post, a table of contents, an author box, related posts, `BlogPosting` and breadcrumb JSON-LD, and article Open Graph fields.
+- `/blog/<slug>/opengraph-image`: a 1200×630 social card with the title and cover.
+- `/sitemap.xml`, `/llms.txt` and `/rss.xml`: each published post is included automatically, with its cover in the RSS item.
 
 ## Styling
 

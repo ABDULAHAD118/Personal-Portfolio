@@ -22,6 +22,18 @@ export const byline = `By ${siteConfig.name}, full stack developer in Lahore, Pa
 
 export const personRef = { '@id': `${siteConfig.url}/#person` };
 
+// Google's article rich results expect a publisher with a logo, separate from the author.
+export const publisherRef = {
+    '@type': 'Organization',
+    '@id': `${siteConfig.url}/#publisher`,
+    name: siteConfig.name,
+    url: siteConfig.url,
+    logo: {
+        '@type': 'ImageObject',
+        url: siteConfig.profileImage,
+    },
+};
+
 export const breadcrumbs = (items: { name: string; path: string }[]) => ({
     '@type': 'BreadcrumbList',
     itemListElement: [{ name: 'Home', path: '' }, ...items].map((item, i) => ({
@@ -52,12 +64,40 @@ export const pageMeta = (
         title: `${title} | ${siteConfig.name}`,
         description,
         url: path,
-        images: [image],
+        images: [{ url: image, width: 1200, height: 630, alt: title }],
     },
     twitter: {
         card: 'summary_large_image' as const,
         title: `${title} | ${siteConfig.name}`,
         description,
-        images: [image],
+        creator: '@abdulahadhussain',
+        images: [{ url: image, alt: title }],
     },
 });
+
+// Article metadata: the extra fields search engines and social previews use for a post.
+export const articleMeta = (
+    title: string,
+    description: string,
+    path: string,
+    image: string,
+    {
+        published,
+        modified,
+        tags,
+    }: { published: string; modified: string; tags: string[] }
+) => {
+    const base = pageMeta(title, description, path, image, 'article');
+    return {
+        ...base,
+        openGraph: {
+            ...base.openGraph,
+            type: 'article' as const,
+            publishedTime: published,
+            modifiedTime: modified,
+            authors: [`${siteConfig.url}/about`],
+            tags,
+            section: 'Engineering',
+        },
+    };
+};

@@ -1,23 +1,58 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { breadcrumbs, pageMeta } from '@/app/lib/seo';
-import { formatDate, getAllPosts } from '@/app/lib/blog';
+import { breadcrumbs, pageMeta, personRef } from '@/app/lib/seo';
+import { getAllPosts } from '@/app/lib/blog';
+import { siteConfig } from '@/app/lib/site-config';
 import PageHeader from '../components/ui/PageHeader';
 import JsonLd from '../components/ui/JsonLd';
+import { FeaturedPost, PostCard } from '../components/Blog/PostCards';
 
 export const metadata: Metadata = pageMeta(
-    'Writing: Notes on Full Stack, AI and Shipping',
-    'Notes from Abdulahad Hussain on building full stack web apps, AI features, mobile apps and the decisions behind them.',
+    'Blog: Next.js, AI and Cross-Platform Development Notes',
+    'Practical notes from Abdulahad Hussain on building Next.js and React apps, AI features, React Native and Compose Multiplatform apps, and the decisions behind them.',
     '/blog'
 );
 
 export default function BlogPage() {
     const posts = getAllPosts();
+    const [lead, ...rest] = posts;
 
     return (
-        <main>
-            <JsonLd data={breadcrumbs([{ name: 'Blog', path: '/blog' }])} />
+        <main id="main-content" tabIndex={-1}>
+            <JsonLd
+                data={{
+                    '@graph': [
+                        breadcrumbs([{ name: 'Blog', path: '/blog' }]),
+                        {
+                            '@type': 'Blog',
+                            '@id': `${siteConfig.url}/blog#blog`,
+                            name: `Writing by ${siteConfig.name}`,
+                            description:
+                                'Practical notes on Next.js, React, AI features, React Native and Compose Multiplatform from real projects.',
+                            url: `${siteConfig.url}/blog`,
+                            inLanguage: 'en',
+                            author: personRef,
+                            blogPost: posts.map((post) => ({
+                                '@type': 'BlogPosting',
+                                '@id': `${siteConfig.url}/blog/${post.slug}#post`,
+                                headline: post.title,
+                                description: post.description,
+                                url: `${siteConfig.url}/blog/${post.slug}`,
+                                datePublished: post.date,
+                                dateModified: post.updated ?? post.date,
+                                ...(post.cover && {
+                                    image: `${siteConfig.url}${post.cover}`,
+                                }),
+                                ...(post.tags.length && {
+                                    keywords: post.tags.join(', '),
+                                }),
+                                author: personRef,
+                            })),
+                        },
+                    ],
+                }}
+            />
             <PageHeader
                 path={[{ label: 'blog' }]}
                 title={
@@ -26,61 +61,57 @@ export default function BlogPage() {
                         <span className="text-accent">build</span>.
                     </>
                 }
-                intro="What I learn building web apps, AI features and mobile products, written for the next person who has to ship the same thing."
+                intro="What I learn building web apps, AI features and mobile products: the trade-offs, the mistakes and the parts that were harder than they looked."
             />
 
-            <section className="border-line border-t px-6 py-16 sm:px-10 sm:py-20 lg:px-16">
-                {posts.length === 0 ? (
-                    <p className="text-muted mx-auto max-w-4xl font-mono text-sm">
-                        No posts yet.
-                    </p>
-                ) : (
-                    <ul className="mx-auto max-w-4xl">
-                        {posts.map((post) => (
-                            <li
-                                key={post.slug}
-                                className="border-line border-b"
-                            >
-                                <Link
-                                    href={`/blog/${post.slug}`}
-                                    className="group grid gap-3 py-8 sm:grid-cols-[9rem_1fr_auto] sm:items-baseline sm:gap-8"
-                                >
-                                    <time
-                                        dateTime={post.date}
-                                        className="text-muted font-mono text-xs"
-                                    >
-                                        {formatDate(post.date)}
-                                    </time>
-                                    <div>
-                                        <h2 className="font-heading group-hover:text-accent text-2xl font-semibold tracking-tight transition-colors">
-                                            {post.title}
-                                        </h2>
-                                        <p className="text-muted mt-2 leading-relaxed">
-                                            {post.description}
-                                        </p>
-                                        <p className="text-muted mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.6875rem]">
-                                            <span>
-                                                {post.readingTime} min read
-                                            </span>
-                                            {post.tags.map((tag) => (
-                                                <span key={tag}>#{tag}</span>
-                                            ))}
-                                            {post.draft && (
-                                                <span className="text-accent">
-                                                    draft
-                                                </span>
-                                            )}
-                                        </p>
+            <section className="border-line border-t px-6 py-14 sm:px-10 sm:py-16 lg:px-16">
+                <div className="mx-auto max-w-6xl">
+                    {!lead ? (
+                        <p className="text-muted font-mono text-sm">
+                            No posts yet.
+                        </p>
+                    ) : (
+                        <>
+                            <FeaturedPost post={lead} />
+
+                            {rest.length > 0 && (
+                                <>
+                                    <div className="mt-16 mb-10 flex items-center gap-4">
+                                        <span className="bg-line h-px flex-1" />
+                                        <span className="text-muted font-mono text-[0.6875rem] tracking-[0.2em] uppercase">
+                                            more posts
+                                        </span>
                                     </div>
+
+                                    <ul className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+                                        {rest.map((post) => (
+                                            <li key={post.slug}>
+                                                <PostCard post={post} />
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </>
+                            )}
+
+                            <div className="border-line mt-16 flex flex-wrap items-center justify-between gap-4 border-t pt-6">
+                                <p className="text-muted font-mono text-xs">
+                                    {posts.length} post
+                                    {posts.length === 1 ? '' : 's'} so far
+                                </p>
+                                <Link
+                                    href="/rss.xml"
+                                    className="text-muted hover:text-accent inline-flex items-center gap-2 font-mono text-xs transition-colors"
+                                >
+                                    follow via rss
                                     <ArrowUpRight
-                                        className="text-muted group-hover:text-accent hidden size-5 transition-colors sm:block"
+                                        className="size-3.5"
                                         aria-hidden
                                     />
                                 </Link>
-                            </li>
-                        ))}
-                    </ul>
-                )}
+                            </div>
+                        </>
+                    )}
+                </div>
             </section>
         </main>
     );
