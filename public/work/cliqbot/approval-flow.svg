@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7a59"/>
+    </marker>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.2" fill="#1e293b"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="#0b1220"/>
+  <rect width="1200" height="675" fill="url(#dots)" opacity="0.55"/>
+
+  <text x="60" y="76" fill="#f8fafc" font-family="Space Grotesk, Inter, Arial, sans-serif" font-size="38" font-weight="700">Human-in-the-loop RAG</text>
+  <text x="60" y="112" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="19">The approval gate sits between the model, the clinic and the memory index.</text>
+
+  <!-- Row 1 -->
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="60" y="170" width="180" height="120" rx="12" fill="#111c33" stroke="#24324d"/>
+    <text x="80" y="204" fill="#ff7a59" font-size="13" font-weight="700" letter-spacing="1.5">01 · INPUT</text>
+    <text x="80" y="234" fill="#f8fafc" font-size="18" font-weight="600">Cliq message</text>
+    <text x="80" y="258" fill="#94a3b8" font-size="14">or uploaded file</text>
+
+    <rect x="360" y="170" width="180" height="120" rx="12" fill="#111c33" stroke="#24324d"/>
+    <text x="380" y="204" fill="#ff7a59" font-size="13" font-weight="700" letter-spacing="1.5">02 · OCR GATE</text>
+    <text x="380" y="234" fill="#f8fafc" font-size="18" font-weight="600">Read the file</text>
+    <text x="380" y="258" fill="#94a3b8" font-size="14">Tesseract → Vision</text>
+
+    <rect x="660" y="170" width="180" height="120" rx="12" fill="#111c33" stroke="#24324d"/>
+    <text x="680" y="204" fill="#ff7a59" font-size="13" font-weight="700" letter-spacing="1.5">03 · EMBED</text>
+    <text x="680" y="234" fill="#f8fafc" font-size="18" font-weight="600">Question vector</text>
+    <text x="680" y="258" fill="#94a3b8" font-size="14">same model, same dims</text>
+
+    <rect x="960" y="170" width="180" height="120" rx="12" fill="#111c33" stroke="#ff7a59" stroke-width="1.5"/>
+    <text x="980" y="204" fill="#ff7a59" font-size="13" font-weight="700" letter-spacing="1.5">04 · RETRIEVE</text>
+    <text x="980" y="234" fill="#f8fafc" font-size="18" font-weight="600">pgvector</text>
+    <text x="980" y="258" fill="#94a3b8" font-size="14">approved answers only</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="60" y="400" width="180" height="120" rx="12" fill="#111c33" stroke="#24324d"/>
+    <text x="80" y="434" fill="#ff7a59" font-size="13" font-weight="700" letter-spacing="1.5">05 · DRAFT</text>
+    <text x="80" y="464" fill="#f8fafc" font-size="18" font-weight="600">LLM answer</text>
+    <text x="80" y="488" fill="#94a3b8" font-size="14">context + question</text>
+
+    <rect x="360" y="400" width="180" height="120" rx="12" fill="#111c33" stroke="#ff7a59" stroke-width="1.5"/>
+    <text x="380" y="434" fill="#ff7a59" font-size="13" font-weight="700" letter-spacing="1.5">06 · QUEUE</text>
+    <text x="380" y="464" fill="#f8fafc" font-size="18" font-weight="600">drafted → waiting</text>
+    <text x="380" y="488" fill="#94a3b8" font-size="14">a job, not a message</text>
+
+    <rect x="660" y="400" width="180" height="120" rx="12" fill="#111c33" stroke="#ff7a59" stroke-width="1.5"/>
+    <text x="680" y="434" fill="#ff7a59" font-size="13" font-weight="700" letter-spacing="1.5">07 · DOCTOR</text>
+    <text x="680" y="464" fill="#f8fafc" font-size="18" font-weight="600">Approve / edit</text>
+    <text x="680" y="488" fill="#94a3b8" font-size="14">or reject</text>
+
+    <rect x="960" y="400" width="180" height="120" rx="12" fill="#111c33" stroke="#ff7a59" stroke-width="1.5"/>
+    <text x="980" y="434" fill="#ff7a59" font-size="13" font-weight="700" letter-spacing="1.5">08 · MEMORY</text>
+    <text x="980" y="464" fill="#f8fafc" font-size="18" font-weight="600">Approved only</text>
+    <text x="980" y="488" fill="#94a3b8" font-size="14">write after approval</text>
+  </g>
+
+  <!-- horizontal arrows row 1 -->
+  <g stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)">
+    <line x1="240" y1="230" x2="352" y2="230"/>
+    <line x1="540" y1="230" x2="652" y2="230"/>
+    <line x1="840" y1="230" x2="952" y2="230"/>
+  </g>
+  <!-- horizontal arrows row 2 -->
+  <g stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)">
+    <line x1="240" y1="460" x2="352" y2="460"/>
+    <line x1="540" y1="460" x2="652" y2="460"/>
+  </g>
+  <!-- approval arrow -->
+  <g stroke="#ff7a59" stroke-width="2" marker-end="url(#arrowAccent)">
+    <line x1="840" y1="460" x2="952" y2="460"/>
+  </g>
+  <text x="846" y="448" fill="#ff7a59" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">approve</text>
+
+  <!-- retrieve to draft wrap -->
+  <path d="M 1050 290 L 1050 335 L 150 335 L 150 392" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="390" y="327" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="12">retrieved context</text>
+
+  <!-- memory back to retrieve -->
+  <path d="M 1140 460 L 1172 460 L 1172 230 L 1148 230" fill="none" stroke="#ff7a59" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrowAccent)"/>
+
+  <text x="60" y="590" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="14">Only an approved answer is sent to Cliq and written to pgvector. A rejected draft never enters the index.</text>
+  <text x="60" y="618" fill="#64748b" font-family="JetBrains Mono, Menlo, monospace" font-size="12">CliqBot · Zoho Cliq + AdonisJS + PostgreSQL + pgvector + BullMQ</text>
+</svg>

@@ -70,6 +70,19 @@ For a screenshot with a caption, or two phone screenshots side by side, use a fi
 </figure>
 ```
 
+## Stock photos
+
+When a post needs a real-world image, download it into `public/work/<project>/` instead of hotlinking. Resize to about 1600px wide and keep the file under ~200KB. Unsplash and Pexels photos are free to use; credit the photographer in the caption with a link to their profile, even though Unsplash does not require it:
+
+```html
+<figcaption>
+    Paper arrives folded and partly legible. Photo:
+    <a href="https://unsplash.com/@brett_jordan">Brett Jordan</a> on Unsplash.
+</figcaption>
+```
+
+Do not add a stock photo that only repeats the cover or the diagram. Every image should show something the text does not: a real screen, a physical constraint or the person doing the work.
+
 ## What gets generated
 
 - `/blog`: the list, newest first, with cover, date, reading time and tags, plus `Blog` JSON-LD with every post.
