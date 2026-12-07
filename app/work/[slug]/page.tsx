@@ -27,6 +27,8 @@ const shownScreens = (p: Project) =>
     );
 
 export const dynamicParams = false;
+// Re-render hourly so a new GitHub release appears without a redeploy.
+export const revalidate = 3600;
 
 export function generateStaticParams() {
     return workData.map((p) => ({ slug: p.slug }));

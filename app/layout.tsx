@@ -10,7 +10,7 @@ import './globals.css';
 import SmoothScroll from './components/providers/SmoothScroll';
 import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer/Footer';
-import Chatbot from './components/Chatbot/Chatbot';
+import Chatbot from './components/Chatbot/ChatbotLoader';
 
 // Runs before paint: dark by default, light only if the visitor chose it (read by app/lib/use-theme.ts).
 const themeScript = `try{document.documentElement.classList.toggle('dark',localStorage.getItem('theme')!=='light')}catch(e){}`;
