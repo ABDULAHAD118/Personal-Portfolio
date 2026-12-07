@@ -1,11 +1,23 @@
 ---
 title: 'A food delivery app in three parts: customer, admin and API'
+seoTitle: 'Food Delivery App Architecture: Customer, Admin and API'
 description: 'How Bite Savor is built: a React storefront, a separate admin panel and an Express and MongoDB API that keeps both sides of an order in sync.'
 date: '2026-11-05'
 updated: '2026-12-07'
 tags: ['React', 'Node.js', 'MongoDB', 'Full Stack']
 cover: '/work/banners/bite-savor.jpg'
 coverAlt: 'Bite Savor food delivery storefront'
+takeaways:
+  - 'Bite Savor splits the customer storefront, admin panel and API instead of hiding an admin route in one app.'
+  - 'Orders are a server-enforced state machine, and the customer tracking view is derived from that status.'
+  - 'The API validates every payload, calculates prices and stores the name and price of each item at order time.'
+faq:
+  - question: 'Why split a food delivery app into customer, admin and API?'
+    answer: 'Each piece has a different user and release cadence. Customers need a cart and checkout, admins need dense tables and bulk edits, and the API owns pricing and order rules. Separate apps also keep admin code out of the customer bundle and let each side change without a coordinated deploy.'
+  - question: 'How should order status be modelled?'
+    answer: 'As a small state machine with explicit allowed transitions. An order moves from placed to confirmed, preparing, out for delivery and delivered, or to cancelled. The server checks every transition, and the customer tracking screen maps the current status to a step instead of keeping its own progress state.'
+  - question: 'Why calculate order prices on the server?'
+    answer: "If the client sends a total, a customer can send any total. Bite Savor sends item ids and quantities, and the API prices them from the current menu. It also stores the item name and price at order time, so later menu changes do not rewrite yesterday's order."
 draft: false
 ---
 

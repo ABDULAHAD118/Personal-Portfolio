@@ -1,11 +1,23 @@
 ---
 title: 'What building an AI farming app taught me about shipping for real users'
+seoTitle: 'Building an Urdu AI Farming App for Real Users'
 description: 'Notes from Zabaan-e-Kissan, my final year project: designing an Urdu-first AI assistant for farmers, and the constraints that changed how I build software.'
 date: '2026-12-07'
 updated: '2026-12-07'
 tags: ['AI', 'React Native', 'FastAPI']
 cover: '/work/banners/zabaan-e-kissan.jpg'
 coverAlt: 'Zabaan-e-Kissan disease detection, AI chat and crop price screens'
+takeaways:
+  - 'Zabaan-e-Kissan is an Urdu-first Android app: photo diagnosis, voice chat and city crop prices.'
+  - 'The model is a Keras classifier trained on 17 wheat, rice, corn, potato and sugarcane disease classes.'
+  - 'The parts that matter most sit around the model: confidence, offline history, slow networks and plain-language guidance.'
+faq:
+  - question: 'What is Zabaan-e-Kissan?'
+    answer: 'Zabaan-e-Kissan is an Urdu-first Android app that helps farmers diagnose crop diseases from a photo, ask questions by voice and check local crop prices. It was my final year project and uses a Keras image classifier, a FastAPI backend and a React Native interface.'
+  - question: 'How does the crop disease detection work?'
+    answer: 'A farmer photographs an affected leaf. The image goes to a Keras classifier trained on 17 classes across wheat, rice, corn, potato and sugarcane. The app returns a likely disease, a confidence score, severity, treatment steps and prevention advice, so the result is guidance rather than a bare label.'
+  - question: 'Does the app work without an internet connection?'
+    answer: 'Partly. Scan history is stored in SQLite on the phone, so earlier diagnoses can be reopened offline. New photo analysis, voice chat and live crop prices need the network. The download site is a static Next.js build, so farmers can still reach it when the API is down.'
 draft: false
 ---
 

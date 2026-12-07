@@ -5,28 +5,38 @@ Posts are Markdown files in `content/blog/`. There is no CMS and no database: ad
 ```md
 ---
 title: 'A title for the post'
+seoTitle: 'A shorter, search-facing title (50-60 characters)'
 description: 'One or two sentences used for the list page, meta description and RSS.'
 date: '2026-12-07'
 updated: '2026-12-07'
 tags: ['React', 'AI']
 cover: '/work/banners/some-project.jpg'
 coverAlt: 'What the cover shows'
+takeaways:
+    - 'The one thing a reader should remember.'
+    - 'A concrete detail search engines and AI answers can quote.'
+faq:
+    - question: 'What is this post about?'
+      answer: 'A direct 40-60 word answer, written to stand alone in a featured snippet.'
 draft: false
 ---
 
 Body text in Markdown.
 ```
 
-| Field         | Required | Notes                                                                                 |
-| ------------- | -------- | ------------------------------------------------------------------------------------- |
-| `title`       | yes      | Used in the list, page heading, `<title>`, social card and structured data.           |
-| `description` | yes      | Meta description, list summary, social card and RSS summary.                          |
-| `date`        | yes      | `YYYY-MM-DD`. Posts are sorted newest first.                                          |
-| `updated`     | no       | `YYYY-MM-DD`. Shown under the title and used for sitemap `lastmod`.                   |
-| `tags`        | no       | Shown after the reading time, used as `article:tag` and schema keywords.              |
-| `cover`       | no       | Path under `public/`, ideally 1600×1000. Used on the list, the post and the OG image. |
-| `coverAlt`    | no       | Describes the cover; defaults to the title.                                           |
-| `draft`       | no       | `true` keeps it out of production; it still renders in `npm run dev`.                 |
+| Field         | Required | Notes                                                                                         |
+| ------------- | -------- | --------------------------------------------------------------------------------------------- |
+| `title`       | yes      | H1 and list title. Narrative is fine; it does not have to match the search query.             |
+| `seoTitle`    | no       | `<title>` and social title, 50-60 characters. Defaults to `title`; the brand is not appended. |
+| `description` | yes      | Meta description, list summary, social card and RSS summary.                                  |
+| `date`        | yes      | `YYYY-MM-DD`. Posts are sorted newest first.                                                  |
+| `updated`     | no       | `YYYY-MM-DD`. Shown under the title and used for sitemap `lastmod`.                           |
+| `tags`        | no       | Shown after the reading time, used as `article:tag` and schema keywords.                      |
+| `cover`       | no       | Path under `public/`, ideally 1600×1000. Used on the list, the post and the OG image.         |
+| `coverAlt`    | no       | Describes the cover; defaults to the title.                                                   |
+| `takeaways`   | no       | 2-4 short lines rendered as "The short version" and used as the schema `abstract`.            |
+| `faq`         | no       | Question/answer pairs rendered as "Common questions" and as `FAQPage` structured data.        |
+| `draft`       | no       | `true` keeps it out of production; it still renders in `npm run dev`.                         |
 
 ## Rules
 

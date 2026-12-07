@@ -1,11 +1,23 @@
 ---
 title: 'One Kotlin codebase for Mac, Android and Android TV'
+seoTitle: 'Compose Multiplatform: One Codebase for Mac and Android TV'
 description: 'What shipping Hyper Stream with Compose Multiplatform taught me about sharing UI across desktop, phones and TV, and where the platforms still disagree.'
 date: '2026-11-28'
 updated: '2026-12-07'
 tags: ['Kotlin', 'Compose Multiplatform', 'Android TV', 'Desktop']
 cover: '/work/banners/hyper-stream.jpg'
 coverAlt: 'Hyper Stream running on desktop and Android TV'
+takeaways:
+  - 'Hyper Stream shares Compose UI, navigation, state and most business logic across five form factors.'
+  - 'Playback, input, storage and packaging stay platform-specific: VLC on desktop, ExoPlayer on Android, D-pad focus on TV.'
+  - 'The TV remote is the constraint that makes the rest of the interface simpler and easier to test.'
+faq:
+  - question: 'Can Compose Multiplatform share one codebase across desktop, Android and Android TV?'
+    answer: 'Yes, for the UI, navigation, state and most business logic. Hyper Stream uses one Kotlin codebase for macOS, Windows, Linux, Android phones and tablets, and Android TV. The parts that touch the operating system, such as playback, input, storage and packaging, still need platform-specific implementations.'
+  - question: "What can't be shared in a Compose Multiplatform app?"
+    answer: 'Playback engines, input handling, packaging and storage. Desktop uses VLC and Android uses ExoPlayer. A phone has touch, a TV has a D-pad and a desktop has a mouse and keyboard. Each build also has its own signing, installer and update path, so those layers stay separate.'
+  - question: 'How do you design a Compose app for a TV remote?'
+    answer: 'Treat focus as part of the model. Every row and tile knows what sits next to it instead of relying on layout order, and each screen keeps the number of focusable elements small. A screen that works with a remote usually works with a keyboard, which also makes it easier to test.'
 draft: false
 ---
 

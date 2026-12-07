@@ -10,8 +10,11 @@ import { FeaturedPost, PostCard } from '../components/Blog/PostCards';
 
 export const metadata: Metadata = pageMeta(
     'Blog: Next.js, AI and Cross-Platform Development Notes',
-    'Practical notes from Abdulahad Hussain on building Next.js and React apps, AI features, React Native and Compose Multiplatform apps, and the decisions behind them.',
-    '/blog'
+    'Practical notes from Abdulahad Hussain on Next.js and React apps, AI features, React Native and Compose Multiplatform, and the decisions behind them.',
+    '/blog',
+    '/opengraph-image',
+    'website',
+    { absoluteTitle: true }
 );
 
 export default function BlogPage() {

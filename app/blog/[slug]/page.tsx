@@ -47,6 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             published: post.date,
             modified: post.updated ?? post.date,
             tags: post.tags,
+            seoTitle: post.seoTitle,
         }
     );
 }
@@ -58,6 +59,16 @@ export default async function BlogPostPage({ params }: Props) {
 
     const url = `${siteConfig.url}/blog/${post.slug}`;
     const related = getRelated(post);
+    const toc = post.faq.length
+        ? [
+              ...post.toc,
+              {
+                  id: 'common-questions',
+                  text: 'Common questions',
+                  depth: 2 as const,
+              },
+          ]
+        : post.toc;
 
     return (
         <main id="main-content" tabIndex={-1}>
@@ -101,7 +112,32 @@ export default async function BlogPostPage({ params }: Props) {
                             inLanguage: 'en',
                             isAccessibleForFree: true,
                             isPartOf: { '@id': `${siteConfig.url}/blog#blog` },
+                            ...(post.takeaways.length > 0 && {
+                                abstract: post.takeaways.join(' '),
+                            }),
+                            ...(post.tags.length > 0 && {
+                                about: post.tags.map((tag) => ({
+                                    '@type': 'Thing',
+                                    name: tag,
+                                })),
+                            }),
                         },
+                        ...(post.faq.length > 0
+                            ? [
+                                  {
+                                      '@type': 'FAQPage',
+                                      '@id': `${url}#faq`,
+                                      mainEntity: post.faq.map((item) => ({
+                                          '@type': 'Question',
+                                          name: item.question,
+                                          acceptedAnswer: {
+                                              '@type': 'Answer',
+                                              text: item.answer,
+                                          },
+                                      })),
+                                  },
+                              ]
+                            : []),
                     ],
                 }}
             />
@@ -198,15 +234,69 @@ export default async function BlogPostPage({ params }: Props) {
                 </figure>
             )}
 
+            {post.takeaways.length > 0 && (
+                <section
+                    aria-labelledby="post-summary"
+                    className="px-6 pt-10 sm:px-10 lg:px-16"
+                >
+                    <div className="mx-auto max-w-5xl">
+                        <div className="border-line bg-panel/50 rounded-xl border p-6 sm:p-8">
+                            <h2
+                                id="post-summary"
+                                className="text-muted font-mono text-[0.6875rem] tracking-[0.2em] uppercase"
+                            >
+                                The short version
+                            </h2>
+                            <ul className="mt-4 grid gap-4 sm:grid-cols-3 sm:gap-6">
+                                {post.takeaways.map((point) => (
+                                    <li
+                                        key={point}
+                                        className="border-accent/60 text-fg/90 border-l-2 pl-3 text-sm leading-relaxed"
+                                    >
+                                        {point}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            )}
+
             <section className="px-6 pt-12 pb-20 sm:px-10 sm:pt-16 lg:px-16">
                 <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-16">
                     <div className="min-w-0">
-                        <TableOfContentsDisclosure items={post.toc} />
+                        <TableOfContentsDisclosure items={toc} />
 
                         <article
                             className="post-body max-w-[68ch]"
                             dangerouslySetInnerHTML={{ __html: post.html }}
                         />
+
+                        {post.faq.length > 0 && (
+                            <section
+                                aria-labelledby="common-questions"
+                                className="border-line mt-14 border-t pt-10"
+                            >
+                                <h2
+                                    id="common-questions"
+                                    className="font-heading text-2xl font-semibold tracking-tight"
+                                >
+                                    Common questions
+                                </h2>
+                                <div className="mt-6 space-y-7">
+                                    {post.faq.map((item) => (
+                                        <div key={item.question}>
+                                            <h3 className="font-heading text-lg leading-snug font-semibold">
+                                                {item.question}
+                                            </h3>
+                                            <p className="text-muted mt-2 leading-relaxed">
+                                                {item.answer}
+                                            </p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </section>
+                        )}
 
                         <div className="border-line mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t pt-6">
                             <ul className="text-muted flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs">
@@ -239,6 +329,22 @@ export default async function BlogPostPage({ params }: Props) {
                                 </p>
                             </div>
                             <div className="flex shrink-0 flex-wrap gap-x-5 gap-y-2 font-mono text-xs sm:ml-auto">
+                                <a
+                                    href={siteConfig.socialLinks[0]}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="hover:text-accent transition-colors"
+                                >
+                                    github
+                                </a>
+                                <a
+                                    href={siteConfig.socialLinks[1]}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="hover:text-accent transition-colors"
+                                >
+                                    linkedin
+                                </a>
                                 <Link
                                     href="/about"
                                     className="hover:text-accent transition-colors"
@@ -272,7 +378,7 @@ export default async function BlogPostPage({ params }: Props) {
 
                     <aside className="hidden lg:block">
                         <div className="sticky top-28">
-                            <TableOfContents items={post.toc} />
+                            <TableOfContents items={toc} />
                             <div className="border-line mt-8 border-t pt-6">
                                 <p className="text-muted font-mono text-[0.6875rem] tracking-[0.2em] uppercase">
                                     building something?

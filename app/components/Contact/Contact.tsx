@@ -76,7 +76,7 @@ const Contact = ({ page = false }: { page?: boolean }) => {
                 <div>
                     {!page && (
                         <SectionHeading
-                            index="08"
+                            index="09"
                             label="contact"
                             title={
                                 <>

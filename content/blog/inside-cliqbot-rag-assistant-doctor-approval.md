@@ -1,11 +1,23 @@
 ---
 title: 'Inside CliqBot: a RAG assistant that waits for a doctor'
+seoTitle: 'CliqBot: A RAG Assistant With Doctor Approval'
 description: 'How an AI assistant inside Zoho Cliq reads messages and scanned files, retrieves approved answers, and keeps a doctor in the loop before replying.'
 date: '2026-11-16'
 updated: '2026-12-07'
 tags: ['AI', 'RAG', 'AdonisJS', 'PostgreSQL']
 cover: '/work/banners/cliqbot.jpg'
 coverAlt: 'CliqBot assistant, admin dashboard and mobile approval app'
+takeaways:
+  - 'CliqBot drafts answers inside Zoho Cliq, but a doctor must approve each one before it is sent.'
+  - 'Only approved answers enter pgvector memory, so retrieval improves instead of repeating guesses.'
+  - 'Most of the work is operational: OCR quality, provider adapters, visible queues and an approval audit trail.'
+faq:
+  - question: 'What is CliqBot?'
+    answer: "CliqBot is an AI assistant inside a clinic's Zoho Cliq workspace. It reads messages and scanned documents, retrieves previously approved answers from a pgvector index, drafts a response and sends it to a doctor's phone for approval. Only approved answers reach the channel and the memory index."
+  - question: 'Why does CliqBot require doctor approval?'
+    answer: 'A wrong answer in a clinic is a liability, not a bad demo. Making approval mandatory turns every answer into a job with a state, lets the model fail safely and keeps unverified guesses out of the retrieval set. It also creates a record of who approved what, when and whether they edited it.'
+  - question: 'How does CliqBot handle scanned documents?'
+    answer: 'Images and PDFs go through OCR before retrieval. Tesseract is the default, with Google Vision or AWS Textract available for harder documents. The pipeline checks whether OCR quality is good enough and tells the doctor when it is not, instead of passing noise to the model.'
 draft: false
 ---
 

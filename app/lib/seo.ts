@@ -46,14 +46,17 @@ export const breadcrumbs = (items: { name: string; path: string }[]) => ({
 
 // Title, description, canonical URL and link-preview tags in one place, so they never disagree.
 // A page that sets openGraph replaces the root one, so the preview image has to be set here too.
+// `absoluteTitle` skips the layout's "| Abdulahad Hussain" suffix when a page needs the full
+// 50-60 characters for its own keywords instead of repeating the brand Google already shows.
 export const pageMeta = (
     title: string,
     description: string,
     path: string,
     image = '/opengraph-image',
-    type: 'website' | 'article' = 'website'
+    type: 'website' | 'article' = 'website',
+    { absoluteTitle = false }: { absoluteTitle?: boolean } = {}
 ) => ({
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: {
         canonical: path,
@@ -64,18 +67,30 @@ export const pageMeta = (
         title: `${title} | ${siteConfig.name}`,
         description,
         url: path,
-        images: [{ url: image, width: 1200, height: 630, alt: title }],
+        siteName: siteConfig.siteName,
+        locale: 'en_US',
+        images: [
+            {
+                url: image,
+                width: 1200,
+                height: 630,
+                alt: title,
+                type: 'image/png',
+            },
+        ],
     },
     twitter: {
         card: 'summary_large_image' as const,
         title: `${title} | ${siteConfig.name}`,
         description,
+        site: '@abdulahadhussain',
         creator: '@abdulahadhussain',
         images: [{ url: image, alt: title }],
     },
 });
 
 // Article metadata: the extra fields search engines and social previews use for a post.
+// `seoTitle` is the search-facing title; the on-page H1 can stay narrative.
 export const articleMeta = (
     title: string,
     description: string,
@@ -85,9 +100,18 @@ export const articleMeta = (
         published,
         modified,
         tags,
-    }: { published: string; modified: string; tags: string[] }
+        seoTitle,
+    }: {
+        published: string;
+        modified: string;
+        tags: string[];
+        seoTitle?: string;
+    }
 ) => {
-    const base = pageMeta(title, description, path, image, 'article');
+    const searchTitle = seoTitle ?? title;
+    const base = pageMeta(searchTitle, description, path, image, 'article', {
+        absoluteTitle: true,
+    });
     return {
         ...base,
         openGraph: {

@@ -11,9 +11,12 @@ const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export type TocItem = { id: string; text: string; depth: 2 | 3 };
 
+export type FaqItem = { question: string; answer: string };
+
 export type PostMeta = {
     slug: string;
     title: string;
+    seoTitle: string;
     description: string;
     date: string;
     updated: string | null;
@@ -21,6 +24,8 @@ export type PostMeta = {
     readingTime: number;
     cover: string | null;
     coverAlt: string;
+    takeaways: string[];
+    faq: FaqItem[];
     draft: boolean;
 };
 
@@ -152,9 +157,29 @@ function readPost(file: string): Post | null {
         prepareImages(marked.parse(content, { async: false }) as string)
     );
 
+    const takeaways = Array.isArray(data.takeaways)
+        ? data.takeaways.map(String).filter(Boolean)
+        : [];
+    const faq: FaqItem[] = Array.isArray(data.faq)
+        ? data.faq
+              .filter(
+                  (item): item is { question: unknown; answer: unknown } =>
+                      typeof item === 'object' &&
+                      item !== null &&
+                      'question' in item &&
+                      'answer' in item
+              )
+              .map((item) => ({
+                  question: String(item.question),
+                  answer: String(item.answer),
+              }))
+              .filter((item) => item.question && item.answer)
+        : [];
+
     return {
         slug,
         title: String(data.title),
+        seoTitle: String(data.seoTitle ?? data.title),
         description: String(data.description),
         date: new Date(String(data.date)).toISOString(),
         updated: data.updated
@@ -167,6 +192,8 @@ function readPost(file: string): Post | null {
         ),
         cover,
         coverAlt: String(data.coverAlt ?? data.title),
+        takeaways,
+        faq,
         draft,
         html,
         toc,
@@ -176,6 +203,7 @@ function readPost(file: string): Post | null {
 const metaOf = (post: Post): PostMeta => ({
     slug: post.slug,
     title: post.title,
+    seoTitle: post.seoTitle,
     description: post.description,
     date: post.date,
     updated: post.updated,
@@ -183,6 +211,8 @@ const metaOf = (post: Post): PostMeta => ({
     readingTime: post.readingTime,
     cover: post.cover,
     coverAlt: post.coverAlt,
+    takeaways: post.takeaways,
+    faq: post.faq,
     draft: post.draft,
 });
 
