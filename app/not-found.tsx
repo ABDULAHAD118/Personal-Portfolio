@@ -5,6 +5,7 @@ export default function NotFound() {
     return (
         <main
             id="main-content"
+            tabIndex={-1}
             className="relative isolate flex min-h-svh flex-col justify-center overflow-hidden px-6 pt-32 pb-24 sm:px-10 lg:px-16"
         >
             <div

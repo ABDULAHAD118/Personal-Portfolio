@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMeta(
 
 export default function EducationPage() {
     return (
-        <main id="main-content">
+        <main id="main-content" tabIndex={-1}>
             <PageHeader
                 path={[{ label: 'education' }]}
                 title={

@@ -80,7 +80,7 @@ export default async function ProjectPage({ params }: Props) {
     const num = () => String(++section).padStart(2, '0');
 
     return (
-        <main id="main-content">
+        <main id="main-content" tabIndex={-1}>
             <JsonLd
                 data={{
                     '@graph': [

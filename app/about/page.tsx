@@ -24,7 +24,7 @@ const infoIcons = [CodeXml, GraduationCap, FolderGit2];
 
 export default function AboutPage() {
     return (
-        <main id="main-content">
+        <main id="main-content" tabIndex={-1}>
             <PageHeader
                 path={[{ label: 'about' }]}
                 title={

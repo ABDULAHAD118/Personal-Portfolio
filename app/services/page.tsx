@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMeta(
 
 export default function ServicesPage() {
     return (
-        <main id="main-content">
+        <main id="main-content" tabIndex={-1}>
             <PageHeader
                 path={[{ label: 'services' }]}
                 title={
