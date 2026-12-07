@@ -21,7 +21,7 @@ const issuers = Object.entries(
 
 export default function CertificatesPage() {
     return (
-        <main>
+        <main id="main-content" tabIndex={-1}>
             <PageHeader
                 path={[{ label: 'certificates' }]}
                 title={

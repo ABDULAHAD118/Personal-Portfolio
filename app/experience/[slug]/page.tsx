@@ -38,7 +38,7 @@ export default async function ExperienceDetailPage({ params }: Props) {
             : [];
 
     return (
-        <main>
+        <main id="main-content" tabIndex={-1}>
             <PageHeader
                 path={[
                     { label: 'experience', href: '/experience' },

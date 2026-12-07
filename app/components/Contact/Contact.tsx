@@ -13,7 +13,7 @@ import SectionHeading from '../ui/SectionHeading';
 import { slideIn } from '@/app/lib/motion';
 
 const field =
-    'bg-panel border-line placeholder:text-muted/70 focus:border-accent w-full rounded-lg border px-4 py-3 text-sm outline-none transition-colors';
+    'bg-panel border-line placeholder:text-muted/70 focus:border-accent w-full rounded-lg border px-4 py-3 text-sm transition-colors';
 const label = 'text-muted mb-2 block font-mono text-xs';
 
 const Contact = ({ page = false }: { page?: boolean }) => {

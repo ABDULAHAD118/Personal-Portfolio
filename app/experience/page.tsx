@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMeta(
 
 export default function ExperiencePage() {
     return (
-        <main>
+        <main id="main-content" tabIndex={-1}>
             <PageHeader
                 path={[{ label: 'experience' }]}
                 title={
