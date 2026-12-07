@@ -62,6 +62,7 @@ ${experienceData.map((e) => `- [${e.role} at ${e.company}](${u}/experience/${e.s
 - [Work](${u}/work)
 - [Services](${u}/services)
 - [Experience](${u}/experience)
+- [Education](${u}/education)
 - [Certificates](${u}/certificates)
 - [Contact](${u}/contact)
 - [Resume (PDF)](${u}/Abdulahad-Hussain-Resume.pdf)

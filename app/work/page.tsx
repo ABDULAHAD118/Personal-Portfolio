@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
-import { pageMeta } from '@/app/lib/seo';
+import { breadcrumbs, pageMeta } from '@/app/lib/seo';
 import { workData } from '@/assets/assets';
 import PageHeader from '../components/ui/PageHeader';
 import ProjectTile from '../components/Work/ProjectTile';
+import JsonLd from '../components/ui/JsonLd';
 
 export const metadata: Metadata = pageMeta(
     'Projects: Next.js, React, Node.js & AI Apps',
@@ -26,6 +27,7 @@ const groups = [
 export default function WorkPage() {
     return (
         <main id="main-content" tabIndex={-1}>
+            <JsonLd data={breadcrumbs([{ name: 'Work', path: '/work' }])} />
             <PageHeader
                 path={[{ label: 'work' }]}
                 title={

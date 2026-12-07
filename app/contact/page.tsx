@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
-import { pageMeta } from '@/app/lib/seo';
+import { breadcrumbs, pageMeta } from '@/app/lib/seo';
 import Contact from '../components/Contact/Contact';
 import PageHeader from '../components/ui/PageHeader';
+import JsonLd from '../components/ui/JsonLd';
 
 export const metadata: Metadata = pageMeta(
     'Contact & Hire a Full Stack Developer',
@@ -31,6 +32,24 @@ const faqs = [
 export default function ContactPage() {
     return (
         <main id="main-content" tabIndex={-1}>
+            <JsonLd
+                data={{
+                    '@graph': [
+                        breadcrumbs([{ name: 'Contact', path: '/contact' }]),
+                        {
+                            '@type': 'FAQPage',
+                            mainEntity: faqs.map((f) => ({
+                                '@type': 'Question',
+                                name: f.q,
+                                acceptedAnswer: {
+                                    '@type': 'Answer',
+                                    text: f.a,
+                                },
+                            })),
+                        },
+                    ],
+                }}
+            />
             <PageHeader
                 path={[{ label: 'contact' }]}
                 title={

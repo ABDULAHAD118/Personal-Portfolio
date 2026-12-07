@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
-import { pageMeta } from '@/app/lib/seo';
+import { breadcrumbs, pageMeta } from '@/app/lib/seo';
 import Education from '../components/Education/Education';
 import PageHeader from '../components/ui/PageHeader';
+import JsonLd from '../components/ui/JsonLd';
 
 export const metadata: Metadata = pageMeta(
     'Education: Computer Science at UET Lahore',
@@ -12,6 +13,9 @@ export const metadata: Metadata = pageMeta(
 export default function EducationPage() {
     return (
         <main id="main-content" tabIndex={-1}>
+            <JsonLd
+                data={breadcrumbs([{ name: 'Education', path: '/education' }])}
+            />
             <PageHeader
                 path={[{ label: 'education' }]}
                 title={
