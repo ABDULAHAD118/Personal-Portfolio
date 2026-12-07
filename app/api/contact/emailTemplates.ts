@@ -18,6 +18,20 @@ const SOCIALS = {
 
 const SITE_URL = siteConfig.url;
 
+// Visitor input is rendered inside HTML: escape it so a message can't inject links or images.
+const esc = (value: string) =>
+    value.replace(
+        /[&<>"']/g,
+        (ch) =>
+            ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;',
+            })[ch] ?? ch
+    );
+
 const BORDER = 'border-collapse:collapse;';
 const FONT = "font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;";
 
@@ -90,7 +104,7 @@ export function buildOwnerEmail(data: ContactData): string {
                       <tr>
                         <td style="padding:14px 18px;">
                           <p style="margin:0 0 2px;color:#9ca3af;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;${FONT}">From</p>
-                          <p style="margin:0;color:#111827;font-size:16px;font-weight:700;${FONT}">${data.name}</p>
+                          <p style="margin:0;color:#111827;font-size:16px;font-weight:700;${FONT}">${esc(data.name)}</p>
                         </td>
                       </tr>
                     </table>
@@ -102,7 +116,7 @@ export function buildOwnerEmail(data: ContactData): string {
                       <tr>
                         <td style="padding:14px 18px;">
                           <p style="margin:0 0 2px;color:#9ca3af;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;${FONT}">Email</p>
-                          <a href="mailto:${data.email}" style="margin:0;color:#7c3aed;font-size:14px;font-weight:600;text-decoration:none;${FONT}">${data.email}</a>
+                          <a href="mailto:${esc(data.email)}" style="margin:0;color:#7c3aed;font-size:14px;font-weight:600;text-decoration:none;${FONT}">${esc(data.email)}</a>
                         </td>
                       </tr>
                     </table>
@@ -117,7 +131,7 @@ export function buildOwnerEmail(data: ContactData): string {
                           <table role="presentation" cellpadding="0" cellspacing="0" style="${BORDER}">
                             <tr>
                               <td style="padding:5px 14px;background-color:#f3e8ff;border-radius:6px;${FONT}">
-                                <span style="color:#7c3aed;font-size:12px;font-weight:700;">${data.service}</span>
+                                <span style="color:#7c3aed;font-size:12px;font-weight:700;">${esc(data.service)}</span>
                               </td>
                             </tr>
                           </table>
@@ -132,7 +146,7 @@ export function buildOwnerEmail(data: ContactData): string {
                       <tr>
                         <td style="padding:18px;">
                           <p style="margin:0 0 6px;color:#9ca3af;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;${FONT}">Message</p>
-                          <p style="margin:0;color:#111827;font-size:14px;line-height:1.75;white-space:pre-wrap;${FONT}">${data.message}</p>
+                          <p style="margin:0;color:#111827;font-size:14px;line-height:1.75;white-space:pre-wrap;${FONT}">${esc(data.message)}</p>
                         </td>
                       </tr>
                     </table>
@@ -167,7 +181,7 @@ export function buildAutoReplyEmail(data: ContactData): string {
           <tr>
             <td style="background-color:#7c3aed;padding:40px 40px 36px;text-align:center;">
               <p style="margin:0 0 4px;color:rgba(255,255,255,0.7);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;${FONT}">Abdulahad Hussain</p>
-              <h1 style="margin:0;color:#ffffff;font-size:24px;font-weight:700;${FONT}letter-spacing:-0.3px;">Thank You, ${data.name}!</h1>
+              <h1 style="margin:0;color:#ffffff;font-size:24px;font-weight:700;${FONT}letter-spacing:-0.3px;">Thank You, ${esc(data.name)}!</h1>
               <p style="margin:10px 0 0;color:rgba(255,255,255,0.8);font-size:14px;${FONT}">I&rsquo;ve received your message</p>
             </td>
           </tr>
@@ -177,14 +191,14 @@ export function buildAutoReplyEmail(data: ContactData): string {
                 <tr>
                   <td style="padding:0 0 20px;${FONT}">
                     <p style="margin:0;color:#111827;font-size:15px;line-height:1.7;">
-                      Hi <strong>${data.name}</strong>,
+                      Hi <strong>${esc(data.name)}</strong>,
                     </p>
                   </td>
                 </tr>
                 <tr>
                   <td style="padding:0 0 20px;${FONT}">
                     <p style="margin:0;color:#6b7280;font-size:15px;line-height:1.7;">
-                      Thank you for reaching out! I have received your message regarding <strong style="color:#7c3aed;">${data.service}</strong> and will get back to you as soon as possible.
+                      Thank you for reaching out! I have received your message regarding <strong style="color:#7c3aed;">${esc(data.service)}</strong> and will get back to you as soon as possible.
                     </p>
                   </td>
                 </tr>

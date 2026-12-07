@@ -6,6 +6,7 @@ import toast from 'react-hot-toast';
 import { ChevronDown, Mail, MapPin, Send } from 'lucide-react';
 import { serviceData } from '@/assets/assets';
 import { siteConfig } from '@/app/lib/site-config';
+import { CONTACT_LIMITS } from '@/app/lib/contact';
 import { socials } from '@/app/lib/content';
 import TechIcon from '../ui/TechIcon';
 import SectionHeading from '../ui/SectionHeading';
@@ -32,6 +33,8 @@ const Contact = ({ page = false }: { page?: boolean }) => {
             email: formData.get('email') as string,
             service: formData.get('service') as string,
             message: formData.get('message') as string,
+            // Hidden from people; only bots fill this in.
+            website: formData.get('website') as string,
         };
 
         const loadingToast = toast.loading('Sending your message...');
@@ -193,6 +196,20 @@ const Contact = ({ page = false }: { page?: boolean }) => {
                         abdulahad
                     </p>
 
+                    <div
+                        aria-hidden
+                        className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden"
+                    >
+                        <label htmlFor="contact-website">Website</label>
+                        <input
+                            id="contact-website"
+                            type="text"
+                            name="website"
+                            tabIndex={-1}
+                            autoComplete="off"
+                        />
+                    </div>
+
                     <div className="grid gap-5 sm:grid-cols-2">
                         <div>
                             <label htmlFor="contact-name" className={label}>
@@ -205,6 +222,7 @@ const Contact = ({ page = false }: { page?: boolean }) => {
                                 autoComplete="name"
                                 placeholder="Your name"
                                 className={field}
+                                maxLength={CONTACT_LIMITS.name}
                                 required
                             />
                         </div>
@@ -219,6 +237,7 @@ const Contact = ({ page = false }: { page?: boolean }) => {
                                 autoComplete="email"
                                 placeholder="you@company.com"
                                 className={field}
+                                maxLength={CONTACT_LIMITS.email}
                                 required
                             />
                         </div>
@@ -262,6 +281,7 @@ const Contact = ({ page = false }: { page?: boolean }) => {
                             placeholder="Tell me a bit about what you need..."
                             className={`${field} resize-y`}
                             rows={6}
+                            maxLength={CONTACT_LIMITS.message}
                             required
                         />
                     </div>
