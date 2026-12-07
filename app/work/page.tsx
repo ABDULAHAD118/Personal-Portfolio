@@ -25,7 +25,7 @@ const groups = [
 
 export default function WorkPage() {
     return (
-        <main>
+        <main id="main-content">
             <PageHeader
                 path={[{ label: 'work' }]}
                 title={

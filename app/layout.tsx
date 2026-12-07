@@ -123,6 +123,12 @@ export default function RootLayout({
                 <script dangerouslySetInnerHTML={{ __html: themeScript }} />
             </head>
             <body className="overflow-x-hidden font-sans leading-8 antialiased">
+                <a
+                    href="#main-content"
+                    className="bg-accent text-on-accent fixed top-3 left-3 z-[100] -translate-y-24 rounded-md px-4 py-2 font-mono text-sm transition-transform focus:translate-y-0"
+                >
+                    skip to content
+                </a>
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{

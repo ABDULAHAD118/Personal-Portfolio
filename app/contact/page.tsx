@@ -30,7 +30,7 @@ const faqs = [
 
 export default function ContactPage() {
     return (
-        <main>
+        <main id="main-content">
             <PageHeader
                 path={[{ label: 'contact' }]}
                 title={

@@ -1,7 +1,8 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useLenis } from 'lenis/react';
 import {
     AnimatePresence,
     motion,
@@ -17,9 +18,60 @@ const Navbar = () => {
     const [hidden, setHidden] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
+    const menuRef = useRef<HTMLDivElement>(null);
+    const triggerRef = useRef<HTMLButtonElement>(null);
+    const lenis = useLenis();
     const pathname = usePathname();
     const isActive = (href: string) =>
         pathname === href || pathname.startsWith(`${href}/`);
+
+    const closeMenu = () => {
+        setMenuOpen(false);
+        triggerRef.current?.focus();
+    };
+
+    // While the menu is open, stop the page behind it (Lenis included) and close it on desktop resize.
+    useEffect(() => {
+        if (!menuOpen) return;
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        lenis?.stop();
+        const onResize = () => {
+            if (window.matchMedia('(min-width: 1024px)').matches) {
+                setMenuOpen(false);
+                triggerRef.current?.focus();
+            }
+        };
+        window.addEventListener('resize', onResize);
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            lenis?.start();
+            window.removeEventListener('resize', onResize);
+        };
+    }, [menuOpen, lenis]);
+
+    // Keep Tab inside the dialog, and let Escape close it.
+    const trapFocus = (event: React.KeyboardEvent<HTMLDivElement>) => {
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            closeMenu();
+            return;
+        }
+        if (event.key !== 'Tab' || !menuRef.current) return;
+        const focusable = menuRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled])'
+        );
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    };
 
     useMotionValueEvent(scrollY, 'change', (y) => {
         const prev = scrollY.getPrevious() ?? 0;
@@ -97,10 +149,13 @@ const Navbar = () => {
                             hire-me
                         </Link>
                         <button
+                            ref={triggerRef}
                             type="button"
                             onClick={() => setMenuOpen(true)}
                             aria-label="Open navigation menu"
                             aria-expanded={menuOpen}
+                            aria-controls="mobile-navigation"
+                            aria-haspopup="dialog"
                             className="border-line grid size-9 cursor-pointer place-items-center rounded-full border lg:hidden"
                         >
                             <svg
@@ -124,6 +179,8 @@ const Navbar = () => {
             <AnimatePresence>
                 {menuOpen && (
                     <motion.div
+                        ref={menuRef}
+                        id="mobile-navigation"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
@@ -131,13 +188,11 @@ const Navbar = () => {
                         role="dialog"
                         aria-modal="true"
                         aria-label="Navigation menu"
-                        onKeyDown={(e) =>
-                            e.key === 'Escape' && setMenuOpen(false)
-                        }
+                        onKeyDown={trapFocus}
                     >
                         <button
                             type="button"
-                            onClick={() => setMenuOpen(false)}
+                            onClick={closeMenu}
                             autoFocus
                             aria-label="Close navigation menu"
                             className="border-line ml-auto grid size-9 cursor-pointer place-items-center rounded-full border"
@@ -166,7 +221,7 @@ const Navbar = () => {
                                 >
                                     <Link
                                         href={link.href}
-                                        onClick={() => setMenuOpen(false)}
+                                        onClick={closeMenu}
                                         className="font-heading flex items-baseline gap-3 py-2 text-4xl font-semibold"
                                     >
                                         <span className="text-accent font-mono text-sm">

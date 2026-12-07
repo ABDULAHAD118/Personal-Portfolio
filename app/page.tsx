@@ -23,7 +23,7 @@ export default function Home() {
     }, []);
 
     return (
-        <main>
+        <main id="main-content">
             <JsonLd data={homeStructuredData()} />
             <Header />
             <About />
