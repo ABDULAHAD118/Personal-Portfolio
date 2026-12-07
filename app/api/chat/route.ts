@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import { CHATBOT_SYSTEM_INSTRUCTION, QUICK_ANSWERS } from '@/app/lib/chatbot-knowledge';
 import { QUICK_PROMPTS } from '@/app/lib/quick-prompts';
+import { clientKey, rateLimit } from '@/app/lib/rate-limit';
 
 // Groq is tried first because it starts answering in well under a second; Gemini is the backup.
 const GROQ_MODELS = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b'];
@@ -116,6 +117,33 @@ async function startStream(chunks: AsyncIterable<string>) {
 
 // Replies are streamed as plain text chunks; errors before the first chunk come back as JSON.
 export async function POST(request: Request) {
+    // Each answer costs provider tokens, so stop one client from looping through the models.
+    const limited = rateLimit(
+        `chat:${clientKey(request)}`,
+        30,
+        10 * 60 * 1000
+    );
+    if (!limited.ok) {
+        return NextResponse.json(
+            {
+                success: false,
+                message: 'Too many questions. Please try again in a few minutes.',
+            },
+            {
+                status: 429,
+                headers: { 'Retry-After': String(limited.retryAfter) },
+            }
+        );
+    }
+
+    const length = Number(request.headers.get('content-length') ?? 0);
+    if (length > 64_000) {
+        return NextResponse.json(
+            { success: false, message: 'That message is too long.' },
+            { status: 413 }
+        );
+    }
+
     let history: Turn[];
     try {
         const { messages, message } = await request.json();

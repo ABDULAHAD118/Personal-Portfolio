@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { pageMeta } from '@/app/lib/seo';
+import { breadcrumbs, pageMeta } from '@/app/lib/seo';
 import Link from 'next/link';
 import { ArrowUpRight, Layers } from 'lucide-react';
 import { serviceData } from '@/assets/assets';
@@ -7,6 +7,7 @@ import { serviceIcons } from '../lib/service-icons';
 import PageHeader from '../components/ui/PageHeader';
 import StackTags from '../components/ui/StackTags';
 import ProcessSection from '../components/Services/ProcessSection';
+import JsonLd from '../components/ui/JsonLd';
 
 export const metadata: Metadata = pageMeta(
     'Web, SaaS, Mobile & AI Development Services',
@@ -16,7 +17,10 @@ export const metadata: Metadata = pageMeta(
 
 export default function ServicesPage() {
     return (
-        <main>
+        <main id="main-content" tabIndex={-1}>
+            <JsonLd
+                data={breadcrumbs([{ name: 'Services', path: '/services' }])}
+            />
             <PageHeader
                 path={[{ label: 'services' }]}
                 title={

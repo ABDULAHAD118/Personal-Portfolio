@@ -22,6 +22,18 @@ export const byline = `By ${siteConfig.name}, full stack developer in Lahore, Pa
 
 export const personRef = { '@id': `${siteConfig.url}/#person` };
 
+// Google's article rich results expect a publisher with a logo, separate from the author.
+export const publisherRef = {
+    '@type': 'Organization',
+    '@id': `${siteConfig.url}/#publisher`,
+    name: siteConfig.name,
+    url: siteConfig.url,
+    logo: {
+        '@type': 'ImageObject',
+        url: siteConfig.profileImage,
+    },
+};
+
 export const breadcrumbs = (items: { name: string; path: string }[]) => ({
     '@type': 'BreadcrumbList',
     itemListElement: [{ name: 'Home', path: '' }, ...items].map((item, i) => ({
@@ -34,25 +46,82 @@ export const breadcrumbs = (items: { name: string; path: string }[]) => ({
 
 // Title, description, canonical URL and link-preview tags in one place, so they never disagree.
 // A page that sets openGraph replaces the root one, so the preview image has to be set here too.
+// `absoluteTitle` skips the layout's "| Abdulahad Hussain" suffix when a page needs the full
+// 50-60 characters for its own keywords instead of repeating the brand Google already shows.
 export const pageMeta = (
     title: string,
     description: string,
     path: string,
-    image = '/opengraph-image'
+    image = '/opengraph-image',
+    type: 'website' | 'article' = 'website',
+    { absoluteTitle = false }: { absoluteTitle?: boolean } = {}
 ) => ({
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: path },
+    alternates: {
+        canonical: path,
+        types: { 'application/rss+xml': '/rss.xml' },
+    },
     openGraph: {
+        type,
         title: `${title} | ${siteConfig.name}`,
         description,
         url: path,
-        images: [image],
+        siteName: siteConfig.siteName,
+        locale: 'en_US',
+        images: [
+            {
+                url: image,
+                width: 1200,
+                height: 630,
+                alt: title,
+                type: 'image/png',
+            },
+        ],
     },
     twitter: {
         card: 'summary_large_image' as const,
         title: `${title} | ${siteConfig.name}`,
         description,
-        images: [image],
+        site: '@abdulahadhussain',
+        creator: '@abdulahadhussain',
+        images: [{ url: image, alt: title }],
     },
 });
+
+// Article metadata: the extra fields search engines and social previews use for a post.
+// `seoTitle` is the search-facing title; the on-page H1 can stay narrative.
+export const articleMeta = (
+    title: string,
+    description: string,
+    path: string,
+    image: string,
+    {
+        published,
+        modified,
+        tags,
+        seoTitle,
+    }: {
+        published: string;
+        modified: string;
+        tags: string[];
+        seoTitle?: string;
+    }
+) => {
+    const searchTitle = seoTitle ?? title;
+    const base = pageMeta(searchTitle, description, path, image, 'article', {
+        absoluteTitle: true,
+    });
+    return {
+        ...base,
+        openGraph: {
+            ...base.openGraph,
+            type: 'article' as const,
+            publishedTime: published,
+            modifiedTime: modified,
+            authors: [`${siteConfig.url}/about`],
+            tags,
+            section: 'Engineering',
+        },
+    };
+};

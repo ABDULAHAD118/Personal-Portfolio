@@ -27,6 +27,8 @@ const shownScreens = (p: Project) =>
     );
 
 export const dynamicParams = false;
+// Re-render hourly so a new GitHub release appears without a redeploy.
+export const revalidate = 3600;
 
 export function generateStaticParams() {
     return workData.map((p) => ({ slug: p.slug }));
@@ -44,7 +46,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             title,
             project.seoDescription ?? project.summary,
             `/work/${project.slug}`,
-            project.bgImage ?? shownScreens(project)[0]?.src
+            project.bgImage ?? shownScreens(project)[0]?.src,
+            'article'
         ),
         ...(project.app && {
             keywords: [
@@ -80,7 +83,7 @@ export default async function ProjectPage({ params }: Props) {
     const num = () => String(++section).padStart(2, '0');
 
     return (
-        <main>
+        <main id="main-content" tabIndex={-1}>
             <JsonLd
                 data={{
                     '@graph': [

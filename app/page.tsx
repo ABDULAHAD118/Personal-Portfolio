@@ -1,5 +1,3 @@
-'use client';
-import { useEffect } from 'react';
 import About from './components/About/About';
 import Tools from './components/Tools/Tools';
 import Contact from './components/Contact/Contact';
@@ -11,20 +9,14 @@ import Services from './components/Services/Services';
 import Work from './components/Work/Work';
 import JsonLd from './components/ui/JsonLd';
 import { homeStructuredData } from './lib/schema';
+import ScrollReset from './components/Home/ScrollReset';
+import WritingTeaser from './components/Blog/WritingTeaser';
 
 export default function Home() {
-    useEffect(() => {
-        if (!window.location.hash) {
-            if ('scrollRestoration' in window.history) {
-                window.history.scrollRestoration = 'manual';
-            }
-            window.scrollTo(0, 0);
-        }
-    }, []);
-
     return (
-        <main>
+        <main id="main-content" tabIndex={-1}>
             <JsonLd data={homeStructuredData()} />
+            <ScrollReset />
             <Header />
             <About />
             <Work />
@@ -33,6 +25,7 @@ export default function Home() {
             <Tools />
             <Services />
             <Certificates />
+            <WritingTeaser />
             <Contact />
         </main>
     );

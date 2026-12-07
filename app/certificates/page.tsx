@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
-import { pageMeta } from '@/app/lib/seo';
+import { breadcrumbs, pageMeta } from '@/app/lib/seo';
 import { certificateData } from '@/assets/assets';
 import PageHeader from '../components/ui/PageHeader';
 import CertificateBook from '../components/Certificates/CertificateBook';
+import JsonLd from '../components/ui/JsonLd';
 
 export const metadata: Metadata = pageMeta(
     'Certificates: React, Node.js, MongoDB & AI',
@@ -21,7 +22,12 @@ const issuers = Object.entries(
 
 export default function CertificatesPage() {
     return (
-        <main>
+        <main id="main-content" tabIndex={-1}>
+            <JsonLd
+                data={breadcrumbs([
+                    { name: 'Certificates', path: '/certificates' },
+                ])}
+            />
             <PageHeader
                 path={[{ label: 'certificates' }]}
                 title={

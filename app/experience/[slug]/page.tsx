@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { pageMeta } from '@/app/lib/seo';
+import { breadcrumbs, pageMeta } from '@/app/lib/seo';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
@@ -7,6 +7,7 @@ import { experienceData, workData } from '@/assets/assets';
 import PageHeader from '../../components/ui/PageHeader';
 import StackTags from '../../components/ui/StackTags';
 import ProjectTile from '../../components/Work/ProjectTile';
+import JsonLd from '../../components/ui/JsonLd';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,7 +24,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return pageMeta(
         `${job.role} at ${job.company}`,
         job.summary,
-        `/experience/${job.slug}`
+        `/experience/${job.slug}`,
+        undefined,
+        'article'
     );
 }
 
@@ -38,7 +41,16 @@ export default async function ExperienceDetailPage({ params }: Props) {
             : [];
 
     return (
-        <main>
+        <main id="main-content" tabIndex={-1}>
+            <JsonLd
+                data={breadcrumbs([
+                    { name: 'Experience', path: '/experience' },
+                    {
+                        name: `${job.role} at ${job.company}`,
+                        path: `/experience/${job.slug}`,
+                    },
+                ])}
+            />
             <PageHeader
                 path={[
                     { label: 'experience', href: '/experience' },

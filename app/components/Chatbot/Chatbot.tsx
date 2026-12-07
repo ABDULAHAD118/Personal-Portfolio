@@ -457,7 +457,7 @@ export default function Chatbot() {
                             placeholder="ask about skills, projects, experience..."
                             aria-label="Message Jinny"
                             disabled={isLoading}
-                            className="placeholder:text-muted/70 min-w-0 flex-1 bg-transparent py-2 font-mono text-xs outline-none"
+                            className="placeholder:text-muted/70 min-w-0 flex-1 bg-transparent py-2 font-mono text-xs"
                             maxLength={300}
                         />
                         <button

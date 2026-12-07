@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
-import { pageMeta } from '@/app/lib/seo';
+import { breadcrumbs, pageMeta } from '@/app/lib/seo';
 import Link from 'next/link';
 import { ArrowUpRight, Briefcase } from 'lucide-react';
 import { experienceData } from '@/assets/assets';
 import PageHeader from '../components/ui/PageHeader';
 import StackTags from '../components/ui/StackTags';
+import JsonLd from '../components/ui/JsonLd';
 
 export const metadata: Metadata = pageMeta(
     'Experience: Full Stack Software Engineer at BitLogicx',
@@ -14,7 +15,12 @@ export const metadata: Metadata = pageMeta(
 
 export default function ExperiencePage() {
     return (
-        <main>
+        <main id="main-content" tabIndex={-1}>
+            <JsonLd
+                data={breadcrumbs([
+                    { name: 'Experience', path: '/experience' },
+                ])}
+            />
             <PageHeader
                 path={[{ label: 'experience' }]}
                 title={

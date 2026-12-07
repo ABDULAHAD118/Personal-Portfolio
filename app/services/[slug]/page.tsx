@@ -70,7 +70,7 @@ export default async function ServiceDetailPage({ params }: Props) {
     ];
 
     return (
-        <main>
+        <main id="main-content" tabIndex={-1}>
             <JsonLd
                 data={{
                     '@graph': [

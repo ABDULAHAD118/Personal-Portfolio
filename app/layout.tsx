@@ -10,7 +10,7 @@ import './globals.css';
 import SmoothScroll from './components/providers/SmoothScroll';
 import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer/Footer';
-import Chatbot from './components/Chatbot/Chatbot';
+import Chatbot from './components/Chatbot/ChatbotLoader';
 
 // Runs before paint: dark by default, light only if the visitor chose it (read by app/lib/use-theme.ts).
 const themeScript = `try{document.documentElement.classList.toggle('dark',localStorage.getItem('theme')!=='light')}catch(e){}`;
@@ -40,6 +40,9 @@ export const metadata: Metadata = {
     keywords: siteConfig.keywords,
     alternates: {
         canonical: '/',
+        types: {
+            'application/rss+xml': '/rss.xml',
+        },
     },
     openGraph: {
         type: 'profile',
@@ -123,6 +126,12 @@ export default function RootLayout({
                 <script dangerouslySetInnerHTML={{ __html: themeScript }} />
             </head>
             <body className="overflow-x-hidden font-sans leading-8 antialiased">
+                <a
+                    href="#main-content"
+                    className="bg-accent text-on-accent fixed top-3 left-3 z-[100] -translate-y-24 rounded-md px-4 py-2 font-mono text-sm transition-transform focus:translate-y-0"
+                >
+                    skip to content
+                </a>
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
