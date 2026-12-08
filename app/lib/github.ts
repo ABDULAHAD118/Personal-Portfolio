@@ -36,7 +36,7 @@ export async function latestDownloads(
         version: release?.tag_name.replace(/^v/, ''),
         downloads: p.downloads.map((d) => {
             const asset = release?.assets.find((a) =>
-                a.name.endsWith(`-${d.file}`)
+                a.name.endsWith(d.file)
             );
             return {
                 label: d.label,
