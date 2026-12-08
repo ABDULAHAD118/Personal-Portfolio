@@ -408,6 +408,21 @@ export default async function ProjectPage({ params }: Props) {
                                 </a>
                             </li>
                         ))}
+                        {project.downloadQr && (
+                            <li className="bg-panel border-line flex flex-col items-center justify-center gap-4 rounded-2xl border p-6 text-center">
+                                {/* White background so the code scans in dark mode too */}
+                                <Image
+                                    src={project.downloadQr}
+                                    alt={`QR code that opens the ${project.title} download`}
+                                    width={176}
+                                    height={176}
+                                    className="size-44 rounded-xl bg-white p-3"
+                                />
+                                <p className="text-muted font-mono text-xs">
+                                    scan with your phone to download
+                                </p>
+                            </li>
+                        )}
                     </ul>
                 </section>
             )}

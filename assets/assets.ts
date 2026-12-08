@@ -118,6 +118,8 @@ export type Project = {
     // Installers from the latest GitHub release of `release`, matched by file-name ending.
     release?: string;
     downloads?: { label: string; file: string; note: string }[];
+    // QR code image that opens the latest release on a phone.
+    downloadQr?: string;
     // Installable app details for search engines (SoftwareApplication).
     app?: { os: string; category: string; license?: string };
     faq?: { q: string; a: string }[];
@@ -144,6 +146,13 @@ const fypDemo = {
     poster: '/education/zabaan-e-kissan-demo.jpg',
     durationSec: 268,
     uploadDate: '2026-11-26T10:45:00+05:00',
+};
+
+// Android app download, shown on both /education and its work page.
+const fypRelease = 'ABDULAHAD118/Zabaan-E-Kissan-App';
+const fypDownload = {
+    href: `https://github.com/${fypRelease}/releases/latest`,
+    qr: '/work/zabaan-e-kissan/download-qr.svg',
 };
 
 export const workData: Project[] = [
@@ -295,7 +304,8 @@ export const workData: Project[] = [
             'My final year project at UET Lahore: a bilingual Urdu and English farming app that detects crop diseases from a photo, answers questions by voice and shows live market prices.',
         overview: [
             'Zabaan-e-Kissan ("the farmer\'s language") is my final year project. Many farmers in Pakistan cannot easily read English apps or reach an agriculture expert in time, so the app puts that help on their phone in their own language.',
-            'It has three parts: a React Native app for farmers, a FastAPI backend that runs the AI models, chatbot, speech-to-text and price data, and a Next.js website where farmers download the Android app. The backend deploys to DigitalOcean through GitHub Actions.',
+            'It has three parts: a React Native app for farmers, a FastAPI backend that runs the AI models, chatbot, speech-to-text, accounts and price data, and a Next.js website where farmers download the Android app. The backend is live on my own server at fyp.abdulahadhussain.tech and deploys through GitHub Actions.',
+            'The latest version brings a new Mint Leaf design, free accounts that keep scans and chats, and in-app updates: every merge builds a new Android release on GitHub, and installed apps offer to update with a changelog.',
         ],
         features: [
             'Crop disease detection from a leaf photo, using a Keras model trained on 17 classes across wheat, rice, corn, potato and sugarcane',
@@ -304,7 +314,11 @@ export const workData: Project[] = [
             'Voice questions transcribed with Whisper, and answers read aloud',
             'Live crop prices scraped daily with Selenium, with city filters, comparison and price trends',
             'Field analysis from GPS location and weather data to suggest suitable crops',
-            'Offline scan history in SQLite, full Urdu and English UI, light and dark themes',
+            'Free accounts with email verification; guests get 3 scans and 10 chat messages before signing up',
+            'Scans and chats saved to the account, plus offline scan history in SQLite',
+            'Warns when a photo is not a plant instead of guessing a disease',
+            'New Mint Leaf design, full Urdu and English UI, light and dark themes',
+            'Checks for new versions and installs updates in the app, with a changelog',
         ],
         stack: [
             'React Native',
@@ -327,9 +341,43 @@ export const workData: Project[] = [
             'Built the React Native app with Expo Router, i18next translations and SQLite history',
             'Built the streaming chatbot, Whisper speech-to-text and the Selenium price scraper',
             'Set up CI/CD with GitHub Actions to a DigitalOcean droplet',
+            'Added accounts with email verification, guest limits and saved chats',
+            'Automated Android APK releases on GitHub with in-app updates',
         ],
         bgImage: '/work/banners/zabaan-e-kissan.jpg',
         demo: fypDemo,
+        app: { os: 'Android', category: 'LifestyleApplication' },
+        release: fypRelease,
+        downloads: [
+            {
+                label: 'Android',
+                file: '.apk',
+                note: 'APK for Android phones and tablets. When Android asks, allow installs from this source. After that the app updates itself.',
+            },
+        ],
+        downloadQr: fypDownload.qr,
+        faq: [
+            {
+                q: 'How do I download Zabaan-e-Kissan?',
+                a: 'Tap Download for Android on this page, or scan the QR code with your phone. It opens the latest APK on GitHub. When Android asks, allow installs from this source.',
+            },
+            {
+                q: 'Is Zabaan-e-Kissan free?',
+                a: 'Yes. The app is free. Guests get 3 disease scans and 10 chat messages, and a free account removes those limits and saves your scans and chats.',
+            },
+            {
+                q: 'Which crops can it diagnose?',
+                a: 'Wheat, rice, corn, potato and sugarcane. The model recognises 17 disease and healthy-leaf classes, and it tells you when a photo is not a plant.',
+            },
+            {
+                q: 'Does the app work in Urdu?',
+                a: 'Yes. The whole interface switches between Urdu and English, you can ask questions by voice in Urdu, English or Punjabi, and answers can be read aloud.',
+            },
+            {
+                q: 'How does the app update?',
+                a: 'On launch the app checks GitHub for a new version, shows the changelog and installs the update.',
+            },
+        ],
     },
     {
         slug: 'bite-savor',
@@ -354,6 +402,20 @@ export const workData: Project[] = [
         bgImage: '/work/banners/bite-savor.jpg',
         url: 'https://bitesavor.vercel.app/',
         repo: 'https://github.com/ABDULAHAD118/Bite-Savor-Food-Delivery',
+        faq: [
+            {
+                q: 'What is Bite Savor?',
+                a: 'A full stack food delivery web app where customers browse restaurants and menus, place orders and track their delivery in real time.',
+            },
+            {
+                q: 'What is Bite Savor built with?',
+                a: 'React for the customer site and admin panel, and a Node.js and Express REST API with MongoDB for storage.',
+            },
+            {
+                q: 'Can I try Bite Savor?',
+                a: 'Yes. The live demo is at bitesavor.vercel.app and the source code is on GitHub.',
+            },
+        ],
     },
     {
         slug: 'wealthsync',
@@ -389,6 +451,20 @@ export const workData: Project[] = [
         bgImage: '/work/banners/wealthsync.jpg',
         url: 'https://wealthsync-expense-tracking-system.vercel.app/',
         repo: 'https://github.com/ABDULAHAD118/WealthSync-Expense-Tracking-System',
+        faq: [
+            {
+                q: 'What does WealthSync do?',
+                a: 'It tracks expenses and income by category, sets monthly budgets and shows spending as pie and bar charts.',
+            },
+            {
+                q: 'Can I export my data from WealthSync?',
+                a: 'Yes. Expenses and income can be exported to Excel or PDF.',
+            },
+            {
+                q: 'How is WealthSync built?',
+                a: 'A React and Vite frontend with Tailwind CSS and Recharts, and a Node.js and Express API with JWT authentication and MongoDB.',
+            },
+        ],
     },
     {
         slug: 'url-shortener',
@@ -413,6 +489,20 @@ export const workData: Project[] = [
         bgImage: '/work/banners/url-shortener.jpg',
         url: 'https://myurlshort.vercel.app/',
         repo: 'https://github.com/ABDULAHAD118/URL-Shortener',
+        faq: [
+            {
+                q: 'How does the URL shortener work?',
+                a: 'Paste a long link into the form and get a short one back. Visiting the short link redirects to the original URL and counts the visit.',
+            },
+            {
+                q: 'How are short IDs generated?',
+                a: 'With nanoid, which creates short, collision-resistant IDs.',
+            },
+            {
+                q: 'What is it built with?',
+                a: 'Node.js, Express and Mongoose in an MVC layout, with server-rendered EJS views and MongoDB, deployed on Vercel.',
+            },
+        ],
     },
     {
         slug: 'weather-app',
@@ -438,6 +528,20 @@ export const workData: Project[] = [
         bgImage: '/work/banners/weather-app.jpg',
         url: 'https://mega.nz/file/myJQgJ5B#iYi9wFctf4cXXrLMD2BLm4fwgEVdLmmxFlfgHQsp2P8',
         repo: 'https://github.com/ABDULAHAD118/Weather-App-Using-React-Native',
+        faq: [
+            {
+                q: 'What does the Weather App show?',
+                a: 'The current temperature and conditions plus a 5 to 7 day forecast, for your location or any city you search for.',
+            },
+            {
+                q: 'Which platforms does it run on?',
+                a: 'It is built with React Native and Expo, so it runs on Android and iOS.',
+            },
+            {
+                q: 'Where can I get the Weather App?',
+                a: 'An Android build is linked from this page, and the source code is on GitHub.',
+            },
+        ],
     },
     // Client work, built and run at BitLogicx.
     {
@@ -470,6 +574,20 @@ export const workData: Project[] = [
         role: 'Full stack developer at BitLogicx',
         url: 'https://lssu.ola.om/',
         bgImage: '/work/banners/ola-lssu.jpg',
+        faq: [
+            {
+                q: 'What is OLA LSSU?',
+                a: 'The training and certification portal of the Logistics Sector Skills Unit of the Oman Logistics Association.',
+            },
+            {
+                q: 'Can certificates be verified online?',
+                a: "Yes. Employers and the public can verify a learner or a certificate through the platform's verification portals.",
+            },
+            {
+                q: 'What did Abdulahad build on OLA LSSU?',
+                a: 'Frontend screens and their APIs, CI/CD pipelines, the Ubuntu and Nginx production servers, and ongoing performance work, as a full stack developer at BitLogicx.',
+            },
+        ],
     },
     {
         slug: 'opal-sip',
@@ -502,6 +620,20 @@ export const workData: Project[] = [
         role: 'Full stack developer at BitLogicx',
         url: 'https://sip.opaloman.om/',
         bgImage: '/work/banners/opal-sip.jpg',
+        faq: [
+            {
+                q: 'What is OPAL SIP?',
+                a: 'A multi-tenant Smart Integrated Platform for OPAL, the Oman Energy Association, covering training, technical inspection, vehicle monitoring and journey management.',
+            },
+            {
+                q: 'Who uses OPAL SIP?',
+                a: 'Organisations, drivers, training providers, IVMS vendors, inspectors and administrators, each with their own role-based workspace, plus a public verification portal.',
+            },
+            {
+                q: 'What did Abdulahad build on OPAL SIP?',
+                a: 'Multi-tenant frontend modules and REST APIs, role-based access for each user type, CI/CD and the Ubuntu and Nginx servers, as a full stack developer at BitLogicx.',
+            },
+        ],
     },
     {
         slug: 'information-commission-gambia',
@@ -533,6 +665,20 @@ export const workData: Project[] = [
         role: 'Full stack developer at BitLogicx',
         url: 'https://informationcommission.gm/',
         bgImage: '/work/banners/information-commission-gambia.jpg',
+        faq: [
+            {
+                q: 'What is the Information Commission Gambia platform?',
+                a: "The official platform of The Gambia's Information Commission, set up under the Access to Information Act, 2021.",
+            },
+            {
+                q: 'What can citizens do on the platform?',
+                a: "Request information from public institutions, file complaints when access is denied, and read the commission's decisions, documents and news.",
+            },
+            {
+                q: 'Which languages does it support?',
+                a: 'English, French and Arabic.',
+            },
+        ],
     },
     {
         slug: 'cliqbot',
@@ -574,6 +720,20 @@ export const workData: Project[] = [
         ],
         role: 'Full stack developer at BitLogicx',
         bgImage: '/work/banners/cliqbot.jpg',
+        faq: [
+            {
+                q: 'What is CliqBot?',
+                a: "An AI assistant inside Home Doctor USA's Zoho Cliq workspace that answers messages and files using retrieval-augmented generation over approved doctor responses.",
+            },
+            {
+                q: 'Which AI models does CliqBot use?',
+                a: 'It supports OpenAI, Anthropic, Gemini and local Ollama models, chosen from the admin dashboard.',
+            },
+            {
+                q: 'How do doctors review answers?',
+                a: 'Through a Flutter mobile app with Firebase push notifications, where they approve answers before they are used.',
+            },
+        ],
     },
     {
         slug: 'bitlogicx-website',
@@ -602,6 +762,20 @@ export const workData: Project[] = [
         role: 'Full stack developer at BitLogicx',
         url: 'https://bitlogicx.com/',
         bgImage: '/work/banners/bitlogicx-website.jpg',
+        faq: [
+            {
+                q: 'What is the BitLogicx website?',
+                a: 'The public website of BitLogicx Development, a software company in Lahore, showing its services, products, industries and case studies.',
+            },
+            {
+                q: 'What is it built with?',
+                a: 'Nuxt and Vue with server-rendered pages behind Cloudflare.',
+            },
+            {
+                q: 'What did Abdulahad work on?',
+                a: 'Pages and components in Nuxt, the CI/CD pipeline and deployment, and performance and SEO optimisation.',
+            },
+        ],
     },
 ];
 
@@ -673,20 +847,23 @@ export const educationData = {
             'Voice interaction in Urdu and English',
             'Real-time market prices',
             'Weather-based crop suitability analysis',
+            'Free accounts with saved scans and chats',
+            'Android app that updates itself',
         ],
         demo: fypDemo,
+        download: fypDownload,
         overview: [
             'Many farmers in Pakistan cannot easily read English apps or reach an agriculture expert in time. Zabaan-e-Kissan ("the farmer\'s language") puts that help on a phone: a farmer photographs a sick leaf, speaks a question in Urdu, or checks today\'s mandi rate, and gets an answer in their own language.',
-            'The system has three parts: a React Native mobile app for farmers, a FastAPI backend that runs the AI models and data services, and a Next.js website for the project and app downloads. I worked across all three, from training the disease model to deploying the API.',
+            'The system has three parts: a React Native mobile app for farmers, a FastAPI backend that runs the AI models and data services, and a Next.js website for the project and app downloads. I worked across all three, from training the disease model to deploying the API, which is now live at fyp.abdulahadhussain.tech.',
         ],
         parts: [
             {
                 name: 'Mobile app',
-                text: 'React Native with Expo Router. Tabs for scanning, AI chat, crop prices and settings, with offline history in SQLite, a map for field location, Urdu and English UI, and light and dark themes. Shipped as an Android APK through EAS builds.',
+                text: 'React Native with Expo Router. Tabs for scanning, AI chat, crop prices and settings, with offline history in SQLite, a map for field location, Urdu and English UI, and a Mint Leaf design in light and dark. Every merge builds an Android APK on GitHub, and the app checks for new versions and updates itself.',
             },
             {
                 name: 'Backend API',
-                text: 'FastAPI service that serves the disease model, the chatbot over WebSockets, speech-to-text and the crop price endpoints, backed by MongoDB. Deployed to a DigitalOcean droplet by a GitHub Actions workflow on every push.',
+                text: 'FastAPI service that serves the disease model, the chatbot over WebSockets, speech-to-text, accounts with email verification and the crop price endpoints, backed by MongoDB. Live at fyp.abdulahadhussain.tech, deployed by a GitHub Actions workflow on every push.',
             },
             {
                 name: 'Website',
@@ -704,7 +881,7 @@ export const educationData = {
             },
             {
                 title: 'Scan history',
-                text: 'Recent scans are saved on the phone with SQLite, so a farmer can look back at earlier results without internet. They can be cleared from settings.',
+                text: 'Recent scans are saved on the phone with SQLite, so a farmer can look back at earlier results without internet, and signed-in farmers also keep their scans and chats in their account.',
             },
             {
                 title: 'Urdu and English AI chat',
@@ -732,7 +909,19 @@ export const educationData = {
             },
             {
                 title: 'Bilingual, themed app',
-                text: 'The whole interface switches between Urdu and English with i18next, and has light and dark themes.',
+                text: 'The whole interface switches between Urdu and English with i18next, in a new Mint Leaf design with light and dark themes. Urdu text no longer gets cut off.',
+            },
+            {
+                title: 'Accounts',
+                text: 'A free account with email, phone and location, verified by email. Guests get 3 free scans and 10 chat messages; accounts are unlimited. Phone numbers work for every country, with country, state and city lists.',
+            },
+            {
+                title: 'Not-a-plant check',
+                text: 'If the photo is not a plant, the scan says so instead of guessing a disease.',
+            },
+            {
+                title: 'In-app updates',
+                text: 'The app checks GitHub for a new version on launch, shows the changelog and installs the update.',
             },
         ],
         stack: [

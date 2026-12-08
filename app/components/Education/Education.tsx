@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'motion/react';
 import { slideIn } from '@/app/lib/motion';
@@ -7,6 +8,7 @@ import {
     ArrowUpRight,
     ChartLine,
     ClipboardList,
+    Download,
     GraduationCap,
     History,
     Languages,
@@ -14,9 +16,12 @@ import {
     MessagesSquare,
     Mic,
     Play,
+    RefreshCw,
     ScanLine,
+    ScanSearch,
     Sprout,
     Store,
+    UserRound,
     Volume2,
 } from 'lucide-react';
 import StackTags from '../ui/StackTags';
@@ -113,6 +118,14 @@ export default function Education({ page = false }: { page?: boolean }) {
                         <p className="text-muted mt-2 leading-relaxed">
                             {edu.project.summary}
                         </p>
+                        <a
+                            href={edu.project.download.href}
+                            rel="noreferrer"
+                            className="bg-accent text-on-accent mt-5 inline-flex items-center gap-2 rounded-md px-4 py-2 font-mono text-sm transition-opacity hover:opacity-90"
+                        >
+                            Download for Android
+                            <Download className="size-4" aria-hidden />
+                        </a>
                         {!page && (
                             <Link
                                 href="/education#demo"
@@ -157,6 +170,9 @@ const featureIcons = [
     ChartLine,
     MapPin,
     Languages,
+    UserRound,
+    ScanSearch,
+    RefreshCw,
 ];
 
 // Full write-up of the final year project, only on /education.
@@ -254,9 +270,41 @@ function ProjectDetails() {
                 </ul>
             </section>
 
+            <section
+                id="download"
+                className="bg-panel border-line grid scroll-mt-28 items-center gap-8 rounded-2xl border p-6 sm:grid-cols-[auto_1fr] sm:p-8"
+            >
+                {/* QR has a white background so it scans in dark mode too */}
+                <Image
+                    src={p.download.qr}
+                    alt={`QR code that opens the ${p.title} Android download`}
+                    width={176}
+                    height={176}
+                    className="mx-auto size-44 rounded-xl bg-white p-3"
+                />
+                <div>
+                    <h2 className="text-muted font-mono text-sm">
+                        <span className="text-accent">05</span> / download
+                    </h2>
+                    <p className="mt-4 max-w-xl text-lg leading-relaxed">
+                        Scan the code with your phone, or tap the button, to
+                        get the latest Android APK from GitHub. When Android
+                        asks, allow installs from this source.
+                    </p>
+                    <a
+                        href={p.download.href}
+                        rel="noreferrer"
+                        className="bg-accent text-on-accent mt-6 inline-flex items-center gap-2 rounded-md px-4 py-2 font-mono text-sm transition-opacity hover:opacity-90"
+                    >
+                        Download for Android
+                        <Download className="size-4" aria-hidden />
+                    </a>
+                </div>
+            </section>
+
             <section>
                 <h2 className="text-muted font-mono text-sm">
-                    <span className="text-accent">05</span> / stack
+                    <span className="text-accent">06</span> / stack
                 </h2>
                 <StackTags stack={p.stack} className="mt-6" />
             </section>
