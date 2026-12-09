@@ -69,7 +69,7 @@ When you change projects, experience or services, bump `contentUpdated` in `site
 - `/education`, `/services`, `/services/[slug]`, `/certificates`, `/contact`
 - `/api/contact` — validates and rate-limits messages, then sends the owner email and an auto-reply
 - `/api/chat` — streams answers from Groq, falling back to Gemini
-- `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/llms.txt`, `/opengraph-image`, `/twitter-image`
+- `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/llms.txt`, `/og/home.jpg`, `/icon-*.png`
 
 ## Deployment
 

@@ -6,7 +6,7 @@ import ProjectTile from '../components/Work/ProjectTile';
 import JsonLd from '../components/ui/JsonLd';
 
 export const metadata: Metadata = pageMeta(
-    'Projects: Next.js, React, Node.js & AI Apps',
+    'Next.js, React, Node.js & AI Apps',
     'Portfolio projects by Abdulahad Hussain: client platforms built at BitLogicx, full stack MERN apps, React Native mobile apps and Zabaan-e-Kissan, an AI farming app.',
     '/work'
 );

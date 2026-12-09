@@ -103,8 +103,8 @@ export function generateStructuredData() {
                 '@id': imageId,
                 url: siteConfig.profileImage,
                 contentUrl: siteConfig.profileImage,
-                width: 675,
-                height: 900,
+                width: 1200,
+                height: 1600,
                 caption: `${siteConfig.name}, ${siteConfig.role}`,
             },
             {

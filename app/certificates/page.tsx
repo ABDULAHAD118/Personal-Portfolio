@@ -6,7 +6,7 @@ import CertificateBook from '../components/Certificates/CertificateBook';
 import JsonLd from '../components/ui/JsonLd';
 
 export const metadata: Metadata = pageMeta(
-    'Certificates: React, Node.js, MongoDB & AI',
+    'React, Node.js, MongoDB & AI',
     'Certificates and internships completed by Abdulahad Hussain, from IBM, Meta, Google, MongoDB and more.',
     '/certificates'
 );

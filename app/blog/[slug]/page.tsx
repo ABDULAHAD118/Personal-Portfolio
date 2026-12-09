@@ -95,7 +95,7 @@ export default async function BlogPostPage({ params }: Props) {
                             description: post.description,
                             image: post.cover
                                 ? `${siteConfig.url}${post.cover}`
-                                : `${url}/opengraph-image`,
+                                : `${url}/og/home.jpg`,
                             datePublished: post.date,
                             dateModified: post.updated ?? post.date,
                             url,

@@ -16,7 +16,7 @@ import Tools from '../components/Tools/Tools';
 import JsonLd from '../components/ui/JsonLd';
 
 export const metadata: Metadata = pageMeta(
-    'About: Full Stack Software Engineer in Lahore',
+    'Full Stack Software Engineer in Lahore',
     'About Abdulahad Hussain, a full stack software engineer in Lahore, Pakistan with 2+ years building React, Next.js, Vue and Node.js apps, from the database to deployment.',
     '/about'
 );

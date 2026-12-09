@@ -8,7 +8,7 @@ import StackTags from '../components/ui/StackTags';
 import JsonLd from '../components/ui/JsonLd';
 
 export const metadata: Metadata = pageMeta(
-    'Experience: Full Stack Software Engineer at BitLogicx',
+    'Full Stack Software Engineer at BitLogicx',
     'Work experience of Abdulahad Hussain: full stack software engineer at BitLogicx building client platforms with Next.js, Vue, AdonisJS and Node.js, plus CI/CD and servers.',
     '/experience'
 );
