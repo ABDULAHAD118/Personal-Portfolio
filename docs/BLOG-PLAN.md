@@ -234,6 +234,41 @@ Publish one every two to three weeks. Do not batch thin posts to look busy; one
 post with a diagram, a code sample and a real screenshot is worth more than
 four summaries.
 
+## Keyword targets (checked December 2026)
+
+Pulled from Google autocomplete (Pakistan/English) and Search Console. The
+`Target query` on each post is the phrase to write for; the others are the
+supporting questions to answer in H2s.
+
+| Post | Primary query | Also cover | Demand | Winnable with this domain? |
+| --- | --- | --- | --- | --- |
+| 3 Android TV focus | `compose multiplatform android tv focus` | `android tv focus navigation`, `compose tv remote focus` | Low but exact | Yes — almost no competing post |
+| 5 Offline-first React Native | `react native offline first` | `react native offline first architecture`, `react native offline first database`, `react native expo offline first`, `supabase react native offline first` | Strong | Yes — long-tail, weak results |
+| 6 Urdu voice input | `urdu speech to text api` | `whisper urdu model` | Strong but consumer-heavy | Hard — apps dominate; keep the API/developer angle |
+| 7 Next.js blog SEO | `next.js markdown blog` | `next.js blog sitemap` | Weak (no autocomplete for `next.js blog seo`) | Yes, but reframe to the build, not "SEO" |
+| 8 CloudStream JVM | `cloudstream extensions desktop` | `cloudstream desktop app`, `cloudstream extensions github`, `hyper stream app` | Good | Yes — project-name and setup intent |
+| 9 BullMQ visibility | `bullmq dashboard` | `bullmq dashboard authentication`, `bullmq dashboard docker`, `bullmq retry backoff` | Strong | Partly — go for the auth/self-host long tails |
+| 10 AdonisJS vs Express | `adonisjs vs express` | `adonisjs vs express performance` | Strong | Yes — comparison, honest benchmark needed |
+| 11 Next.js form security | `next.js rate limit form` | `nextjs contact form spam` | Weak (no autocomplete) | Yes but low traffic; write only if it slots in |
+| 12 Docker deploy | `nextjs docker github actions` | `deploy next js vps docker` | Moderate | Partly — crowded but developer intent is good |
+| 13 Compose vs React Native | `compose multiplatform vs react native` | `... performance`, `kotlin compose multiplatform vs react native` | Strong | Partly — needs real numbers from Hyper Stream |
+| 14 Brief a developer | `how to hire a full stack developer` | `how much does it cost to hire a full stack developer` | Strong | Hard — commercial, competitive |
+
+Suggested order change based on this: after Android TV (3), go to offline-first
+React Native (5), CloudStream (8), BullMQ (9), then AdonisJS vs Express (10) and
+Compose vs React Native (13). Posts 11 and 14 are the weakest bets.
+
+Search Console striking-distance queries worth fixing on existing pages now:
+
+- `react native weather app` (and `react native weather`) — position 14-16, page 2.
+- `logistics sector skill unit oman` — position 6.8, already page 1, no clicks yet.
+- `bitlogicx` — position 23, needs a stronger title on `/work/bitlogicx-website`.
+- `cliqbot` — position 8, one impression.
+
+No ranking is guaranteed. These targets are chosen because they are specific,
+match a developer's search intent, and have weak or thin existing results —
+which is the only edge a new domain has.
+
 ## On-page checklist
 
 Every post should have:

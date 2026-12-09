@@ -70,6 +70,24 @@ For a screenshot with a caption, or two phone screenshots side by side, use a fi
 </figure>
 ```
 
+## Answer-engine checklist
+
+Google's AI Overviews, Perplexity and ChatGPT Search all reward the same three
+things; write for them or the post competes only for blue links.
+
+- **Answer first.** Open with a 40-60 word paragraph that answers the target
+  query directly, before any context. That paragraph is what gets lifted.
+- **Question headings.** Make H2s the actual questions people type
+  (`How does focus navigation work on Android TV?`), not labels (`Focus`).
+- **Scannable formats.** One comparison table, one numbered sequence, or one
+  short bulleted list. AI summaries and featured snippets both pull these.
+- **Specifics over adjectives.** Version numbers, timings, sizes, error text.
+  "Focus jumped two cards" is citable; "focus felt wrong" is not.
+- **Entity clarity.** Name the project, the stack and yourself the same way the
+  rest of the site does, so the page attaches to the existing entity graph.
+- **One source of truth per claim.** Link to the project page or the docs;
+  do not restate a number you cannot back up.
+
 ## Stock photos
 
 When a post needs a real-world image, download it into `public/work/<project>/` instead of hotlinking. Resize to about 1600px wide and keep the file under ~200KB. Unsplash and Pexels photos are free to use; credit the photographer in the caption with a link to their profile, even though Unsplash does not require it:
