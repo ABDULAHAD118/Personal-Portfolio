@@ -129,6 +129,9 @@ export type Project = {
     // Search result title and description, when they should differ from title and summary.
     seoTitle?: string;
     seoDescription?: string;
+    // Internal links out of the project page, so it and the pages it points at share
+    // keyword-bearing anchors instead of only prev/next project titles.
+    links?: { label: string; href: string; note: string }[];
     bgImage?: string;
     // App recording plus the English/Urdu screenshots, shown on the project page.
     demo?: {
@@ -163,9 +166,9 @@ export const workData: Project[] = [
         type: 'Cross-platform Media App',
         kind: 'personal',
         seoTitle:
-            'Hyper Stream: Free Media Center App for Mac, Windows, Linux & Android TV',
+            'Hyper Stream: Media Center App for Mac, Windows & Android TV',
         seoDescription:
-            'Download Hyper Stream, a free, open source media center for macOS (Apple silicon and Intel), Windows, Linux, Android and Android TV. No ads, no tracking, CloudStream extensions, offline downloads and sync.',
+            'Download Hyper Stream, a free, open source media center for macOS, Windows, Linux, Android and Android TV: CloudStream extensions, offline downloads and sync.',
         summary:
             'A media center for Mac, Windows, Linux, Android phones and tablets, and Android TV, built as one Compose Multiplatform app.',
         overview: [
@@ -509,33 +512,61 @@ export const workData: Project[] = [
         title: 'Weather App',
         type: 'Mobile App',
         kind: 'personal',
+        seoTitle: 'React Native Weather App Built With Expo and WeatherAPI',
+        seoDescription:
+            'A React Native weather app built with Expo, WeatherAPI and expo-location: current conditions, wind, humidity and a 3-day forecast for any city you search.',
         summary:
-            'A React Native app with live weather and a multi-day forecast for any location.',
+            'A React Native weather app with current conditions, wind, humidity and a 3-day forecast for your location or any city you search for.',
         overview: [
-            'A cross-platform mobile app that shows the current weather and a 5 to 7 day forecast for your location or any city you search for.',
-            'Built with Expo and React Native, using expo-location for geolocation, tab navigation, NativeWind for styling and a UI that changes with the weather.',
+            'A cross-platform weather app built with React Native and Expo. It opens on the weather where you are: the current temperature and condition, wind speed, humidity and sunrise, then a 3-day daily forecast underneath.',
+            'Location comes from expo-location. The app asks for foreground permission on launch, and if the permission was denied for good it offers to open the system settings instead of leaving you on a blank screen.',
+            'Weather and city search both come from WeatherAPI. One axios call sends the device coordinates or a city name and gets back current conditions plus three forecast days; a second call searches city names as you type. Search is debounced by 1.2 seconds with lodash, so typing a city makes one request instead of one per keystroke.',
+            'Styling is NativeWind, with the icon and background changing to match the condition, and light and dark colour tokens so the screen still reads at night.',
         ],
         features: [
-            'Current temperature and conditions',
-            '5 to 7 day forecast',
-            'Uses your device location',
-            'Search weather for any city',
-            'UI adapts to the current conditions',
+            'Current temperature and condition for your location',
+            'Wind speed, humidity and sunrise time',
+            '3-day daily forecast',
+            'City search debounced by 1.2 seconds',
+            'Location permission handling that opens app settings when denied',
+            'Condition-based icons and backgrounds',
+            'Light and dark themes',
             'Bottom tab navigation',
         ],
         stack: ['React Native', 'Expo', 'TypeScript', 'NativeWind', 'Axios'],
         role: 'Solo developer',
+        app: { os: 'Android, iOS', category: 'WeatherApplication' },
+        links: [
+            {
+                label: 'React Native app development',
+                href: '/services/mobile-app',
+                note: 'How I build Android and iOS apps',
+            },
+            {
+                label: 'Zabaan-e-Kissan',
+                href: '/work/zabaan-e-kissan',
+                note: 'An AI farming app for smallholder farmers',
+            },
+        ],
         bgImage: '/work/banners/weather-app.jpg',
         url: 'https://mega.nz/file/myJQgJ5B#iYi9wFctf4cXXrLMD2BLm4fwgEVdLmmxFlfgHQsp2P8',
         repo: 'https://github.com/ABDULAHAD118/Weather-App-Using-React-Native',
         faq: [
             {
-                q: 'What does the Weather App show?',
-                a: 'The current temperature and conditions plus a 5 to 7 day forecast, for your location or any city you search for.',
+                q: 'How do you build a weather app in React Native?',
+                a: 'Use Expo for the project, expo-location for the device coordinates and a weather API for the data. This app makes two axios calls: one to WeatherAPI\u2019s forecast endpoint with latitude and longitude, and one to its search endpoint for city names. NativeWind handles the styling.',
+            },
+            {
+                q: 'Which weather API does the app use?',
+                a: 'WeatherAPI.com. The forecast endpoint returns current conditions plus three forecast days, and the search endpoint resolves city names as you type. The key sits in EXPO_PUBLIC_API_KEY, so it ships with the app and has to be treated as public.',
+            },
+            {
+                q: 'Does the app need location permission?',
+                a: 'It asks for foreground location on launch, but you can deny it and search for a city by name instead. If the permission was denied permanently, the app offers to open the system settings.',
             },
             {
                 q: 'Which platforms does it run on?',
-                a: 'It is built with React Native and Expo, so it runs on Android and iOS.',
+                a: 'Android and iOS, from the same Expo project. Version 1.1.0 is the current build.',
             },
             {
                 q: 'Where can I get the Weather App?',
@@ -550,11 +581,16 @@ export const workData: Project[] = [
         title: 'OLA LSSU',
         type: 'Training & Certification Platform',
         kind: 'client',
+        seoTitle:
+            'OLA LSSU: Logistics Sector Skills Unit Oman Training Portal',
+        seoDescription:
+            'The training and certification portal for the Logistics Sector Skills Unit of the Oman Logistics Association: browse trainings and verify certificates online.',
         summary:
-            'The training and certification portal for the Logistics Sector Skills Unit of the Oman Logistics Association.',
+            'The training and certification portal for the Logistics Sector Skills Unit (LSSU) of the Oman Logistics Association.',
         overview: [
             'LSSU (Logistics Sector Skills Unit) is the skills body of the Oman Logistics Association. Its platform is where candidates and organisations across Oman’s logistics sector find trainings and assessments, enrol, get certified and prove it.',
             'Employers and the public can verify a learner or a certificate online, and training providers can apply to become partners. The site runs in English and Arabic.',
+            'The catalogue groups trainings by category with search around it, and occupational standards, governance, media and services pages sit beside the course flow. Every screen has an Arabic counterpart laid out right to left, so a candidate can go from browsing to a verified certificate in either language.',
         ],
         features: [
             'Training and assessment catalogue with search and categories',
@@ -574,14 +610,34 @@ export const workData: Project[] = [
         role: 'Full stack developer at BitLogicx',
         url: 'https://lssu.ola.om/',
         bgImage: '/work/banners/ola-lssu.jpg',
+        links: [
+            {
+                label: 'Full stack development',
+                href: '/services/full-stack',
+                note: 'Nuxt, Node.js and the APIs behind the screens',
+            },
+            {
+                label: 'OPAL SIP',
+                href: '/work/opal-sip',
+                note: 'Another Oman sector platform, for energy',
+            },
+        ],
         faq: [
             {
-                q: 'What is OLA LSSU?',
-                a: 'The training and certification portal of the Logistics Sector Skills Unit of the Oman Logistics Association.',
+                q: 'What is the Logistics Sector Skills Unit?',
+                a: 'LSSU is the skills body of the Oman Logistics Association. It runs the trainings, assessments and certification for the country’s logistics sector, and this platform is where that happens.',
+            },
+            {
+                q: 'Who uses the LSSU portal?',
+                a: 'Candidates and organisations enrol in trainings and assessments, employers and the public verify learners and certificates, and training providers apply to become partners.',
             },
             {
                 q: 'Can certificates be verified online?',
                 a: "Yes. Employers and the public can verify a learner or a certificate through the platform's verification portals.",
+            },
+            {
+                q: 'Does the platform work in Arabic?',
+                a: 'Yes. It runs in English and Arabic, with right-to-left layout and translated content for the Arabic version.',
             },
             {
                 q: 'What did Abdulahad build on OLA LSSU?',
@@ -685,6 +741,9 @@ export const workData: Project[] = [
         title: 'CliqBot',
         type: 'AI Assistant · Dashboard · Mobile App',
         kind: 'client',
+        seoTitle: 'CliqBot: AI Assistant for Zoho Cliq With RAG Approval',
+        seoDescription:
+            'CliqBot is an AI assistant for Home Doctor USA inside Zoho Cliq: OCR on scanned files, pgvector retrieval over approved answers and a Flutter review app.',
         summary:
             'An AI assistant inside Zoho Cliq for Home Doctor USA, with an admin dashboard and a mobile app for doctors.',
         overview: [
@@ -720,6 +779,18 @@ export const workData: Project[] = [
         ],
         role: 'Full stack developer at BitLogicx',
         bgImage: '/work/banners/cliqbot.jpg',
+        links: [
+            {
+                label: 'AI integration',
+                href: '/services/ai-integration',
+                note: 'RAG, chatbots and approved-answer pipelines',
+            },
+            {
+                label: 'Inside CliqBot',
+                href: '/blog/inside-cliqbot-rag-assistant-doctor-approval',
+                note: 'How the approval flow actually works',
+            },
+        ],
         faq: [
             {
                 q: 'What is CliqBot?',
@@ -728,6 +799,14 @@ export const workData: Project[] = [
             {
                 q: 'Which AI models does CliqBot use?',
                 a: 'It supports OpenAI, Anthropic, Gemini and local Ollama models, chosen from the admin dashboard.',
+            },
+            {
+                q: 'Where does CliqBot run?',
+                a: 'Inside Zoho Cliq, with an admin dashboard on the web and a Flutter app for doctors. Background jobs and retries run on BullMQ and Redis, and the stack is deployed to DigitalOcean through GitHub Actions.',
+            },
+            {
+                q: 'Do doctors have to approve every answer?',
+                a: 'New answers go to a review queue in the mobile app, and only approved answers are embedded and reused. The assistant answers from material a doctor has already signed off.',
             },
             {
                 q: 'How do doctors review answers?',
@@ -740,11 +819,15 @@ export const workData: Project[] = [
         title: 'BitLogicx Website',
         type: 'Company Website',
         kind: 'client',
+        seoTitle: 'BitLogicx: Software Company Website in Lahore, Pakistan',
+        seoDescription:
+            'The BitLogicx website: services, products like Dot HRM and BitERP, industries and case studies for a software company in Lahore serving Europe and the USA.',
         summary:
             'The website of BitLogicx, a software company in Lahore serving clients in Europe, the Middle East and the USA.',
         overview: [
             'The public website for BitLogicx Development. It presents the company’s services, its own products such as Dot HRM, BitERP and Restaurant POS, the industries it serves and its case studies.',
             'It is built to turn visitors into leads, with free consultation, demo request and hiring flows, plus careers and a blog.',
+            'Because the site has to rank for the services and industries the company sells, pages are server-rendered in Nuxt and cached behind Cloudflare, with their own titles, descriptions and link previews rather than a single client-rendered shell.',
         ],
         features: [
             'Services, products and industries mega menus',
@@ -762,10 +845,26 @@ export const workData: Project[] = [
         role: 'Full stack developer at BitLogicx',
         url: 'https://bitlogicx.com/',
         bgImage: '/work/banners/bitlogicx-website.jpg',
+        links: [
+            {
+                label: 'Frontend development',
+                href: '/services/frontend',
+                note: 'Nuxt and Vue pages built for search',
+            },
+            {
+                label: 'BitLogicx experience',
+                href: '/experience/bitlogicx',
+                note: 'What I do there day to day',
+            },
+        ],
         faq: [
             {
-                q: 'What is the BitLogicx website?',
-                a: 'The public website of BitLogicx Development, a software company in Lahore, showing its services, products, industries and case studies.',
+                q: 'What does BitLogicx do?',
+                a: 'BitLogicx Development is a software company in Lahore, Pakistan, building web and mobile products for clients in Europe, the Middle East and the USA. Its own products include Dot HRM, BitERP and Restaurant POS.',
+            },
+            {
+                q: 'Is this the official BitLogicx website?',
+                a: 'No. This page is a case study of the work I did on the site. The live website is bitlogicx.com.',
             },
             {
                 q: 'What is it built with?',
