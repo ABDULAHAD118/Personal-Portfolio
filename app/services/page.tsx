@@ -10,9 +10,12 @@ import ProcessSection from '../components/Services/ProcessSection';
 import JsonLd from '../components/ui/JsonLd';
 
 export const metadata: Metadata = pageMeta(
-    'Web, SaaS, Mobile & AI Development Services',
-    'Hire Abdulahad Hussain for full stack web development, SaaS, React Native apps, AI chatbots, custom CMS, e-commerce, APIs and DevOps. Lahore, Pakistan and remote.',
-    '/services'
+    'Web, SaaS, Mobile & AI Development Services in Lahore',
+    'Hire Abdulahad Hussain for full stack web development, SaaS, React Native apps, AI chatbots, CMS, e-commerce, APIs and DevOps. Lahore and remote.',
+    '/services',
+    undefined,
+    'website',
+    { absoluteTitle: true }
 );
 
 export default function ServicesPage() {

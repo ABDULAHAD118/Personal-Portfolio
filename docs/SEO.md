@@ -11,6 +11,41 @@ repo submits through two supported paths instead:
 Both are optional and independent. If neither is configured, the script exits
 cleanly.
 
+## Metadata rules
+
+Every page in the sitemap is kept inside the range Google shows, and the whole set
+is checked against the built site before a release:
+
+| Field | Target | Where it comes from |
+| --- | --- | --- |
+| `<title>` | 30-60 characters | page metadata, absolute where the page sets its own |
+| `<meta description>` | 120-160 characters, unique | page metadata; never a shared byline |
+| canonical | exactly one, matching the served URL | `pageMeta` |
+| `og:image` | 1200x630 | `/og/home.jpg`, `/og/work/<slug>.jpg` or the blog OG route |
+| `<h1>` | exactly one | page header |
+| `<img alt>` | present on every image | components |
+
+Details worth knowing:
+
+- **Absolute titles.** Pages that carry their own query in the title
+  (`serviceTitles`, project `seoTitle`, experience `seoTitle`) pass
+  `absoluteTitle: true`, so the `| Abdulahad Hussain` template suffix does not
+  push them over 60 characters. Pages without one keep the brand suffix.
+- **Service descriptions.** `serviceDescriptions` in `app/lib/seo.ts` holds one
+  hand-written 150-160 character description per service. The old shared byline
+  made all twelve descriptions 180+ characters and nearly identical.
+- **Project OG cards.** Banners are 1440x900 or 1600x1000, so each project also
+  gets a cropped 1200x630 card at `public/og/work/<slug>.jpg`, used for
+  `og:image` and the `SoftwareApplication` schema image.
+- **Schema type.** A project is `MobileApplication` only when
+  `mobileApp: true`; installable desktop/web products use `SoftwareApplication`
+  through the `app` field, everything else is `WebApplication`.
+- **`www` redirect.** `next.config.ts` 308s `www.abdulahadhussain.tech` to the
+  apex domain, because Google indexed the `www` host separately.
+
+To re-check after a content change, build, run `next start`, then crawl
+`sitemap.xml` and assert the table above on every URL.
+
 ## Local check
 
 ```bash

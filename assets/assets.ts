@@ -122,6 +122,8 @@ export type Project = {
     downloadQr?: string;
     // Installable app details for search engines (SoftwareApplication).
     app?: { os: string; category: string; license?: string };
+    // Phone-only products, so structured data says MobileApplication rather than WebApplication.
+    mobileApp?: boolean;
     faq?: { q: string; a: string }[];
     logo?: string;
     // Desktop screenshots; the page shows only the files that exist in /public.
@@ -303,6 +305,10 @@ export const workData: Project[] = [
         title: 'Zabaan-e-Kissan',
         type: 'Final Year Project · AI Mobile App',
         kind: 'personal',
+        mobileApp: true,
+        seoTitle: 'Zabaan-e-Kissan: Urdu AI Farming App for Crop Disease',
+        seoDescription:
+            'Zabaan-e-Kissan is an Urdu and English farming app for Android: crop disease detection from a leaf photo, voice chat and daily market prices for farmers.',
         summary:
             'My final year project at UET Lahore: a bilingual Urdu and English farming app that detects crop diseases from a photo, answers questions by voice and shows live market prices.',
         overview: [
@@ -387,6 +393,9 @@ export const workData: Project[] = [
         title: 'Bite Savor',
         type: 'Full Stack Project',
         kind: 'personal',
+        seoTitle: 'Bite Savor: MERN Food Delivery App With Admin Panel',
+        seoDescription:
+            'Bite Savor is a full stack food delivery app built with React, Node.js, Express and MongoDB: browse restaurants, place orders and follow the delivery live.',
         summary:
             'A food delivery web app where users browse restaurants, place orders and track deliveries.',
         overview: [
@@ -426,6 +435,9 @@ export const workData: Project[] = [
         title: 'WealthSync',
         type: 'Full Stack Project',
         kind: 'personal',
+        seoTitle: 'WealthSync: MERN Expense Tracker With Budgets & Charts',
+        seoDescription:
+            'WealthSync is a full stack expense tracker built with React, Node.js and MongoDB: JWT login, monthly budgets, spending charts and Excel and PDF exports.',
         summary:
             'An expense tracker with budgets, charts and Excel and PDF exports.',
         overview: [
@@ -474,6 +486,9 @@ export const workData: Project[] = [
         title: 'Url Shortener',
         type: 'Backend Project',
         kind: 'personal',
+        seoTitle: 'URL Shortener Built With Node.js, Express and MongoDB',
+        seoDescription:
+            'A Node.js URL shortener built with Express, Mongoose and nanoid: paste a long link, get a short one, and see a visit count for every link you create.',
         summary:
             'A Node.js service that turns long links into short ones and counts every visit.',
         overview: [
@@ -536,6 +551,7 @@ export const workData: Project[] = [
         stack: ['React Native', 'Expo', 'TypeScript', 'NativeWind', 'Axios'],
         role: 'Solo developer',
         app: { os: 'Android, iOS', category: 'WeatherApplication' },
+        mobileApp: true,
         links: [
             {
                 label: 'React Native app development',
@@ -651,6 +667,9 @@ export const workData: Project[] = [
         title: 'OPAL SIP',
         type: 'Multi-tenant Platform',
         kind: 'client',
+        seoTitle: 'OPAL SIP: Multi-Tenant Platform for Oman Energy',
+        seoDescription:
+            'OPAL SIP is a multi-tenant platform for the Oman Energy Association: training, inspections, IVMS monitoring and journey management in one portal.',
         summary:
             'A Smart Integrated Platform that brings training, inspection, vehicle monitoring and journey management for Oman’s energy sector into one system.',
         overview: [
@@ -697,6 +716,9 @@ export const workData: Project[] = [
         title: 'Information Commission Gambia',
         type: 'Government Platform',
         kind: 'client',
+        seoTitle: 'Information Commission Gambia: Access to Information Act',
+        seoDescription:
+            'The Information Commission of The Gambia platform: request public information, file complaints, and search case decisions and documents in three languages.',
         summary:
             'The official platform of The Gambia’s Information Commission, where citizens request public information and file complaints.',
         overview: [
@@ -885,6 +907,9 @@ export const experienceData = [
         company: 'BitLogicx',
         period: 'June 2025 - Present',
         location: 'On-site · Lahore, Pakistan',
+        seoTitle: 'Full-Stack Web Developer at BitLogicx, Lahore',
+        seoDescription:
+            'Full stack developer at BitLogicx in Lahore since June 2025: Nuxt, Vue, React and Next.js frontends, Node.js and AdonisJS APIs, and Docker CI/CD pipelines.',
         summary:
             'Contributing to enterprise-grade frontend and backend systems using Vue, Nuxt, React, Next.js, Node.js, and AdonisJS.',
         highlights: [
@@ -911,6 +936,9 @@ export const experienceData = [
         company: 'WebDev Masters × ECC International',
         period: 'May 2024 - August 2024',
         location: 'Remote',
+        seoTitle: 'Frontend Developer Intern at WebDev Masters, Remote',
+        seoDescription:
+            'Frontend development internship at WebDev Masters with ECC International in 2024: responsive React interfaces, reusable components and real client projects.',
         summary:
             'Built responsive web interfaces and reusable components with HTML, CSS, JavaScript, React.js, and Bootstrap.',
         highlights: [

@@ -2,23 +2,46 @@ import { siteConfig } from './site-config';
 
 // Search-facing titles for the service pages, written around what clients type into Google.
 export const serviceTitles: Record<string, string> = {
-    'full-stack': 'Hire a Full Stack Developer: Next.js, React & Node.js',
+    'full-stack': 'Full Stack Developer for Hire: Next.js, React & Node.js',
     frontend: 'Frontend Developer for Hire: React, Next.js & Vue',
-    backend: 'Backend & REST API Development: Node.js, Express, AdonisJS',
-    'mobile-app': 'React Native Mobile App Development (Android & iOS)',
-    devops: 'DevOps & Deployment: Docker, CI/CD, Nginx & Cloud Servers',
+    backend: 'Backend & REST API Development: Node.js & AdonisJS',
+    'mobile-app': 'React Native App Development for Android & iOS',
+    devops: 'DevOps & Deployment Services: Docker, CI/CD & Nginx',
     'ai-integration':
-        'AI Integration & Chatbot Development: OpenAI, Gemini, LangChain',
-    dashboards: 'Admin Panel & Dashboard Development',
-    maintenance: 'Website Performance Optimisation & Maintenance',
-    saas: 'SaaS Development: Multi-tenant Web Applications',
-    cms: 'Custom CMS Development for Websites',
+        'AI Integration & Chatbot Development: RAG, OpenAI, Gemini',
+    dashboards: 'Admin Panel & Dashboard Development in React & Vue',
+    maintenance: 'Website Performance Optimisation & Ongoing Maintenance',
+    saas: 'Multi-Tenant SaaS Development: Roles, Billing & Dashboards',
+    cms: 'Custom CMS Development for Websites and Portals',
     ecommerce: 'E-commerce & Online Ordering App Development',
-    'api-integrations': 'API & Third-party Integration Development',
+    'api-integrations': 'API & Third-Party Integration Development Services',
 };
 
-// Appended to page descriptions so every page says who and where, for local and remote searches.
-export const byline = `By ${siteConfig.name}, full stack developer in Lahore, Pakistan, working with clients worldwide.`;
+// One hand-written description per service, 150-160 characters, each with a different
+// opening and its own stack, so no two service pages read like the same page.
+export const serviceDescriptions: Record<string, string> = {
+    'full-stack':
+        'Full stack web development in Next.js, React, Vue and Node.js: database design, secure REST APIs, responsive frontend, Docker deployment and handover.',
+    frontend:
+        'Frontend development in React, Next.js, Vue and Nuxt: accessible, responsive interfaces, reusable components, API integration and Core Web Vitals tuning.',
+    backend:
+        'Backend and REST API development in Node.js, AdonisJS and Express: JWT auth and roles, MySQL and MongoDB schemas, Redis caching and Docker deployments.',
+    'mobile-app':
+        'React Native and Flutter app development for Android and iOS: API integration, device features like location, navigation, and store-ready Expo builds.',
+    devops: 'DevOps and deployment for Next.js and Node.js apps: GitHub Actions CI/CD, Ubuntu servers, Docker, Nginx, SSL certificates and zero-downtime releases.',
+    'ai-integration':
+        'AI integration for web apps: RAG chatbots over your own content, LangChain and LangGraph agents, image models and speech-to-text with OpenAI and Gemini.',
+    dashboards:
+        'Admin panel and dashboard development: role-based access, charts and KPIs, searchable data tables, CSV exports, notifications and activity logs.',
+    maintenance:
+        'Website performance and maintenance: Core Web Vitals audits and fixes, database query optimisation, dependency upgrades, bug fixes and monthly support.',
+    saas: 'SaaS development: multi-tenant architecture with separated data, onboarding and roles, subscription billing, customer and admin dashboards, and cloud hosting.',
+    cms: 'Custom CMS development: an admin panel for pages, news, documents and media, editor roles and approvals, multi-language content and SEO fields built in.',
+    ecommerce:
+        'E-commerce and online ordering development: product catalogue, cart, checkout and payments, order tracking, plus an admin panel for products, orders and stock.',
+    'api-integrations':
+        'API and third-party integration development: REST and webhook integrations with payment, email, AI and CRM providers, with retries and error monitoring.',
+};
 
 export const personRef = { '@id': `${siteConfig.url}/#person` };
 

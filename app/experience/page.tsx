@@ -8,9 +8,12 @@ import StackTags from '../components/ui/StackTags';
 import JsonLd from '../components/ui/JsonLd';
 
 export const metadata: Metadata = pageMeta(
-    'Full Stack Software Engineer at BitLogicx',
-    'Work experience of Abdulahad Hussain: full stack software engineer at BitLogicx building client platforms with Next.js, Vue, AdonisJS and Node.js, plus CI/CD and servers.',
-    '/experience'
+    'Full Stack Software Engineer at BitLogicx in Lahore',
+    'Work experience of Abdulahad Hussain: full stack developer at BitLogicx building client platforms with Nuxt, Vue, AdonisJS and Node.js, plus CI/CD and servers.',
+    '/experience',
+    undefined,
+    'website',
+    { absoluteTitle: true }
 );
 
 export default function ExperiencePage() {
