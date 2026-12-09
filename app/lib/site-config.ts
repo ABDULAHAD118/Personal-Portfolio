@@ -26,8 +26,8 @@ export const siteConfig = {
     whatsappUrl: `https://wa.me/923071390118?text=${encodeURIComponent(
         "Hi Abdulahad, I found your portfolio and I'd like to discuss a project."
     )}`,
-    profileImage: `${url}/abdulahad-hussain.png`,
-    ogImage: `${url}/opengraph-image`,
+    profileImage: `${url}/abdulahad-hussain.jpg`,
+    ogImage: `${url}/og/home.jpg`,
     location: {
         locality: 'Lahore',
         region: 'Punjab',

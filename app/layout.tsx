@@ -56,18 +56,18 @@ export const metadata: Metadata = {
         description: siteConfig.shortDescription,
         images: [
             {
-                url: '/opengraph-image',
+                url: '/og/home.jpg',
                 width: 1200,
                 height: 630,
                 alt: `${siteConfig.name} - ${siteConfig.role}`,
-                type: 'image/png',
+                type: 'image/jpeg',
             },
             {
-                url: '/abdulahad-hussain.png',
-                width: 675,
-                height: 900,
+                url: '/abdulahad-hussain.jpg',
+                width: 1200,
+                height: 1600,
                 alt: `${siteConfig.name} Profile Photo`,
-                type: 'image/png',
+                type: 'image/jpeg',
             },
         ],
     },
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
         title: siteConfig.title,
         description: siteConfig.shortDescription,
         creator: '@abdulahadhussain',
-        images: ['/opengraph-image'],
+        images: ['/og/home.jpg'],
     },
     robots: {
         index: true,
@@ -91,12 +91,18 @@ export const metadata: Metadata = {
     },
     icons: {
         icon: [
-            { url: '/favicon.ico', sizes: 'any' },
-            { url: '/profile-img.png', sizes: '192x192', type: 'image/png' },
+            { url: '/icon-48.png', sizes: '48x48', type: 'image/png' },
+            { url: '/icon-96.png', sizes: '96x96', type: 'image/png' },
+            { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+            { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
         ],
         shortcut: '/favicon.ico',
         apple: [
-            { url: '/profile-img.png', sizes: '180x180', type: 'image/png' },
+            {
+                url: '/apple-touch-icon.png',
+                sizes: '180x180',
+                type: 'image/png',
+            },
         ],
     },
     manifest: '/manifest.webmanifest',

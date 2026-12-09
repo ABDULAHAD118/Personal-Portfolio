@@ -30,7 +30,9 @@ export const publisherRef = {
     url: siteConfig.url,
     logo: {
         '@type': 'ImageObject',
-        url: siteConfig.profileImage,
+        url: `${siteConfig.url}/icon-512.png`,
+        width: 512,
+        height: 512,
     },
 };
 
@@ -52,7 +54,7 @@ export const pageMeta = (
     title: string,
     description: string,
     path: string,
-    image = '/opengraph-image',
+    image = '/og/home.jpg',
     type: 'website' | 'article' = 'website',
     { absoluteTitle = false }: { absoluteTitle?: boolean } = {}
 ) => ({
@@ -75,7 +77,7 @@ export const pageMeta = (
                 width: 1200,
                 height: 630,
                 alt: title,
-                type: 'image/png',
+                type: /\.jpe?g$/i.test(image) ? 'image/jpeg' : 'image/png',
             },
         ],
     },
