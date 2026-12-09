@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
+import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Toaster } from 'react-hot-toast';
@@ -117,6 +118,12 @@ export const metadata: Metadata = {
 
 const structuredData = generateStructuredData();
 
+// Production only, and never on Vercel preview builds, so test traffic stays out of analytics.
+const gtmId =
+    process.env.NODE_ENV === 'production' && process.env.VERCEL_ENV !== 'preview'
+        ? siteConfig.gtmId
+        : undefined;
+
 export default function RootLayout({
     children,
 }: Readonly<{
@@ -132,6 +139,25 @@ export default function RootLayout({
                 <script dangerouslySetInnerHTML={{ __html: themeScript }} />
             </head>
             <body className="overflow-x-hidden font-sans leading-8 antialiased">
+                {gtmId && (
+                    <noscript>
+                        <iframe
+                            src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+                            height="0"
+                            width="0"
+                            title="Google Tag Manager"
+                            style={{
+                                display: 'none',
+                                visibility: 'hidden',
+                            }}
+                        />
+                    </noscript>
+                )}
+                {gtmId && (
+                    <Script id="gtm" strategy="afterInteractive">
+                        {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`}
+                    </Script>
+                )}
                 <a
                     href="#main-content"
                     className="bg-accent text-on-accent fixed top-3 left-3 z-[100] -translate-y-24 rounded-md px-4 py-2 font-mono text-sm transition-transform focus:translate-y-0"

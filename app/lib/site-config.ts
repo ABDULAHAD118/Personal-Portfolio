@@ -21,6 +21,8 @@ export const siteConfig = {
         'Full stack developer building web apps, SaaS, mobile apps and AI integrations with Next.js, React, Node.js and TypeScript. Open to remote work.',
     email: 'abdulahadhussain60@gmail.com',
     emailUrl: 'mailto:abdulahadhussain60@gmail.com',
+    // Google Tag Manager container. Analytics and marketing tags are configured inside GTM.
+    gtmId: process.env.NEXT_PUBLIC_GTM_ID || 'GTM-MNKQNS9Q',
     phone: '+92 307 1390118',
     // Opens WhatsApp with this message already typed in the chat box.
     whatsappUrl: `https://wa.me/923071390118?text=${encodeURIComponent(
