@@ -33,6 +33,7 @@ The dev server runs on `http://localhost:3000`.
 | `GROQ_API_KEY` | Chatbot primary provider. |
 | `GROQ_MODEL`, `GEMINI_MODEL` | Optional provider model overrides. |
 | `GOOGLE_SITE_VERIFICATION` | Optional Search Console verification tag. |
+| `NEXT_PUBLIC_GTM_ID` | Google Tag Manager container, loaded on production builds only (defaults to `GTM-MNKQNS9Q`). |
 | `GITHUB_URL`, `LINKEDIN_URL`, `INSTAGRAM_URL` | Links used in the auto-reply email footer. |
 
 Without AI keys the chatbot still answers with a canned introduction. Without SMTP settings the contact form tells visitors to use WhatsApp.

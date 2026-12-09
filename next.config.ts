@@ -11,8 +11,8 @@ const csp = [
     "form-action 'self'",
     "frame-ancestors 'none'",
     "object-src 'none'",
-    // Next inlines the bootstrap and theme scripts, and Vercel Analytics loads its own script.
-    "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
+    // Next inlines the bootstrap and theme scripts; Vercel Analytics and Tag Manager load their own.
+    "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com https://www.googletagmanager.com",
     // Tailwind and React style props produce inline styles.
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
@@ -20,7 +20,9 @@ const csp = [
     "media-src 'self'",
     "worker-src 'self' blob:",
     "manifest-src 'self'",
-    "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com",
+    // Tag Manager's noscript iframe loads from the same host as its script.
+    "frame-src 'self' https://www.googletagmanager.com",
+    "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com",
     'upgrade-insecure-requests',
 ].join('; ');
 
