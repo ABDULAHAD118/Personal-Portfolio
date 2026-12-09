@@ -26,6 +26,12 @@ const shownScreens = (p: Project) =>
         existsSync(path.join(process.cwd(), 'public', s.src))
     );
 
+// 1200x630 card generated from the project banner, so og:image matches the size it declares.
+const ogCard = (p: Project) => {
+    const file = `/og/work/${p.slug}.jpg`;
+    return existsSync(path.join(process.cwd(), 'public', file)) ? file : null;
+};
+
 export const dynamicParams = false;
 // Re-render hourly so a new GitHub release appears without a redeploy.
 export const revalidate = 3600;
@@ -46,7 +52,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             title,
             project.seoDescription ?? project.summary,
             `/work/${project.slug}`,
-            project.bgImage ?? shownScreens(project)[0]?.src,
+            ogCard(project) ??
+                project.bgImage ??
+                shownScreens(project)[0]?.src,
             'article',
             // A hand-written seoTitle carries the query on its own; the brand suffix
             // only pushes it past the 60 characters Google shows.
@@ -78,8 +86,10 @@ export default async function ProjectPage({ params }: Props) {
         : `${project.slug}.app`;
 
     const url = `${siteConfig.url}/work/${project.slug}`;
-    const mobile = project.type.includes('Mobile');
+    const mobile = project.mobileApp === true;
     const screens = shownScreens(project);
+    // Prefer the 1200x630 card for structured data too, so image sizes stay consistent.
+    const schemaImage = ogCard(project) ?? project.bgImage ?? project.logo;
     const { version, downloads } = await latestDownloads(project);
     // Section numbers follow the sections actually shown.
     let section = project.responsibilities ? 3 : 2;
@@ -91,10 +101,10 @@ export default async function ProjectPage({ params }: Props) {
                 data={{
                     '@graph': [
                         {
-                            '@type': project.app
-                                ? 'SoftwareApplication'
-                                : mobile
-                                  ? 'MobileApplication'
+                            '@type': mobile
+                                ? 'MobileApplication'
+                                : project.app
+                                  ? 'SoftwareApplication'
                                   : 'WebApplication',
                             '@id': `${url}#app`,
                             name: project.title,
@@ -128,8 +138,8 @@ export default async function ProjectPage({ params }: Props) {
                             }),
                             keywords: project.stack.join(', '),
                             author: personRef,
-                            ...((project.bgImage ?? project.logo) && {
-                                image: `${siteConfig.url}${project.bgImage ?? project.logo}`,
+                            ...(schemaImage && {
+                                image: `${siteConfig.url}${schemaImage}`,
                             }),
                             ...(project.url && { sameAs: project.url }),
                             ...(project.repo && {

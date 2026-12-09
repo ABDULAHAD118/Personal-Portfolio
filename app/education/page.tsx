@@ -8,7 +8,7 @@ import JsonLd from '../components/ui/JsonLd';
 
 export const metadata: Metadata = pageMeta(
     'Computer Science at UET Lahore',
-    'Abdulahad Hussain studied B.Sc. Computer Science at UET Lahore. His final year project, Zabaan-e-Kissan, is an Urdu AI app for crop disease detection and market prices.',
+    'Abdulahad Hussain studied B.Sc. Computer Science at UET Lahore. His final year project, Zabaan-e-Kissan, is an Urdu AI app for crop disease detection.',
     '/education'
 );
 

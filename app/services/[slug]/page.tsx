@@ -9,9 +9,9 @@ import ProcessSection from '../../components/Services/ProcessSection';
 import JsonLd from '../../components/ui/JsonLd';
 import {
     breadcrumbs,
-    byline,
     pageMeta,
     personRef,
+    serviceDescriptions,
     serviceTitles,
 } from '../../lib/seo';
 import { siteConfig } from '../../lib/site-config';
@@ -29,8 +29,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const service = serviceData.find((s) => s.slug === slug);
     if (!service) return {};
     const title = serviceTitles[service.slug] ?? `${service.title} services`;
-    const description = `${service.description} ${byline}`;
-    return pageMeta(title, description, `/services/${service.slug}`);
+    const description =
+        serviceDescriptions[service.slug] ?? service.description;
+    // The hand-written title already carries the query, so skip the brand suffix.
+    return pageMeta(title, description, `/services/${service.slug}`, undefined, 'website', {
+        absoluteTitle: true,
+    });
 }
 
 export default async function ServiceDetailPage({ params }: Props) {

@@ -102,4 +102,4 @@ The current version is a final year project, not a product. But those are the ga
 
 Zabaan-e-Kissan taught me that the interesting engineering is usually around the model, not inside it: the interface, the failure states, the language, the network and the trust. That is the same approach I bring to client work now — start with the constraint, then choose the stack.
 
-You can see the app in action on the [project page](/work/zabaan-e-kissan), or read more about my [experience](/experience).
+You can see the app in action on the [project page](/work/zabaan-e-kissan), read how I [build AI features](/services/ai-integration) for clients, or start with the [CliqBot build story](/blog/inside-cliqbot-rag-assistant-doctor-approval) for the approval-queue side of the same problem.

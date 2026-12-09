@@ -21,12 +21,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { slug } = await params;
     const job = experienceData.find((e) => e.slug === slug);
     if (!job) return {};
+    const title = job.seoTitle ?? `${job.role} at ${job.company}`;
     return pageMeta(
-        `${job.role} at ${job.company}`,
-        job.summary,
+        title,
+        job.seoDescription ?? job.summary,
         `/experience/${job.slug}`,
         undefined,
-        'article'
+        'article',
+        // A hand-written title already fits the 60 characters Google shows.
+        { absoluteTitle: Boolean(job.seoTitle) }
     );
 }
 

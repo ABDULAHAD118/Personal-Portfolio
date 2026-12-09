@@ -7,7 +7,7 @@ import JsonLd from '../components/ui/JsonLd';
 
 export const metadata: Metadata = pageMeta(
     'React, Node.js, MongoDB & AI',
-    'Certificates and internships completed by Abdulahad Hussain, from IBM, Meta, Google, MongoDB and more.',
+    'Certificates and internships completed by Abdulahad Hussain: React and JavaScript courses from Meta and IBM, MongoDB and AI courses, plus frontend internships.',
     '/certificates'
 );
 

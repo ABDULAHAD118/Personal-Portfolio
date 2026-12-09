@@ -14,9 +14,9 @@ export const siteConfig = {
     domain: new URL(url).host,
     siteName: 'Abdulahad Hussain',
     // Bump this when the content (projects, experience, services) changes; it feeds sitemap lastmod.
-    contentUpdated: '2026-12-07',
+    contentUpdated: '2026-12-09',
     description:
-        'Abdulahad Hussain is a full stack developer in Lahore, Pakistan building web apps, SaaS platforms, mobile apps and AI features with Next.js, React, Node.js and TypeScript.',
+        'Abdulahad Hussain is a full stack developer in Lahore, Pakistan building web apps, SaaS platforms, mobile apps and AI features with Next.js, React and Node.js.',
     shortDescription:
         'Full stack developer building web apps, SaaS, mobile apps and AI integrations with Next.js, React, Node.js and TypeScript. Open to remote work.',
     email: 'abdulahadhussain60@gmail.com',

@@ -6,7 +6,7 @@ import JsonLd from '../components/ui/JsonLd';
 
 export const metadata: Metadata = pageMeta(
     'Contact & Hire a Full Stack Developer',
-    'Hire Abdulahad Hussain for a web, mobile or AI project, or a full-time role. Reach him by email, WhatsApp or the contact form. Based in Lahore, open to remote work.',
+    'Hire Abdulahad Hussain for a web, mobile or AI project, or a full-time role. Email, WhatsApp or the contact form. Based in Lahore, open to remote work.',
     '/contact'
 );
 
