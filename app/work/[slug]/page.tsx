@@ -47,7 +47,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             project.seoDescription ?? project.summary,
             `/work/${project.slug}`,
             project.bgImage ?? shownScreens(project)[0]?.src,
-            'article'
+            'article',
+            // A hand-written seoTitle carries the query on its own; the brand suffix
+            // only pushes it past the 60 characters Google shows.
+            { absoluteTitle: Boolean(project.seoTitle) }
         ),
         ...(project.app && {
             keywords: [
@@ -335,6 +338,38 @@ export default async function ProjectPage({ params }: Props) {
                             </dd>
                         </div>
                     </dl>
+
+                    {project.links && (
+                        <nav
+                            aria-label="Related pages"
+                            className="border-line mt-8 border-t pt-6"
+                        >
+                            <h2 className="text-muted font-mono text-xs">
+                                related
+                            </h2>
+                            <ul className="mt-4 space-y-4">
+                                {project.links.map((l) => (
+                                    <li key={l.href}>
+                                        <Link
+                                            href={l.href}
+                                            className="group block"
+                                        >
+                                            <span className="group-hover:text-accent flex items-center gap-2 transition-colors">
+                                                {l.label}
+                                                <ArrowRight
+                                                    className="size-4 transition-transform group-hover:translate-x-0.5"
+                                                    aria-hidden
+                                                />
+                                            </span>
+                                            <span className="text-muted mt-0.5 block text-xs leading-relaxed">
+                                                {l.note}
+                                            </span>
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </nav>
+                    )}
                 </aside>
             </div>
 
