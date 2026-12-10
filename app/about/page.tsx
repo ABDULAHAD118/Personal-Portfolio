@@ -16,9 +16,12 @@ import Tools from '../components/Tools/Tools';
 import JsonLd from '../components/ui/JsonLd';
 
 export const metadata: Metadata = pageMeta(
-    'Full Stack Software Engineer in Lahore',
+    'Freelance Full Stack Engineer Who Ships Products End to End',
     'Abdulahad Hussain is a full stack software engineer in Lahore, Pakistan with 2+ years building React, Next.js, Vue and Node.js apps, from database to deploy.',
-    '/about'
+    '/about',
+    undefined,
+    'website',
+    { absoluteTitle: true }
 );
 
 const infoIcons = [CodeXml, GraduationCap, FolderGit2];

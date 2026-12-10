@@ -5,9 +5,12 @@ import PageHeader from '../components/ui/PageHeader';
 import JsonLd from '../components/ui/JsonLd';
 
 export const metadata: Metadata = pageMeta(
-    'Contact & Hire a Full Stack Developer',
+    'Hire a Freelance Software Engineer for Your SaaS or App',
     'Hire Abdulahad Hussain for a web, mobile or AI project, or a full-time role. Email, WhatsApp or the contact form. Based in Lahore, open to remote work.',
-    '/contact'
+    '/contact',
+    undefined,
+    'website',
+    { absoluteTitle: true }
 );
 
 const faqs = [

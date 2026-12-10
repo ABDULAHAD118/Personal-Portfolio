@@ -1,6 +1,6 @@
 ---
 title: 'Designing focus for Android TV in Compose Multiplatform'
-seoTitle: 'Jetpack Compose TV Focus: D-pad Navigation That Works'
+seoTitle: 'Android TV Focus Handling in Compose With D-pad Navigation'
 description: 'How D-pad focus works in Compose on Android TV: an explicit focus graph, focusRestorer on lazy rows, and how the player gets focus back when controls hide.'
 date: '2026-12-10'
 updated: '2026-12-10'

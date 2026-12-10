@@ -10,7 +10,7 @@ import ProcessSection from '../components/Services/ProcessSection';
 import JsonLd from '../components/ui/JsonLd';
 
 export const metadata: Metadata = pageMeta(
-    'Web, SaaS, Mobile & AI Development Services in Lahore',
+    'Freelance Software Engineering Services for Startups',
     'Hire Abdulahad Hussain for full stack web development, SaaS, React Native apps, AI chatbots, CMS, e-commerce, APIs and DevOps. Lahore and remote.',
     '/services',
     undefined,

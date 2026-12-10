@@ -1,6 +1,6 @@
 ---
 title: 'What building an AI farming app taught me about shipping for real users'
-seoTitle: 'Building an Urdu AI Farming App for Real Users'
+seoTitle: 'What Shipping an Urdu AI App Taught Me About Real Users'
 description: 'Notes from Zabaan-e-Kissan, my final year project: designing an Urdu-first AI assistant for farmers, and the constraints that changed how I build software.'
 date: '2026-12-07'
 updated: '2026-12-07'

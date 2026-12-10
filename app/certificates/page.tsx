@@ -6,9 +6,12 @@ import CertificateBook from '../components/Certificates/CertificateBook';
 import JsonLd from '../components/ui/JsonLd';
 
 export const metadata: Metadata = pageMeta(
-    'React, Node.js, MongoDB & AI',
+    'React and Node.js Certifications From Meta and IBM',
     'Certificates and internships completed by Abdulahad Hussain: React and JavaScript courses from Meta and IBM, MongoDB and AI courses, plus frontend internships.',
-    '/certificates'
+    '/certificates',
+    undefined,
+    'website',
+    { absoluteTitle: true }
 );
 
 // "IBM · Coursera" -> "IBM"; internships keep their company name.

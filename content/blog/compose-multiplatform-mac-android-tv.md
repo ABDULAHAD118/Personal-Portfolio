@@ -1,6 +1,6 @@
 ---
 title: 'One Kotlin codebase for Mac, Android and Android TV'
-seoTitle: 'Compose Multiplatform: One Codebase for Mac and Android TV'
+seoTitle: 'Compose Multiplatform Desktop App That Runs on Android TV'
 description: 'What shipping Hyper Stream with Compose Multiplatform taught me about sharing UI across desktop, phones and TV, and where the platforms still disagree.'
 date: '2026-11-28'
 updated: '2026-12-07'
