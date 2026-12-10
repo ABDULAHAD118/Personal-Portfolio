@@ -66,6 +66,8 @@ Two rules helped:
 1. **Make focus explicit in the model.** Each row and tile knows what is next to it. Do not rely on layout order to produce a sensible path.
 2. **Keep the number of focusable things per screen small.** A screen that works with a remote is usually a screen that works with a keyboard, and a screen that works with a keyboard is easier to test.
 
+The details of that path are in [the Android TV focus post](/blog/jetpack-compose-tv-focus-navigation): the focus graph, `focusRestorer` on lazy rows and what happens when the focused button disappears.
+
 Touch and mouse then become enhancements: drag gestures on phones, hover states on desktop. The reverse approach, building a mouse-first interface and bolting focus on later, tends to produce TV screens that need a redesign.
 
 ## Release engineering is part of the product

@@ -62,7 +62,7 @@ material. Every post should point at a project page, a service page, or both.
 
 ### 3. Android TV focus navigation in Compose Multiplatform
 
-- **Target query:** `compose multiplatform android tv focus`
+- **Target query:** `jetpack compose tv focus` (autocomplete: `android tv compose focus`, `compose tv focus`)
 - **Intent:** developers whose TV app looks fine but is unusable with a remote.
 - **H1:** Designing focus for Android TV in Compose Multiplatform
 - **seoTitle:** Android TV Focus Navigation in Compose Multiplatform
@@ -242,7 +242,7 @@ supporting questions to answer in H2s.
 
 | Post | Primary query | Also cover | Demand | Winnable with this domain? |
 | --- | --- | --- | --- | --- |
-| 3 Android TV focus | `compose multiplatform android tv focus` | `android tv focus navigation`, `compose tv remote focus` | Low but exact | Yes — almost no competing post |
+| 3 Android TV focus | `jetpack compose tv focus` | `android tv compose focus`, `compose tv focus`, `compose multiplatform android tv` | Low but exact | Yes — almost no competing post; the plan's original phrase had no autocomplete, this one does |
 | 5 Offline-first React Native | `react native offline first` | `react native offline first architecture`, `react native offline first database`, `react native expo offline first`, `supabase react native offline first` | Strong | Yes — long-tail, weak results |
 | 6 Urdu voice input | `urdu speech to text api` | `whisper urdu model` | Strong but consumer-heavy | Hard — apps dominate; keep the API/developer angle |
 | 7 Next.js blog SEO | `next.js markdown blog` | `next.js blog sitemap` | Weak (no autocomplete for `next.js blog seo`) | Yes, but reframe to the build, not "SEO" |

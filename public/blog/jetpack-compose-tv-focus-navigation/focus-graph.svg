@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="880" viewBox="0 0 1400 880" role="img" aria-labelledby="t d">
+  <title id="t">The focus graph Hyper Stream uses on Android TV</title>
+  <desc id="d">A top bar with tabs sits above a page. The top bar, a focus group, links down into the page with focusProperties. The page holds two lazy rows; each row is a focusRestorer so a remote coming back lands on the poster it left. The focused poster is drawn with the white focus ring.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1324"/>
+      <stop offset="1" stop-color="#111b31"/>
+    </linearGradient>
+    <linearGradient id="poster" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22304d"/>
+      <stop offset="1" stop-color="#18233a"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7a6b"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8d9ab3"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="880" fill="url(#bg)"/>
+
+  <!-- title -->
+  <text x="64" y="70" fill="#e6ebf5" font-family="Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700">One focus graph, three regions</text>
+  <text x="64" y="102" fill="#8d9ab3" font-family="Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17">Hyper Stream on Android TV: the top bar, the page group and every shelf know where focus may go next.</text>
+
+  <!-- top bar -->
+  <rect x="64" y="140" width="1272" height="96" rx="14" fill="#16213a" stroke="#2b3a56"/>
+  <text x="88" y="172" fill="#8d9ab3" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-size="14">TopBar · focusProperties { down = page }</text>
+
+  <g font-family="Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#c3cde0">
+    <rect x="88" y="188" width="116" height="34" rx="17" fill="#22304d"/>
+    <text x="112" y="210">Home</text>
+    <rect x="216" y="188" width="116" height="34" rx="17" fill="#22304d"/>
+    <text x="236" y="210">Search</text>
+    <rect x="344" y="188" width="130" height="34" rx="17" fill="#22304d"/>
+    <text x="362" y="210">Library</text>
+    <rect x="486" y="188" width="150" height="34" rx="17" fill="#22304d"/>
+    <text x="506" y="210">Settings</text>
+  </g>
+  <text x="1280" y="212" text-anchor="end" fill="#ff7a6b" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-size="13">group</text>
+
+  <!-- down arrow from bar into page -->
+  <path d="M 1180 236 L 1180 292" stroke="#ff7a6b" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="1166" y="272" text-anchor="end" fill="#ff7a6b" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-size="13">down</text>
+
+  <!-- page group -->
+  <rect x="64" y="300" width="1272" height="500" rx="18" fill="none" stroke="#ff7a6b" stroke-width="2" stroke-dasharray="7 7"/>
+  <text x="88" y="334" fill="#ff7a6b" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-size="14">page · focusRequester(page) + focusGroup()</text>
+
+  <!-- row 1 -->
+  <text x="88" y="378" fill="#e6ebf5" font-family="Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="600">Continue watching</text>
+  <g>
+    <rect x="88" y="396" width="188" height="112" rx="8" fill="url(#poster)"/>
+    <rect x="300" y="396" width="188" height="112" rx="8" fill="url(#poster)"/>
+    <!-- focused card -->
+    <rect x="512" y="396" width="188" height="112" rx="8" fill="#2c3b5c"/>
+    <rect x="509" y="393" width="194" height="118" rx="10" fill="none" stroke="#0b1324" stroke-width="6"/>
+    <rect x="512" y="396" width="188" height="112" rx="8" fill="none" stroke="#ffffff" stroke-width="3"/>
+    <rect x="724" y="396" width="188" height="112" rx="8" fill="url(#poster)"/>
+    <rect x="936" y="396" width="188" height="112" rx="8" fill="url(#poster)"/>
+    <rect x="1148" y="396" width="150" height="112" rx="8" fill="url(#poster)" opacity="0.55"/>
+  </g>
+  <text x="606" y="466" text-anchor="middle" fill="#0b1324" font-family="Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700">focused</text>
+  <text x="88" y="540" fill="#8d9ab3" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-size="14">LazyRow · focusRestorer()</text>
+
+  <!-- row 2 -->
+  <g>
+    <rect x="88" y="590" width="188" height="112" rx="8" fill="url(#poster)"/>
+    <rect x="300" y="590" width="188" height="112" rx="8" fill="url(#poster)"/>
+    <rect x="512" y="590" width="188" height="112" rx="8" fill="url(#poster)"/>
+    <rect x="724" y="590" width="188" height="112" rx="8" fill="url(#poster)"/>
+    <rect x="936" y="590" width="188" height="112" rx="8" fill="url(#poster)"/>
+    <rect x="1148" y="590" width="150" height="112" rx="8" fill="url(#poster)" opacity="0.55"/>
+  </g>
+  <text x="88" y="734" fill="#8d9ab3" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-size="14">LazyRow · focusRestorer()</text>
+
+  <!-- footer note -->
+  <text x="64" y="848" fill="#8d9ab3" font-family="Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="15">Focus search alone could not cross from the bar into the page, because the bar is drawn over it. A link between the two groups fixed it.</text>
+</svg>
