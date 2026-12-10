@@ -7,9 +7,12 @@ import PageHeader from '../components/ui/PageHeader';
 import JsonLd from '../components/ui/JsonLd';
 
 export const metadata: Metadata = pageMeta(
-    'Computer Science at UET Lahore',
+    'Computer Science Engineer From UET Lahore With an AI Project',
     'Abdulahad Hussain studied B.Sc. Computer Science at UET Lahore. His final year project, Zabaan-e-Kissan, is an Urdu AI app for crop disease detection.',
-    '/education'
+    '/education',
+    undefined,
+    'website',
+    { absoluteTitle: true }
 );
 
 const fyp = educationData.project;

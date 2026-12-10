@@ -8,7 +8,7 @@ export const siteConfig = {
     givenName: 'Abdulahad',
     familyName: 'Hussain',
     alternateName: ['Abdul Ahad Hussain', 'Abdulahad'],
-    title: 'Abdulahad Hussain | Full Stack Developer in Lahore, Pakistan',
+    title: 'Freelance Software Engineer Who Builds SaaS and AI Products',
     role: 'Full Stack Software Engineer',
     url,
     domain: new URL(url).host,
@@ -16,9 +16,9 @@ export const siteConfig = {
     // Bump this when the content (projects, experience, services) changes; it feeds sitemap lastmod.
     contentUpdated: '2026-12-09',
     description:
-        'Abdulahad Hussain is a full stack developer in Lahore, Pakistan building web apps, SaaS platforms, mobile apps and AI features with Next.js, React and Node.js.',
+        'Abdulahad Hussain is a full stack software engineer in Lahore, Pakistan building web apps, SaaS platforms, mobile apps and AI features with Next.js, React and Node.js.',
     shortDescription:
-        'Full stack developer building web apps, SaaS, mobile apps and AI integrations with Next.js, React, Node.js and TypeScript. Open to remote work.',
+        'Full stack software engineer building web apps, SaaS, mobile apps and AI integrations with Next.js, React, Node.js and TypeScript. Open to remote work.',
     email: 'abdulahadhussain60@gmail.com',
     emailUrl: 'mailto:abdulahadhussain60@gmail.com',
     // Google Tag Manager container. Analytics and marketing tags are configured inside GTM.

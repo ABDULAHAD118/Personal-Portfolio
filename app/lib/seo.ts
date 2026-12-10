@@ -2,19 +2,18 @@ import { siteConfig } from './site-config';
 
 // Search-facing titles for the service pages, written around what clients type into Google.
 export const serviceTitles: Record<string, string> = {
-    'full-stack': 'Full Stack Developer for Hire: Next.js, React & Node.js',
-    frontend: 'Frontend Developer for Hire: React, Next.js & Vue',
-    backend: 'Backend & REST API Development: Node.js & AdonisJS',
-    'mobile-app': 'React Native App Development for Android & iOS',
-    devops: 'DevOps & Deployment Services: Docker, CI/CD & Nginx',
-    'ai-integration':
-        'AI Integration & Chatbot Development: RAG, OpenAI, Gemini',
-    dashboards: 'Admin Panel & Dashboard Development in React & Vue',
-    maintenance: 'Website Performance Optimisation & Ongoing Maintenance',
-    saas: 'Multi-Tenant SaaS Development: Roles, Billing & Dashboards',
-    cms: 'Custom CMS Development for Websites and Portals',
-    ecommerce: 'E-commerce & Online Ordering App Development',
-    'api-integrations': 'API & Third-Party Integration Development Services',
+    'full-stack': 'Hire a Freelance Next.js and Node.js Full Stack Engineer',
+    frontend: 'Hire a React, Vue and Nuxt Frontend Engineer for Your App',
+    backend: 'Node.js Backend and REST API Development for Growing Apps',
+    'mobile-app': 'React Native Engineer for Hire to Ship iOS and Android Apps',
+    devops: 'CI/CD Pipeline Setup With GitHub Actions, Docker and Nginx',
+    'ai-integration': 'RAG Chatbot for Company Documents, Built and Deployed',
+    dashboards: 'Admin Dashboard Development That Turns Data Into Decisions',
+    maintenance: 'Core Web Vitals Optimization to Fix Your Slow Website',
+    saas: 'SaaS MVP Development With Multi-Tenant Roles and Billing',
+    cms: 'Custom CMS Development Services for Easy Content Editing',
+    ecommerce: 'E-commerce and Food Ordering App Development',
+    'api-integrations': 'Third-Party API Integration Services for Payments and CRMs',
 };
 
 // One hand-written description per service, 150-160 characters, each with a different

@@ -6,9 +6,12 @@ import ProjectTile from '../components/Work/ProjectTile';
 import JsonLd from '../components/ui/JsonLd';
 
 export const metadata: Metadata = pageMeta(
-    'Next.js, React, Node.js & AI Apps',
+    'Software Engineering Portfolio of SaaS, AI and Mobile Apps',
     'Portfolio projects by Abdulahad Hussain: client platforms at BitLogicx, full stack MERN apps, React Native mobile apps and Zabaan-e-Kissan, an AI farming app.',
-    '/work'
+    '/work',
+    undefined,
+    'website',
+    { absoluteTitle: true }
 );
 
 const groups = [

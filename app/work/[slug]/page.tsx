@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!project) return {};
     const title =
         project.seoTitle ??
-        `${project.title}: ${project.type} built with ${project.stack.slice(0, 3).join(', ')}`;
+        `${project.title} ${project.type} built with ${project.stack.slice(0, 3).join(', ')}`;
     return {
         ...pageMeta(
             title,

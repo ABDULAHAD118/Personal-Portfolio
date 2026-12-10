@@ -168,7 +168,7 @@ export const workData: Project[] = [
         type: 'Cross-platform Media App',
         kind: 'personal',
         seoTitle:
-            'Hyper Stream: Media Center App for Mac, Windows & Android TV',
+            'Hyper Stream Free Media Center App for Android TV and Mac',
         seoDescription:
             'Download Hyper Stream, a free, open source media center for macOS, Windows, Linux, Android and Android TV: CloudStream extensions, offline downloads and sync.',
         summary:
@@ -306,7 +306,7 @@ export const workData: Project[] = [
         type: 'Final Year Project · AI Mobile App',
         kind: 'personal',
         mobileApp: true,
-        seoTitle: 'Zabaan-e-Kissan: Urdu AI Farming App for Crop Disease',
+        seoTitle: 'Zabaan-e-Kissan Plant Disease Detection App With Urdu AI',
         seoDescription:
             'Zabaan-e-Kissan is an Urdu and English farming app for Android: crop disease detection from a leaf photo, voice chat and daily market prices for farmers.',
         summary:
@@ -393,7 +393,7 @@ export const workData: Project[] = [
         title: 'Bite Savor',
         type: 'Full Stack Project',
         kind: 'personal',
-        seoTitle: 'Bite Savor: MERN Food Delivery App With Admin Panel',
+        seoTitle: 'Bite Savor MERN Food Delivery App With an Admin Panel',
         seoDescription:
             'Bite Savor is a full stack food delivery app built with React, Node.js, Express and MongoDB: browse restaurants, place orders and follow the delivery live.',
         summary:
@@ -435,7 +435,7 @@ export const workData: Project[] = [
         title: 'WealthSync',
         type: 'Full Stack Project',
         kind: 'personal',
-        seoTitle: 'WealthSync: MERN Expense Tracker With Budgets & Charts',
+        seoTitle: 'WealthSync MERN Stack Expense Tracker With Budget Charts',
         seoDescription:
             'WealthSync is a full stack expense tracker built with React, Node.js and MongoDB: JWT login, monthly budgets, spending charts and Excel and PDF exports.',
         summary:
@@ -486,7 +486,7 @@ export const workData: Project[] = [
         title: 'Url Shortener',
         type: 'Backend Project',
         kind: 'personal',
-        seoTitle: 'URL Shortener Built With Node.js, Express and MongoDB',
+        seoTitle: 'URL Shortener Project in Node.js With Express and MongoDB',
         seoDescription:
             'A Node.js URL shortener built with Express, Mongoose and nanoid: paste a long link, get a short one, and see a visit count for every link you create.',
         summary:
@@ -527,7 +527,7 @@ export const workData: Project[] = [
         title: 'Weather App',
         type: 'Mobile App',
         kind: 'personal',
-        seoTitle: 'React Native Weather App Built With Expo and WeatherAPI',
+        seoTitle: 'React Native Weather App With Expo and Live Forecasts',
         seoDescription:
             'A React Native weather app built with Expo, WeatherAPI and expo-location: current conditions, wind, humidity and a 3-day forecast for any city you search.',
         summary:
@@ -598,7 +598,7 @@ export const workData: Project[] = [
         type: 'Training & Certification Platform',
         kind: 'client',
         seoTitle:
-            'OLA LSSU: Logistics Sector Skills Unit Oman Training Portal',
+            'OLA LSSU Training Portal and Certificate Verification System',
         seoDescription:
             'The training and certification portal for the Logistics Sector Skills Unit of the Oman Logistics Association: browse trainings and verify certificates online.',
         summary:
@@ -667,7 +667,7 @@ export const workData: Project[] = [
         title: 'OPAL SIP',
         type: 'Multi-tenant Platform',
         kind: 'client',
-        seoTitle: 'OPAL SIP: Multi-Tenant Platform for Oman Energy',
+        seoTitle: 'OPAL SIP Multi-Tenant SaaS Platform for Energy Training',
         seoDescription:
             'OPAL SIP is a multi-tenant platform for the Oman Energy Association: training, inspections, IVMS monitoring and journey management in one portal.',
         summary:
@@ -716,7 +716,7 @@ export const workData: Project[] = [
         title: 'Information Commission Gambia',
         type: 'Government Platform',
         kind: 'client',
-        seoTitle: 'Information Commission Gambia: Access to Information Act',
+        seoTitle: 'Access to Information Request Portal for The Gambia',
         seoDescription:
             'The Information Commission of The Gambia platform: request public information, file complaints, and search case decisions and documents in three languages.',
         summary:
@@ -763,7 +763,7 @@ export const workData: Project[] = [
         title: 'CliqBot',
         type: 'AI Assistant · Dashboard · Mobile App',
         kind: 'client',
-        seoTitle: 'CliqBot: AI Assistant for Zoho Cliq With RAG Approval',
+        seoTitle: 'Zoho Cliq AI Bot That Answers Only After a Doctor Approves',
         seoDescription:
             'CliqBot is an AI assistant for Home Doctor USA inside Zoho Cliq: OCR on scanned files, pgvector retrieval over approved answers and a Flutter review app.',
         summary:
@@ -841,7 +841,7 @@ export const workData: Project[] = [
         title: 'BitLogicx Website',
         type: 'Company Website',
         kind: 'client',
-        seoTitle: 'BitLogicx: Software Company Website in Lahore, Pakistan',
+        seoTitle: 'Software Company Website Development for BitLogicx',
         seoDescription:
             'The BitLogicx website: services, products like Dot HRM and BitERP, industries and case studies for a software company in Lahore serving Europe and the USA.',
         summary:
@@ -907,7 +907,7 @@ export const experienceData = [
         company: 'BitLogicx',
         period: 'June 2025 - Present',
         location: 'On-site · Lahore, Pakistan',
-        seoTitle: 'Full-Stack Web Developer at BitLogicx, Lahore',
+        seoTitle: 'Full Stack Software Engineer Shipping SaaS at BitLogicx',
         seoDescription:
             'Full stack developer at BitLogicx in Lahore since June 2025: Nuxt, Vue, React and Next.js frontends, Node.js and AdonisJS APIs, and Docker CI/CD pipelines.',
         summary:
@@ -936,7 +936,7 @@ export const experienceData = [
         company: 'WebDev Masters × ECC International',
         period: 'May 2024 - August 2024',
         location: 'Remote',
-        seoTitle: 'Frontend Developer Intern at WebDev Masters, Remote',
+        seoTitle: 'Frontend Engineering Internship at WebDev Masters',
         seoDescription:
             'Frontend development internship at WebDev Masters with ECC International in 2024: responsive React interfaces, reusable components and real client projects.',
         summary:

@@ -1,6 +1,6 @@
 ---
 title: 'Human-in-the-loop RAG: why the approval queue is the architecture'
-seoTitle: 'Human-in-the-Loop RAG With pgvector and Node.js Guide'
+seoTitle: 'Human in the Loop RAG With pgvector, a Practical Build Guide'
 description: 'A practical design for RAG where a person approves every answer: a pgvector schema, a job state machine, retrieval over approved memory and an audit trail.'
 date: '2026-12-07'
 tags: ['AI', 'RAG', 'pgvector', 'PostgreSQL', 'Node.js']

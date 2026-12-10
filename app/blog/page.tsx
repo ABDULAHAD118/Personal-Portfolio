@@ -9,7 +9,7 @@ import JsonLd from '../components/ui/JsonLd';
 import { FeaturedPost, PostCard } from '../components/Blog/PostCards';
 
 export const metadata: Metadata = pageMeta(
-    'Next.js, AI and Cross-Platform Development Notes',
+    'Software Engineering Blog on RAG, Next.js and Android TV',
     'Practical notes from Abdulahad Hussain on Next.js and React apps, AI features, React Native and Compose Multiplatform, and the decisions behind them.',
     '/blog',
     '/og/home.jpg',
