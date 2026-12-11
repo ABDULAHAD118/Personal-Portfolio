@@ -1,5 +1,5 @@
 ---
-title: 'Human-in-the-loop RAG: why the approval queue is the architecture'
+title: 'Why the approval queue is the architecture in human-in-the-loop RAG'
 seoTitle: 'Human in the Loop RAG With pgvector, a Practical Build Guide'
 description: 'A practical design for RAG where a person approves every answer: a pgvector schema, a job state machine, retrieval over approved memory and an audit trail.'
 date: '2026-12-07'

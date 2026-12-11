@@ -1,5 +1,5 @@
 ---
-title: 'Inside CliqBot: a RAG assistant that waits for a doctor'
+title: 'Inside CliqBot, a RAG assistant that waits for a doctor'
 seoTitle: "Building a RAG Chatbot That Waits for a Doctor's Approval"
 description: 'How an AI assistant inside Zoho Cliq reads messages and scanned files, retrieves approved answers, and keeps a doctor in the loop before replying.'
 date: '2026-11-16'
