@@ -243,6 +243,7 @@ supporting questions to answer in H2s.
 | Post | Primary query | Also cover | Demand | Winnable with this domain? |
 | --- | --- | --- | --- | --- |
 | 3 Android TV focus | `jetpack compose tv focus` | `android tv compose focus`, `compose tv focus`, `compose multiplatform android tv` | Low but exact | Yes — almost no competing post; the plan's original phrase had no autocomplete, this one does |
+| 4 Food delivery schema | `food delivery database schema` | `food delivery database design`, `food delivery app database design`, `food delivery er diagram` | Moderate, exact | Yes — the exact phrase autocompletes and results are academic ER diagrams, not a working model |
 | 5 Offline-first React Native | `react native offline first` | `react native offline first architecture`, `react native offline first database`, `react native expo offline first`, `supabase react native offline first` | Strong | Yes — long-tail, weak results |
 | 6 Urdu voice input | `urdu speech to text api` | `whisper urdu model` | Strong but consumer-heavy | Hard — apps dominate; keep the API/developer angle |
 | 7 Next.js blog SEO | `next.js markdown blog` | `next.js blog sitemap` | Weak (no autocomplete for `next.js blog seo`) | Yes, but reframe to the build, not "SEO" |

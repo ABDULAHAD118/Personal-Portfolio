@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="t d">
+  <title id="t">The eight allowed order transitions in Bite Savor</title>
+  <desc id="d">Five status boxes in a row: placed, confirmed, preparing, out for delivery and delivered. Each of the first four has an arrow down to a cancelled strip, and delivered is terminal. Eight transitions are allowed in total; anything else is rejected by the server.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1324"/>
+      <stop offset="1" stop-color="#111b31"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7a6b"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8d9ab3"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="640" fill="url(#bg)"/>
+
+  <text x="64" y="66" fill="#e6ebf5" font-family="Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="700">Eight transitions, written down</text>
+  <text x="64" y="98" fill="#8d9ab3" font-family="Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="16">The server accepts these and nothing else. Delivered and cancelled are terminal.</text>
+
+  <!-- states -->
+  <g font-family="Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle">
+    <rect x="64" y="164" width="176" height="64" rx="10" fill="#16213a" stroke="#2b3a56"/>
+    <text x="152" y="202" fill="#e6ebf5">placed</text>
+
+    <rect x="288" y="164" width="176" height="64" rx="10" fill="#16213a" stroke="#2b3a56"/>
+    <text x="376" y="202" fill="#e6ebf5">confirmed</text>
+
+    <rect x="512" y="164" width="176" height="64" rx="10" fill="#16213a" stroke="#2b3a56"/>
+    <text x="600" y="202" fill="#e6ebf5">preparing</text>
+
+    <rect x="736" y="164" width="200" height="64" rx="10" fill="#16213a" stroke="#2b3a56"/>
+    <text x="836" y="202" fill="#e6ebf5">out_for_delivery</text>
+
+    <rect x="984" y="164" width="152" height="64" rx="10" fill="#1f2a44" stroke="#ff7a6b" stroke-width="2"/>
+    <text x="1060" y="202" fill="#ff7a6b">delivered</text>
+  </g>
+
+  <!-- forward arrows -->
+  <g stroke="#ff7a6b" stroke-width="2.5" fill="none">
+    <path d="M 240 196 L 282 196" marker-end="url(#arrow)"/>
+    <path d="M 464 196 L 506 196" marker-end="url(#arrow)"/>
+    <path d="M 688 196 L 730 196" marker-end="url(#arrow)"/>
+    <path d="M 936 196 L 978 196" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="#c3cde0" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-size="11.5" text-anchor="middle">
+    <text x="261" y="150">confirm</text>
+    <text x="485" y="150">start</text>
+    <text x="709" y="150">dispatch</text>
+    <text x="957" y="150">deliver</text>
+  </g>
+
+  <!-- cancelled strip -->
+  <rect x="64" y="396" width="1072" height="64" rx="10" fill="#2a1618" stroke="#7d3b34"/>
+  <text x="96" y="434" fill="#ff9d90" font-family="Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="600">cancelled</text>
+  <text x="230" y="434" fill="#c3cde0" font-family="Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="14">reachable from placed, confirmed, preparing and out_for_delivery</text>
+
+  <!-- cancel arrows -->
+  <g stroke="#8d9ab3" stroke-width="2" fill="none" stroke-dasharray="5 4">
+    <path d="M 152 228 L 152 390" marker-end="url(#arrowMuted)"/>
+    <path d="M 376 228 L 376 390" marker-end="url(#arrowMuted)"/>
+    <path d="M 600 228 L 600 390" marker-end="url(#arrowMuted)"/>
+    <path d="M 836 228 L 836 390" marker-end="url(#arrowMuted)"/>
+  </g>
+  <text x="168" y="312" fill="#8d9ab3" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-size="11.5">cancel</text>
+
+  <!-- rejection note -->
+  <rect x="64" y="508" width="1072" height="72" rx="10" fill="none" stroke="#2b3a56" stroke-dasharray="6 5"/>
+  <text x="88" y="538" fill="#8d9ab3" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-size="13">PATCH /orders/:id/status { from: "delivered", to: "preparing" }</text>
+  <text x="88" y="562" fill="#ff7a6b" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-size="13">409 Conflict — "delivered is final"</text>
+</svg>

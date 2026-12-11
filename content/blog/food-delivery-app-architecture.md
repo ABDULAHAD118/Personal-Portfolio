@@ -76,6 +76,8 @@ MongoDB is a good fit for a menu that changes shape: an item can have options, s
 
 The API validates every payload before it reaches the database, keeps prices as integers in the smallest currency unit, and stores order line items with a copy of the name and price at the time of the order. If a restaurant raises a price tomorrow, yesterday's orders should still show what the customer actually paid.
 
+The document shapes, the indexes the order queue needs and the transition guard are in [the food delivery schema post](/blog/food-delivery-database-schema).
+
 ## What I would add next
 
 The honest gaps:
