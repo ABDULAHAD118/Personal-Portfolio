@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="780" viewBox="0 0 1400 780" role="img" aria-labelledby="t d">
+  <title id="t">Bite Savor collections, and the order document that copies menu data</title>
+  <desc id="d">Four catalogue collections — users, restaurants, menu items and carts — sit above an orders collection. Each order line stores the item name, unit price, quantity and chosen options copied at checkout, instead of pointing at the menu item.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1324"/>
+      <stop offset="1" stop-color="#111b31"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7a6b"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="880" fill="url(#bg)"/>
+
+  <text x="64" y="66" fill="#e6ebf5" font-family="Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700">Five collections, one of them a copy</text>
+  <text x="64" y="98" fill="#8d9ab3" font-family="Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17">Catalogue documents change. An order document must not, or yesterday's receipt changes with today's prices.</text>
+
+  <!-- catalogue row -->
+  <g font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-size="13">
+    <rect x="64" y="140" width="250" height="120" rx="12" fill="#16213a" stroke="#2b3a56"/>
+    <text x="84" y="170" fill="#ff7a6b" font-size="15">users</text>
+    <text x="84" y="196" fill="#c3cde0">_id</text>
+    <text x="84" y="218" fill="#c3cde0">name, phone</text>
+    <text x="84" y="240" fill="#8d9ab3">addresses[]</text>
+
+    <rect x="338" y="140" width="250" height="120" rx="12" fill="#16213a" stroke="#2b3a56"/>
+    <text x="358" y="170" fill="#ff7a6b" font-size="15">restaurants</text>
+    <text x="358" y="196" fill="#c3cde0">_id, name</text>
+    <text x="358" y="218" fill="#c3cde0">open: boolean</text>
+    <text x="358" y="240" fill="#8d9ab3">hours[]</text>
+
+    <rect x="612" y="140" width="336" height="150" rx="12" fill="#16213a" stroke="#2b3a56"/>
+    <text x="632" y="170" fill="#ff7a6b" font-size="15">menuItems</text>
+    <text x="632" y="196" fill="#c3cde0">_id, restaurantId</text>
+    <text x="632" y="218" fill="#c3cde0">name, basePrice: int</text>
+    <text x="632" y="240" fill="#c3cde0">optionGroups[]</text>
+    <text x="632" y="262" fill="#8d9ab3">available, sortOrder</text>
+
+    <rect x="972" y="140" width="300" height="120" rx="12" fill="#16213a" stroke="#2b3a56"/>
+    <text x="992" y="170" fill="#ff7a6b" font-size="15">carts</text>
+    <text x="992" y="196" fill="#c3cde0">customerId</text>
+    <text x="992" y="218" fill="#c3cde0">restaurantId</text>
+    <text x="992" y="240" fill="#8d9ab3">lines[]: itemId, qty, options</text>
+  </g>
+
+  <!-- order document -->
+  <rect x="64" y="352" width="1208" height="316" rx="16" fill="#0f1a2e" stroke="#ff7a6b" stroke-width="2"/>
+  <text x="88" y="386" fill="#ff7a6b" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-size="16">orders</text>
+  <text x="88" y="414" fill="#c3cde0" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-size="13">_id · number (unique) · customerId · restaurantId · status · total: int</text>
+  <text x="88" y="436" fill="#c3cde0" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-size="13">idempotencyKey (unique, sparse) · createdAt · statusHistory[]</text>
+
+  <!-- lines sub-document -->
+  <rect x="88" y="460" width="1160" height="150" rx="12" fill="#16213a" stroke="#2b3a56"/>
+  <text x="108" y="488" fill="#e6ebf5" font-family="Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="600">lines[] — the copy</text>
+
+  <g font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-size="13" fill="#c3cde0">
+    <text x="108" y="516">itemId</text>
+    <text x="108" y="540">name</text>
+    <text x="108" y="564">unitPrice: int</text>
+    <text x="108" y="588">qty</text>
+
+    <text x="300" y="516" fill="#8d9ab3">reference</text>
+    <text x="300" y="540">"Chicken Biryani"</text>
+    <text x="300" y="564">1450</text>
+    <text x="300" y="588">2</text>
+
+    <text x="560" y="516">options[]</text>
+    <text x="560" y="540">name</text>
+    <text x="560" y="564">priceDelta: int</text>
+    <text x="560" y="588">lineTotal: int</text>
+
+    <text x="780" y="540">"Large"</text>
+    <text x="780" y="564">150</text>
+    <text x="780" y="588">2900</text>
+  </g>
+
+  <!-- copy arrow -->
+  <path d="M 780 296 C 780 330 700 330 700 372" stroke="#ff7a6b" stroke-width="3" fill="none" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="796" y="330" fill="#ff7a6b" font-family="Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="14">name, price and options are copied at checkout</text>
+
+  <text x="64" y="722" fill="#8d9ab3" font-family="Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="15">Prices are integers in paisa: 1450 is Rs 14.50, and 2900 is two of them. Deleting a menu item cannot break a paid order.</text>
+</svg>
