@@ -1,5 +1,5 @@
 ---
-title: 'A food delivery app in three parts: customer, admin and API'
+title: 'How a food delivery app splits into customer, admin and API'
 seoTitle: 'Food Delivery App Architecture Using the MERN Stack'
 description: 'How Bite Savor is built: a React storefront, a separate admin panel and an Express and MongoDB API that keeps both sides of an order in sync.'
 date: '2026-11-05'
