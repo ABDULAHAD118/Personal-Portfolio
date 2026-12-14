@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 
 const siteUrl = (
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://abdulahadhussain.tech'
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://abdulahadhussain.com'
 ).replace(/\/$/, '');
 
 // CSP is production-only: the dev server relies on eval for HMR.
@@ -52,23 +52,20 @@ const nextConfig: NextConfig = {
     async headers() {
         return [{ source: '/:path*', headers: securityHeaders }];
     },
-    // The old address is still indexed by Google; send it (and its ranking) to the real domain.
+    // Only the bare canonical host is indexed: www and old domains 301 to it (and pass their ranking).
+    // Done here too because Vercel's domain-level www redirect was not applied in every region.
     async redirects() {
         return [
-            {
-                source: '/:path*',
-                has: [{ type: 'host', value: 'abdulahad-hussain.vercel.app' }],
-                destination: `${siteUrl}/:path*`,
-                permanent: true,
-            },
-            // Vercel's domain-level www redirect was not applied in every region, so Google indexed www.
-            {
-                source: '/:path*',
-                has: [{ type: 'host', value: 'www.abdulahadhussain.tech' }],
-                destination: `${siteUrl}/:path*`,
-                permanent: true,
-            },
-        ];
+            'abdulahad-hussain.vercel.app',
+            'abdulahadhussain.tech',
+            'www.abdulahadhussain.tech',
+            'www.abdulahadhussain.com',
+        ].map((host) => ({
+            source: '/:path*',
+            has: [{ type: 'host' as const, value: host }],
+            destination: `${siteUrl}/:path*`,
+            permanent: true,
+        }));
     },
 };
 
