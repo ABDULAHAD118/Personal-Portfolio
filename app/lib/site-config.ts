@@ -48,6 +48,7 @@ export const siteConfig = {
         'https://github.com/ABDULAHAD118',
         'https://www.linkedin.com/in/abdulahad118/',
         'https://www.instagram.com/abdulahadhussain8/',
+        'https://www.facebook.com/abdulahad0118',
         'https://www.fiverr.com/users/abdulahad118/portfolio',
         'https://www.upwork.com/freelancers/~0130abc9fd05a32991',
     ],
