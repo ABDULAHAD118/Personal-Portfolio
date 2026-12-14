@@ -1,5 +1,7 @@
-// The one canonical domain. Fixed in code so a stale hosting env var can't change it.
-const url = 'https://abdulahadhussain.com';
+// Set NEXT_PUBLIC_SITE_URL in .env (and on Vercel) to change the domain everywhere.
+const url = (
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://abdulahadhussain.com'
+).replace(/\/$/, '');
 
 export const siteConfig = {
     name: 'Abdulahad Hussain',

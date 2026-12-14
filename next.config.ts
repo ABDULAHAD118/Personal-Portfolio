@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
 
-const siteUrl = 'https://abdulahadhussain.com';
+const siteUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://abdulahadhussain.com'
+).replace(/\/$/, '');
 
 // CSP is production-only: the dev server relies on eval for HMR.
 const csp = [
@@ -54,6 +56,7 @@ const nextConfig: NextConfig = {
     // Done here too because Vercel's domain-level www redirect was not applied in every region.
     async redirects() {
         return [
+            'abdulahad-hussain.vercel.app',
             'abdulahadhussain.tech',
             'www.abdulahadhussain.tech',
             'www.abdulahadhussain.com',
