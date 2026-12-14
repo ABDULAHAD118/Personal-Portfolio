@@ -74,6 +74,6 @@ When you change projects, experience or services, bump `contentUpdated` in `site
 
 ## Deployment
 
-Deployed on Vercel. Set the variables above in the project settings, with `NEXT_PUBLIC_SITE_URL=https://abdulahadhussain.com`. `next.config.ts` redirects `www`, the old `abdulahadhussain.tech` domain and the old Vercel hostname to the canonical domain, and adds security headers.
+Deployed on Vercel. Set the variables above in the project settings, with `NEXT_PUBLIC_SITE_URL=https://abdulahadhussain.com`. `next.config.ts` redirects `www`, the old `abdulahadhussain.tech` domain to the canonical domain, and adds security headers.
 
 The API rate limits are held in memory per serverless instance; they stop bursts but are not a global quota across regions. Use a shared store such as Upstash Redis if that is needed.

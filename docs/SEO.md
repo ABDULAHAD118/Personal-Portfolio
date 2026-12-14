@@ -42,7 +42,7 @@ Details worth knowing:
   through the `app` field, everything else is `WebApplication`.
 - **One indexed host.** Only `abdulahadhussain.com` is indexed. `next.config.ts`
   308s `www.abdulahadhussain.com`, the old `abdulahadhussain.tech` (and its `www`)
-  and the old Vercel hostname to it. Keep `.tech` attached in Vercel and renewed
+  to it. Keep `.tech` attached in Vercel and renewed
   so the redirects keep passing its ranking.
 - **Icons.** The favicon and PWA icons are transparent cut-outs, so no dark
   square shows on a light tab strip. `apple-touch-icon.png` stays opaque navy

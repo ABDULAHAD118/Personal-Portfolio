@@ -56,7 +56,6 @@ const nextConfig: NextConfig = {
     // Done here too because Vercel's domain-level www redirect was not applied in every region.
     async redirects() {
         return [
-            'abdulahad-hussain.vercel.app',
             'abdulahadhussain.tech',
             'www.abdulahadhussain.tech',
             'www.abdulahadhussain.com',
