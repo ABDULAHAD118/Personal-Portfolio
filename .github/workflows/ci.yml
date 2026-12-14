@@ -30,5 +30,3 @@ jobs:
             - run: npm run typecheck
             - run: npm run lint
             - run: npm run build
-              env:
-                  NEXT_PUBLIC_SITE_URL: https://abdulahadhussain.com
