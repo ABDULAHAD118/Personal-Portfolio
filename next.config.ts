@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
 
-const siteUrl = 'https://abdulahadhussain.com';
+const siteUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://abdulahadhussain.com'
+).replace(/\/$/, '');
 
 // CSP is production-only: the dev server relies on eval for HMR.
 const csp = [

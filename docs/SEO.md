@@ -41,10 +41,9 @@ Details worth knowing:
   `mobileApp: true`; installable desktop/web products use `SoftwareApplication`
   through the `app` field, everything else is `WebApplication`.
 - **One indexed host.** Only `abdulahadhussain.com` is indexed. `next.config.ts`
-  308s `www.abdulahadhussain.com` and the old `abdulahadhussain.tech` (and its
-  `www`) to it. The domain is fixed in `app/lib/site-config.ts`, not an env var.
-  Keep `.tech` attached in Vercel and renewed so the redirects keep passing its
-  ranking.
+  308s `www.abdulahadhussain.com`, the old `abdulahadhussain.tech` (and its `www`)
+  to it. Keep `.tech` attached in Vercel and renewed
+  so the redirects keep passing its ranking.
 - **Icons.** The favicon and PWA icons are transparent cut-outs, so no dark
   square shows on a light tab strip. `apple-touch-icon.png` stays opaque navy
   because iOS fills a transparent touch icon with black. Regenerate the set with
