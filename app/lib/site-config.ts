@@ -1,6 +1,6 @@
 // Set NEXT_PUBLIC_SITE_URL in .env (and on Vercel) to change the domain everywhere.
 const url = (
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://abdulahadhussain.tech'
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://abdulahadhussain.com'
 ).replace(/\/$/, '');
 
 export const siteConfig = {

@@ -2,7 +2,7 @@
 
 My portfolio and case-study site: a single-page home plus project, experience, service, education and certificate pages, a contact form and an AI assistant.
 
-Live at [abdulahadhussain.tech](https://abdulahadhussain.tech).
+Live at [abdulahadhussain.com](https://abdulahadhussain.com).
 
 ## Stack
 
@@ -74,6 +74,6 @@ When you change projects, experience or services, bump `contentUpdated` in `site
 
 ## Deployment
 
-Deployed on Vercel. Set the variables above in the project settings, with `NEXT_PUBLIC_SITE_URL=https://abdulahadhussain.tech`. `next.config.ts` redirects the old Vercel hostname and the `www` host to the canonical domain, and adds security headers.
+Deployed on Vercel. Set the variables above in the project settings, with `NEXT_PUBLIC_SITE_URL=https://abdulahadhussain.com`. `next.config.ts` redirects `www`, the old `abdulahadhussain.tech` domain and the old Vercel hostname to the canonical domain, and adds security headers.
 
 The API rate limits are held in memory per serverless instance; they stop bursts but are not a global quota across regions. Use a shared store such as Upstash Redis if that is needed.

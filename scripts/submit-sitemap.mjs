@@ -7,7 +7,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
 const site = (
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://abdulahadhussain.tech'
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://abdulahadhussain.com'
 ).replace(/\/$/, '');
 const dryRun = process.argv.includes('--dry-run');
 const sitemapUrl = `${site}/sitemap.xml`;

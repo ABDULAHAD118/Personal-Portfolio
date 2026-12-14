@@ -40,8 +40,10 @@ Details worth knowing:
 - **Schema type.** A project is `MobileApplication` only when
   `mobileApp: true`; installable desktop/web products use `SoftwareApplication`
   through the `app` field, everything else is `WebApplication`.
-- **`www` redirect.** `next.config.ts` 308s `www.abdulahadhussain.tech` to the
-  apex domain, because Google indexed the `www` host separately.
+- **One indexed host.** Only `abdulahadhussain.com` is indexed. `next.config.ts`
+  308s `www.abdulahadhussain.com`, the old `abdulahadhussain.tech` (and its `www`)
+  and the old Vercel hostname to it. Keep `.tech` attached in Vercel and renewed
+  so the redirects keep passing its ranking.
 - **Icons.** The favicon and PWA icons are transparent cut-outs, so no dark
   square shows on a light tab strip. `apple-touch-icon.png` stays opaque navy
   because iOS fills a transparent touch icon with black. Regenerate the set with
@@ -111,8 +113,8 @@ added to the property you already verified.
 
 Which property string to use:
 
-- **Domain property:** `sc-domain:abdulahadhussain.tech`
-- **URL-prefix property:** `https://abdulahadhussain.tech/` (trailing slash
+- **Domain property:** `sc-domain:abdulahadhussain.com`
+- **URL-prefix property:** `https://abdulahadhussain.com/` (trailing slash
   included)
 
 Both work, but the value must match the property the account was added to. If
@@ -132,7 +134,7 @@ the property or the key is wrong.
 
 ```bash
 GOOGLE_SERVICE_ACCOUNT_FILE="$HOME/Downloads/your-key.json" \
-  GSC_SITE_URL="sc-domain:abdulahadhussain.tech" \
+  GSC_SITE_URL="sc-domain:abdulahadhussain.com" \
   npm run seo:submit
 ```
 
@@ -145,7 +147,7 @@ With the GitHub CLI, from the repository root:
 
 ```bash
 gh secret set GOOGLE_SERVICE_ACCOUNT_JSON < "$HOME/Downloads/your-key.json"
-gh variable set GSC_SITE_URL --body "sc-domain:abdulahadhussain.tech"
+gh variable set GSC_SITE_URL --body "sc-domain:abdulahadhussain.com"
 ```
 
 Or use the web UI: **Settings → Secrets and variables → Actions**. Add
@@ -155,7 +157,7 @@ Or use the web UI: **Settings → Secrets and variables → Actions**. Add
 Then run **Actions → Submit sitemap → Run workflow** and check the log for:
 
 ```
-[seo] Google Search Console accepted https://abdulahadhussain.tech/sitemap.xml for sc-domain:abdulahadhussain.tech.
+[seo] Google Search Console accepted https://abdulahadhussain.com/sitemap.xml for sc-domain:abdulahadhussain.com.
 ```
 
 The script signs a JWT with the private key, exchanges it for an access token,
