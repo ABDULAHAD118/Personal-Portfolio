@@ -26,7 +26,6 @@ The dev server runs on `http://localhost:3000`.
 
 | Variable | Used for |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | Canonical URLs, sitemap, robots, structured data, `llms.txt` and emails. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | Contact form delivery. |
 | `CONTACT_EMAIL` | Where contact messages are sent (defaults to `SMTP_USER`). |
 | `GEMINI_API_KEY` | Chatbot fallback provider. |
@@ -74,6 +73,6 @@ When you change projects, experience or services, bump `contentUpdated` in `site
 
 ## Deployment
 
-Deployed on Vercel. Set the variables above in the project settings, with `NEXT_PUBLIC_SITE_URL=https://abdulahadhussain.com`. `next.config.ts` redirects `www`, the old `abdulahadhussain.tech` domain and the old Vercel hostname to the canonical domain, and adds security headers.
+Deployed on Vercel. Set the variables above in the project settings. The domain is fixed in `app/lib/site-config.ts` (and `next.config.ts`). `next.config.ts` redirects `www` and the old `abdulahadhussain.tech` domain to it, and adds security headers.
 
 The API rate limits are held in memory per serverless instance; they stop bursts but are not a global quota across regions. Use a shared store such as Upstash Redis if that is needed.
