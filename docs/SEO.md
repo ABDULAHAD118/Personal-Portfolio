@@ -44,11 +44,9 @@ Details worth knowing:
   308s `www.abdulahadhussain.com`, the old `abdulahadhussain.tech` (and its `www`)
   to it. Keep `.tech` attached in Vercel and renewed
   so the redirects keep passing its ranking.
-- **Icons.** The favicon and PWA icons are transparent cut-outs, so no dark
-  square shows on a light tab strip. `apple-touch-icon.png` stays opaque navy
-  because iOS fills a transparent touch icon with black. Regenerate the set with
-  `node scripts/make-icons.mjs`; it rebuilds every size and the multi-size ICO
-  from `public/abdulahad-hussain.png`.
+- **Icons.** The favicon, PWA and Apple touch icons are the portrait on an opaque
+  white background. Regenerate the set with `node scripts/make-icons.mjs`; it
+  rebuilds every size and the multi-size ICO from `assets/portrait.webp`.
 
 To re-check after a content change, build, run `next start`, then crawl
 `sitemap.xml` and assert the table above on every URL.
