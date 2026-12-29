@@ -1328,6 +1328,13 @@ export const serviceData = [
         ],
         stack: ['Vue', 'Nuxt', 'React', 'Chart.js', 'Tailwind CSS', 'AdonisJS'],
         projects: ['cliqbot', 'opal-sip', 'wealthsync'],
+        links: [
+            {
+                label: 'Build vs buy software',
+                href: '/blog/build-vs-buy-software-pros-and-cons',
+                note: 'How to decide, and when not to build',
+            },
+        ],
     },
     {
         icon: assets.web_icon,
@@ -1375,6 +1382,13 @@ export const serviceData = [
             'Stripe',
         ],
         projects: ['opal-sip', 'cliqbot', 'wealthsync'],
+        links: [
+            {
+                label: 'Build vs buy software',
+                href: '/blog/build-vs-buy-software-pros-and-cons',
+                note: 'How to decide, and when not to build',
+            },
+        ],
     },
     {
         icon: assets.web_icon,
