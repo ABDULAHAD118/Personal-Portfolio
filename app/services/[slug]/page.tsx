@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Check } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { serviceData, workData } from '@/assets/assets';
 import PageHeader from '../../components/ui/PageHeader';
 import StackTags from '../../components/ui/StackTags';
@@ -163,6 +164,37 @@ export default async function ServiceDetailPage({ params }: Props) {
                         <span className="text-accent">02</span> / tools I use
                     </h2>
                     <StackTags stack={service.stack} className="mt-6" />
+                    {service.links && (
+                        <nav
+                            aria-label="Related pages"
+                            className="border-line mt-10 border-t pt-6"
+                        >
+                            <h2 className="text-muted font-mono text-xs">
+                                related
+                            </h2>
+                            <ul className="mt-4 space-y-4">
+                                {service.links.map((l) => (
+                                    <li key={l.href}>
+                                        <Link
+                                            href={l.href}
+                                            className="group block"
+                                        >
+                                            <span className="group-hover:text-accent flex items-center gap-2 transition-colors">
+                                                {l.label}
+                                                <ArrowRight
+                                                    className="size-4 transition-transform group-hover:translate-x-0.5"
+                                                    aria-hidden
+                                                />
+                                            </span>
+                                            <span className="text-muted mt-0.5 block text-xs leading-relaxed">
+                                                {l.note}
+                                            </span>
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </nav>
+                    )}
                 </section>
             </div>
 
